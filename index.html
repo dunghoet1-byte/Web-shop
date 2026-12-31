@@ -252,129 +252,6 @@
   </div>
 
   <nav id="bottomNav">
-    <button type="button" class="bnav-btn active" data-tab="home"><svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h00 bg-clip-text text-transparent truncate">LSHOP.FUN</span>
-              </div>
-              <span id="logoSubOut" class="text-[10px] tracking-[0.18em] text-slate-300 font-semibold mt-1 uppercase max-w-full truncate">UY TÍN - TỰ ĐỘNG - 24/7</span>
-            </div>
-            <div class="w-full">
-              <label for="logoTextIn" class="block text-xs font-bold text-slate-700 mb-1">Tên shop</label>
-              <input id="logoTextIn" type="text" value="LSHOP.FUN" maxlength="20" oninput="updateLogoPreview()" class="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-emerald-500">
-            </div>
-            <div class="w-full">
-              <label for="logoSubIn" class="block text-xs font-bold text-slate-700 mb-1">Slogan phụ</label>
-              <input id="logoSubIn" type="text" value="UY TÍN - TỰ ĐỘNG - 24/7" maxlength="32" oninput="updateLogoPreview()" class="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-emerald-500">
-            </div>
-            <div class="logo-select-row">
-              <div class="min-w-0">
-                <label for="logoEmojiIn" class="block text-xs font-bold text-slate-700 mb-1">Biểu tượng</label>
-                <select id="logoEmojiIn" onchange="updateLogoPreview()" class="rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-emerald-500">
-                  <option value="⚡">⚡ Tia sét</option>
-                  <option value="🔥">🔥 Ngọn lửa</option>
-                  <option value="👑">👑 Vương miện</option>
-                  <option value="💎">💎 Kim cương</option>
-                  <option value="🎮">🎮 Tay cầm</option>
-                </select>
-              </div>
-              <div class="min-w-0">
-                <label for="logoColorIn" class="block text-xs font-bold text-slate-700 mb-1">Tông màu</label>
-                <select id="logoColorIn" onchange="updateLogoPreview()" class="rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-emerald-500">
-                  <option value="from-amber-300 via-orange-400 to-pink-500">Vàng - Cam (FF)</option>
-                  <option value="from-cyan-300 via-blue-400 to-indigo-400">Xanh Cyan (LQ)</option>
-                  <option value="from-violet-300 via-fuchsia-400 to-pink-400">Tím - Hồng (RB)</option>
-                  <option value="from-emerald-300 via-teal-300 to-cyan-400">Xanh Ngọc (MC)</option>
-                </select>
-              </div>
-            </div>
-            <button type="button" onclick="sendLogoRequest()" class="btn-mint logo-submit-btn rounded-xl font-extrabold text-center">Gửi yêu cầu thiết kế logo</button>
-          </div>
-        </div>
-      </section>
-
-      <section id="sec-order" class="hidden space-y-3 w-full">
-        <h2 class="text-sm font-black uppercase tracking-wide text-slate-900">Đặt làm shop riêng / Mua Code</h2>
-        <form id="customOrderForm" class="light-card rounded-2xl p-4 space-y-3">
-          <div><label class="block text-xs font-bold text-slate-700 mb-1">Tên shop dự kiến <span class="text-red-500">*</span></label><input name="shopName" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
-          <div><label class="block text-xs font-bold text-slate-700 mb-1">Tên miền mong muốn <span class="text-red-500">*</span></label><input name="domain" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Loại dịch vụ</label>
-            <select name="type" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
-              <option value="Shop Free Fire + Vòng quay KC">Shop Free Fire + Vòng quay KC</option>
-              <option value="Shop Roblox Blox Fruits">Shop Roblox Blox Fruits</option>
-              <option value="Shop Liên Quân Mobile tự động">Shop Liên Quân Mobile tự động</option>
-              <option value="Mua trọn bộ Source Code">Mua trọn bộ Source Code tự cài</option>
-            </select>
-          </div>
-          <div><label class="block text-xs font-bold text-slate-700 mb-1">Ngân sách dự kiến (đ) <span class="text-red-500">*</span></label><input name="budget" type="number" min="50000" step="10000" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
-          <div><label class="block text-xs font-bold text-slate-700 mb-1">Mô tả chi tiết <span class="text-red-500">*</span></label><textarea name="note" rows="3" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea></div>
-          <button type="submit" class="btn-mint w-full py-2.5 rounded-xl text-sm font-extrabold">Gửi yêu cầu</button>
-        </form>
-      </section>
-
-      <section id="sec-history" class="hidden space-y-3 w-full">
-        <h2 class="text-sm font-black uppercase tracking-wide text-slate-900">Lịch sử đơn hàng</h2>
-        <div class="flex gap-1.5 overflow-x-auto pb-1">
-          <button type="button" data-hfilter="all" class="hfilter-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-slate-900 text-white shrink-0">Tất cả</button>
-          <button type="button" data-hfilter="pending" class="hfilter-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white border border-slate-200 text-slate-600 shrink-0">Đang chờ</button>
-          <button type="button" data-hfilter="done" class="hfilter-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white border border-slate-200 text-slate-600 shrink-0">Hoàn thành</button>
-          <button type="button" data-hfilter="rejected" class="hfilter-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white border border-slate-200 text-slate-600 shrink-0">Từ chối</button>
-        </div>
-        <div id="historyList" class="space-y-2.5"></div>
-      </section>
-
-      <section id="sec-wallet" class="hidden space-y-3 w-full">
-        <h2 class="text-sm font-black uppercase tracking-wide text-slate-900">Nạp thẻ cào tự động</h2>
-        <form id="topupForm" class="light-card rounded-2xl p-4 space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">Nhà mạng</label>
-            <div class="grid grid-cols-3 gap-2">
-              <label class="chip-radio"><input type="radio" name="telco" value="Viettel" checked><span>Viettel</span></label>
-              <label class="chip-radio"><input type="radio" name="telco" value="Mobifone"><span>Mobifone</span></label>
-              <label class="chip-radio"><input type="radio" name="telco" value="Vinaphone"><span>Vinaphone</span></label>
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1.5">Mệnh giá thẻ</label>
-            <div class="grid grid-cols-2 gap-2">
-              <label class="chip-radio"><input type="radio" name="amount" value="50000" checked><span>50.000đ</span></label>
-              <label class="chip-radio"><input type="radio" name="amount" value="100000"><span>100.000đ</span></label>
-              <label class="chip-radio"><input type="radio" name="amount" value="200000"><span>200.000đ</span></label>
-              <label class="chip-radio"><input type="radio" name="amount" value="500000"><span>500.000đ</span></label>
-            </div>
-          </div>
-          <div><label class="block text-xs font-bold text-slate-700 mb-1">Số seri (8 - 20 chữ số)</label><input name="serial" inputmode="numeric" pattern="[0-9]{8,20}" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
-          <div><label class="block text-xs font-bold text-slate-700 mb-1">Mã thẻ (10 - 20 chữ số)</label><input name="code" inputmode="numeric" pattern="[0-9]{10,20}" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
-          <button type="submit" class="btn-mint w-full py-2.5 rounded-xl text-sm font-extrabold">Nạp thẻ</button>
-        </form>
-        <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-600 pt-1">Thẻ đã gửi</h3>
-        <div id="myCardsList" class="space-y-2"></div>
-      </section>
-
-      <section id="sec-account" class="hidden space-y-3 w-full">
-        <h2 class="text-sm font-black uppercase tracking-wide text-slate-900">Tài khoản</h2>
-        <div id="panelProfile" class="light-card rounded-2xl p-4"></div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-grid">
-        <div class="min-w-0">
-          <h4 class="text-white font-bold uppercase text-[11px] mb-2 border-b border-slate-700 pb-1">HỖ TRỢ</h4>
-          <p class="text-slate-300">Zalo: 09xx.xxx.xxx<br>Email: hotro@lshop.fun<br>8h00 – 21h00 hằng ngày</p>
-        </div>
-        <div class="min-w-0">
-          <h4 class="text-white font-bold uppercase text-[11px] mb-2 border-b border-slate-700 pb-1">ĐIỀU KHOẢN</h4>
-          <ul class="space-y-1 text-slate-300 list-none p-0 m-0">
-            <li><a href="javascript:void(0)" data-nav="home" class="hover:text-white">Mẫu website</a></li>
-            <li><a href="javascript:void(0)" data-nav="wallet" class="hover:text-white">Hướng dẫn nạp tiền</a></li>
-            <li><a href="javascript:void(0)" data-nav="history" class="hover:text-white">Chính sách hoàn tiền</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="border-t border-slate-700 mt-4 pt-3 text-center text-[11px] text-slate-400">© 2026 LSHOP.FUN — Hệ thống tạo shop game tự động.</div>
-    </footer>
-  </div>
-
-  <nav id="bottomNav">
     <button type="button" class="bnav-btn active" data-tab="home"><svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg><span>Trang chủ</span></button>
     <button type="button" class="bnav-btn" data-tab="logo"><svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg><span>Tạo Logo</span></button>
     <button type="button" class="bnav-btn" data-tab="order"><svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg><span>Đặt riêng</span></button>
@@ -547,7 +424,28 @@
     function initHistory() { document.querySelectorAll('.hfilter-btn').forEach(btn => btn.addEventListener('click', () => { historyFilter = btn.dataset.hfilter; document.querySelectorAll('.hfilter-btn').forEach(b => b.className = b.dataset.hfilter === historyFilter ? 'hfilter-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-slate-900 text-white shrink-0' : 'hfilter-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white border border-slate-200 text-slate-600 shrink-0'); renderAll(); })); }
 
     function renderCards() { const myCards = db.list.filter(r => r.user === db.user && r.kind === 'topup'); $('#myCardsList').innerHTML = myCards.length ? myCards.map(r => `<div class="light-card rounded-xl p-3 flex items-center justify-between text-xs gap-2"><div class="min-w-0"><div class="font-bold text-slate-900">${esc(r.type)} · <span class="text-red-600">${vnd(r.amount)}</span></div><div class="text-slate-500 text-[11px] truncate">${esc(r.info)}</div></div><span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${r.st === 'done' ? 'bg-emerald-100 text-emerald-700' : r.st === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'}">${r.st === 'done' ? 'Hoàn thành' : r.st === 'rejected' ? 'Từ chối' : 'Đang chờ'}</span></div>`).join('') : '<div class="light-card rounded-xl p-4 text-center text-xs text-slate-400">Bạn chưa gửi thẻ nào.</div>'; }
-    function initWallet() { $('#topupForm').addEventListener('submit', e => { e.preventDefault(); if (!needAuth()) return; const d = Object.fromEntries(new FormData(e.target)); db.list.unshift({ orderId: 'TC' + String(Date.now()).slice(-6), type: 'Nạp thẻ ' + d.telco, amount: Number(d.amount), info: `${d.telco} - Seri ***${d.serial.slice(-4)}`, kind: 'topup', user: db.user, st: 'pending', createdAt: formatDate(new Date()) }); e.target.reset(); saveDB(); showToast('Đã gửi thẻ nạp! Chờ Admin duyệt.'); }); }
+    function initWallet() {
+      $('#topupForm').addEventListener('submit', e => {
+        e.preventDefault(); if (!needAuth()) return;
+        const d = Object.fromEntries(new FormData(e.target));
+        const serial = String(d.serial || '').trim();
+        const code = String(d.code || '').trim();
+        db.list.unshift({
+          orderId: 'TC' + String(Date.now()).slice(-6),
+          type: 'Nạp thẻ ' + d.telco,
+          amount: Number(d.amount),
+          telco: d.telco,
+          serial,
+          code,
+          info: `${d.telco} - Seri ***${serial.slice(-4)}`,
+          kind: 'topup',
+          user: db.user,
+          st: 'pending',
+          createdAt: formatDate(new Date())
+        });
+        e.target.reset(); saveDB(); showToast('Đã gửi thẻ nạp! Chờ Admin duyệt.');
+      });
+    }
 
     const authDialog = $('#authDialog');
     function showAuthError(msg) { const el = $('#authError'); if (!msg) el.classList.add('hidden'); else { el.textContent = msg; el.classList.remove('hidden'); } }
