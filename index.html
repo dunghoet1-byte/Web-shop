@@ -47,41 +47,89 @@
     .chip-radio span { display: flex; align-items: center; justify-content: center; padding: 9px 6px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 12px; font-weight: 700; color: #334155; cursor: pointer; }
     .chip-radio input:checked + span { background: #ecfdf5; border-color: #10b981; color: #047857; }
 
-    /* ===== GIAO DIỆN THEO MÙA ("default" giữ nguyên màu gốc) ===== */
+    /* Banner trang trí SVG thuần code theo mùa */
+    .season-art { display: none; width: 100%; margin-bottom: 12px; border-radius: 14px; overflow: hidden; position: relative; }
+    .season-art svg { display: block; width: 100%; height: auto; }
+    .season-wish { font-size: 11px; font-weight: 800; letter-spacing: 0.03em; text-align: center; padding: 6px 10px; }
+
+    /* ===== GIAO DIỆN THEO MÙA (SVG THUẦN CODE, KHÔNG DÙNG EMOJI MÙA) ===== */
     html[data-theme="tet"] {
-      --th-accent: #c81e1e; --th-dark: #991b1b; --th-soft: #fef2f2; --th-bg: #fff7ed; --th-border: #fcd34d; --th-ticker: #991b1b; --th-label: "🧧 Tết";
-      --th-fall: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Cpath transform='translate(20 30)' d='M0-7C6-6 7 3 0 7C-7 3-6-6 0-7Z' fill='%23f472b6' opacity='.75'/%3E%3Cpath transform='translate(130 70) rotate(50)' d='M0-7C6-6 7 3 0 7C-7 3-6-6 0-7Z' fill='%23facc15' opacity='.75'/%3E%3Cpath transform='translate(200 160) rotate(110)' d='M0-7C6-6 7 3 0 7C-7 3-6-6 0-7Z' fill='%23f472b6' opacity='.75'/%3E%3Cpath transform='translate(70 190) rotate(200)' d='M0-7C6-6 7 3 0 7C-7 3-6-6 0-7Z' fill='%23facc15' opacity='.75'/%3E%3Cpath transform='translate(160 265) rotate(290)' d='M0-7C6-6 7 3 0 7C-7 3-6-6 0-7Z' fill='%23f472b6' opacity='.75'/%3E%3C/svg%3E");
+      --th-accent: #dc2626;
+      --th-dark: #7f1d1d;
+      --th-soft: #fef2f2;
+      --th-bg: linear-gradient(180deg, #ffe4e6 0%, #fffbeb 42%, #fff7ed 100%);
+      --th-header: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 55%, #dc2626 100%);
+      --th-border: #f59e0b;
+      --th-ticker: linear-gradient(90deg, #7f1d1d, #991b1b, #7f1d1d);
+      --th-label: "TET 2026";
+      --th-fall: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Cpath transform='translate(26 36) rotate(-18)' d='M0-8C6-6 7 3 0 8C-7 3-6-6 0-8Z' fill='%23fb7185' opacity='.9'/%3E%3Cpath transform='translate(128 72) rotate(40)' d='M0-7C5-5 6 3 0 7C-6 3-5-5 0-7Z' fill='%23facc15' opacity='.95'/%3E%3Cpath transform='translate(198 158) rotate(110)' d='M0-8C6-6 7 3 0 8C-7 3-6-6 0-8Z' fill='%23ef4444' opacity='.85'/%3E%3Crect x='66' y='215' width='12' height='16' rx='2' transform='rotate(-12 72 223)' fill='%23dc2626' stroke='%23facc15' stroke-width='1.5' opacity='.88'/%3E%3C/svg%3E");
     }
     html[data-theme="summer"] {
-      --th-accent: #0369a1; --th-dark: #075985; --th-soft: #e0f2fe; --th-bg: #f0f9ff; --th-border: #7dd3fc; --th-ticker: #075985; --th-label: "☀️ Hè";
-      --th-fall: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Ccircle cx='20' cy='30' r='3' fill='%2338bdf8' fill-opacity='.25' stroke='%230ea5e9' stroke-opacity='.5'/%3E%3Ccircle cx='130' cy='70' r='5' fill='%2338bdf8' fill-opacity='.25' stroke='%230ea5e9' stroke-opacity='.5'/%3E%3Ccircle cx='200' cy='160' r='7' fill='%2338bdf8' fill-opacity='.25' stroke='%230ea5e9' stroke-opacity='.5'/%3E%3Ccircle cx='70' cy='190' r='3' fill='%2338bdf8' fill-opacity='.25' stroke='%230ea5e9' stroke-opacity='.5'/%3E%3Ccircle cx='160' cy='265' r='5' fill='%2338bdf8' fill-opacity='.25' stroke='%230ea5e9' stroke-opacity='.5'/%3E%3C/svg%3E");
+      --th-accent: #0284c7;
+      --th-dark: #0369a1;
+      --th-soft: #e0f2fe;
+      --th-bg: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #fef9c3 100%);
+      --th-header: linear-gradient(135deg, #0369a1 0%, #0284c7 55%, #06b6d4 100%);
+      --th-border: #38bdf8;
+      --th-ticker: linear-gradient(90deg, #075985, #0369a1, #075985);
+      --th-label: "MU A HE";
+      --th-fall: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Ccircle cx='30' cy='40' r='5' fill='%23ffffff' fill-opacity='.5' stroke='%230284c7' stroke-opacity='.55'/%3E%3Ccircle cx='135' cy='95' r='8' fill='%23e0f2fe' fill-opacity='.55' stroke='%230ea5e9' stroke-opacity='.55'/%3E%3Ccircle cx='195' cy='190' r='4' fill='%23ffffff' fill-opacity='.65'/%3E%3Cpath d='M60 250q8-7 16 0t16 0' fill='none' stroke='%230284c7' stroke-width='2' opacity='.45'/%3E%3C/svg%3E");
     }
     html[data-theme="autumn"] {
-      --th-accent: #b45309; --th-dark: #92400e; --th-soft: #fef3c7; --th-bg: #fdf6ec; --th-border: #e7b98a; --th-ticker: #7c2d12; --th-label: "🍁 Thu";
-      --th-fall: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Cpath transform='translate(20 30)' d='M0-9Q10 0 0 9Q-10 0 0-9ZM0 9v5' stroke='%23d97706' fill='%23d97706' opacity='.7'/%3E%3Cpath transform='translate(130 70) rotate(50)' d='M0-9Q10 0 0 9Q-10 0 0-9ZM0 9v5' stroke='%23b45309' fill='%23b45309' opacity='.7'/%3E%3Cpath transform='translate(200 160) rotate(110)' d='M0-9Q10 0 0 9Q-10 0 0-9ZM0 9v5' stroke='%23dc2626' fill='%23dc2626' opacity='.7'/%3E%3Cpath transform='translate(70 190) rotate(200)' d='M0-9Q10 0 0 9Q-10 0 0-9ZM0 9v5' stroke='%23d97706' fill='%23d97706' opacity='.7'/%3E%3C/svg%3E");
+      --th-accent: #c2410c;
+      --th-dark: #7c2d12;
+      --th-soft: #ffedd5;
+      --th-bg: linear-gradient(180deg, #fed7aa 0%, #fef3c7 50%, #fde68a 100%);
+      --th-header: linear-gradient(135deg, #7c2d12 0%, #c2410c 60%, #d97706 100%);
+      --th-border: #ea580c;
+      --th-ticker: linear-gradient(90deg, #7c2d12, #9a3412, #7c2d12);
+      --th-label: "MU A THU";
+      --th-fall: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Cpath transform='translate(34 45) rotate(-24)' d='M0-10Q11 0 0 10Q-11 0 0-10ZM0 10v5' fill='%23ea580c' stroke='%239a3412' opacity='.85'/%3E%3Cpath transform='translate(142 105) rotate(52)' d='M0-9Q10 0 0 9Q-10 0 0-9ZM0 9v5' fill='%23f59e0b' stroke='%23b45309' opacity='.9'/%3E%3Cpath transform='translate(194 210) rotate(135)' d='M0-10Q11 0 0 10Q-11 0 0-10ZM0 10v5' fill='%23dc2626' stroke='%237c2d12' opacity='.78'/%3E%3C/svg%3E");
     }
     html[data-theme="winter"] {
-      --th-accent: #4338ca; --th-dark: #3730a3; --th-soft: #eef2ff; --th-bg: #eef3fb; --th-border: #bfdbfe; --th-ticker: #1e3a8a; --th-label: "❄️ Đông";
-      --th-fall: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Ccircle cx='20' cy='30' r='2' fill='%2393c5fd' opacity='.85'/%3E%3Ccircle cx='130' cy='70' r='3' fill='%2393c5fd' opacity='.85'/%3E%3Ccircle cx='200' cy='160' r='4' fill='%2393c5fd' opacity='.85'/%3E%3Ccircle cx='70' cy='190' r='2' fill='%2393c5fd' opacity='.85'/%3E%3Ccircle cx='160' cy='265' r='3' fill='%2393c5fd' opacity='.85'/%3E%3C/svg%3E");
+      --th-accent: #4f46e5;
+      --th-dark: #1e1b4b;
+      --th-soft: #e0e7ff;
+      --th-bg: linear-gradient(180deg, #bfdbfe 0%, #eef2ff 50%, #e2e8f0 100%);
+      --th-header: linear-gradient(135deg, #1e1b4b 0%, #3730a3 60%, #4338ca 100%);
+      --th-border: #60a5fa;
+      --th-ticker: linear-gradient(90deg, #1e3a8a, #312e81, #1e3a8a);
+      --th-label: "MU A DONG";
+      --th-fall: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='300'%3E%3Cg transform='translate(36 45)' stroke='%23ffffff' stroke-width='1.8' opacity='.92'%3E%3Cline x1='-7' y1='0' x2='7' y2='0'/%3E%3Cline x1='0' y1='-7' x2='0' y2='7'/%3E%3Cline x1='-5' y1='-5' x2='5' y2='5'/%3E%3Cline x1='-5' y1='5' x2='5' y2='-5'/%3E%3C/g%3E%3Ccircle cx='145' cy='115' r='4' fill='%23ffffff' stroke='%2360a5fa' opacity='.9'/%3E%3Ccircle cx='198' cy='210' r='3' fill='%23eff6ff' stroke='%2393c5fd' opacity='.95'/%3E%3C/svg%3E");
     }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) body, :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .app-shell { background: var(--th-bg); }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) header { background: var(--th-soft); border-color: var(--th-border); }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .light-card, :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) #bottomNav, :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) dialog { border-color: var(--th-border); }
+
+    html[data-theme="tet"] #season-tet,
+    html[data-theme="summer"] #season-summer,
+    html[data-theme="autumn"] #season-autumn,
+    html[data-theme="winter"] #season-winter { display: block; }
+
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) body,
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .app-shell { background: var(--th-bg); }
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) header { background: var(--th-header); border-bottom: 2px solid var(--th-border); box-shadow: 0 4px 14px rgba(15, 23, 42, 0.14); }
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) header .text-slate-900,
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) header .text-slate-500 { color: #ffffff !important; }
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) #secretLogoN { background: #fef08a; color: var(--th-dark); box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55); }
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .light-card,
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) #bottomNav,
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) dialog { border-color: var(--th-border); box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); }
     :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .light-card:hover { border-color: var(--th-accent); }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .btn-mint { background: var(--th-soft); color: var(--th-dark); border-color: var(--th-accent); }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .btn-mint:is(:hover, :active) { background: var(--th-accent); color: #fff; }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .bg-emerald-600, :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .bg-emerald-500 { background-color: var(--th-accent); }
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .btn-mint { background: var(--th-accent); color: #ffffff; border-color: var(--th-border); }
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .btn-mint:is(:hover, :active) { background: var(--th-dark); color: #fef08a; }
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .bg-emerald-600,
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .bg-emerald-500 { background-color: var(--th-accent); }
     :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .bg-emerald-600:hover { background-color: var(--th-dark); }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .text-emerald-600, :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .text-emerald-700, :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .bnav-btn.active { color: var(--th-accent); }
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .text-emerald-600,
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .text-emerald-700,
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .bnav-btn.active { color: var(--th-accent); }
     :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .bg-emerald-50 { background-color: var(--th-soft); }
     :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .bnav-btn.active::before { background: var(--th-accent); }
     :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .chip-radio input:checked + span { background: var(--th-soft); border-color: var(--th-accent); color: var(--th-dark); }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .app-shell > header + div { background: var(--th-ticker); }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .site-footer { border-top: 3px solid var(--th-accent); }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .app-shell > header + div::before { content: var(--th-label); flex-shrink: 0; padding: 1px 6px; border-radius: 99px; background: #fff; color: var(--th-dark); font-size: 9.5px; font-weight: 800; }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) body::before { content: ""; position: fixed; left: 0; right: 0; top: -300px; bottom: 0; z-index: 35; pointer-events: none; background-image: var(--th-fall); background-repeat: repeat; animation: thFall 14s linear infinite; }
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .app-shell > header + div { background: var(--th-ticker); border-bottom: 1px solid var(--th-border); }
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .app-shell > header + div::before { content: var(--th-label); flex-shrink: 0; padding: 2px 8px; border-radius: 99px; background: #fef08a; color: var(--th-dark); font-size: 9px; font-weight: 900; }
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .site-footer { border-top: 4px solid var(--th-border); }
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) body::before { content: ""; position: fixed; left: 0; right: 0; top: -300px; bottom: 0; z-index: 35; pointer-events: none; background-image: var(--th-fall); background-repeat: repeat; animation: thFall 12s linear infinite; }
     @keyframes thFall { from { transform: translateY(0); } to { transform: translateY(300px); } }
-    @media (max-width: 480px) { :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) body::before { opacity: .5; animation-duration: 20s; } }
+    @media (max-width: 480px) { :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) body::before { opacity: .72; animation-duration: 17s; } }
     @media (max-width: 360px), (prefers-reduced-motion: reduce) { :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) body::before { display: none; } }
   </style>
   <script>
@@ -118,6 +166,101 @@
     </div>
 
     <main>
+      <!-- TẾT: Đèn lồng + Bao lì xì + Pháo hoa + Lời chúc (SVG thuần code) -->
+      <div id="season-tet" class="season-art border-2 border-amber-400 bg-gradient-to-r from-red-900 via-red-700 to-red-900 text-amber-200">
+        <svg viewBox="0 0 460 76" aria-hidden="true">
+          <line x1="0" y1="8" x2="460" y2="8" stroke="#facc15" stroke-width="2" stroke-dasharray="6 4"/>
+          <!-- Đèn lồng trái -->
+          <g transform="translate(46,8)">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#facc15" stroke-width="2"/>
+            <ellipse cx="0" cy="30" rx="16" ry="20" fill="#dc2626" stroke="#facc15" stroke-width="2"/>
+            <ellipse cx="0" cy="30" rx="7" ry="20" fill="none" stroke="#fde047" stroke-width="1.2"/>
+            <rect x="-8" y="10" width="16" height="4" rx="1" fill="#fbbf24"/>
+            <rect x="-8" y="49" width="16" height="4" rx="1" fill="#fbbf24"/>
+            <line x1="0" y1="53" x2="0" y2="65" stroke="#facc15" stroke-width="2"/>
+          </g>
+          <!-- Bao lì xì -->
+          <g transform="translate(120,24) rotate(-8)">
+            <rect x="0" y="0" width="24" height="34" rx="3" fill="#b91c1c" stroke="#facc15" stroke-width="1.8"/>
+            <path d="M0 10 Q12 18 24 10" fill="none" stroke="#facc15" stroke-width="1.8"/>
+            <circle cx="12" cy="22" r="4" fill="#facc15"/>
+          </g>
+          <!-- Pháo hoa trung tâm -->
+          <g transform="translate(230,36)" stroke="#fde047" stroke-width="2" stroke-linecap="round">
+            <circle cx="0" cy="0" r="4" fill="#fef08a" stroke="none"/>
+            <line x1="0" y1="-22" x2="0" y2="-10"/><line x1="0" y1="10" x2="0" y2="22"/>
+            <line x1="-22" y1="0" x2="-10" y2="0"/><line x1="10" y1="0" x2="22" y2="0"/>
+            <line x1="-15" y1="-15" x2="-7" y2="-7"/><line x1="7" y1="7" x2="15" y2="15"/>
+            <line x1="15" y1="-15" x2="7" y2="-7"/><line x1="-7" y1="7" x2="-15" y2="15"/>
+          </g>
+          <!-- Bao lì xì phải -->
+          <g transform="translate(316,24) rotate(8)">
+            <rect x="0" y="0" width="24" height="34" rx="3" fill="#b91c1c" stroke="#facc15" stroke-width="1.8"/>
+            <path d="M0 10 Q12 18 24 10" fill="none" stroke="#facc15" stroke-width="1.8"/>
+            <circle cx="12" cy="22" r="4" fill="#facc15"/>
+          </g>
+          <!-- Đèn lồng phải -->
+          <g transform="translate(414,8)">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#facc15" stroke-width="2"/>
+            <ellipse cx="0" cy="30" rx="16" ry="20" fill="#dc2626" stroke="#facc15" stroke-width="2"/>
+            <ellipse cx="0" cy="30" rx="7" ry="20" fill="none" stroke="#fde047" stroke-width="1.2"/>
+            <rect x="-8" y="10" width="16" height="4" rx="1" fill="#fbbf24"/>
+            <rect x="-8" y="49" width="16" height="4" rx="1" fill="#fbbf24"/>
+            <line x1="0" y1="53" x2="0" y2="65" stroke="#facc15" stroke-width="2"/>
+          </g>
+        </svg>
+        <div class="season-wish bg-red-950/70 text-amber-200 border-t border-amber-400/50">CHÚC MỪNG NĂM MỚI • VẠN SỰ NHƯ Ý • LỘC PHÁT 24/7</div>
+      </div>
+
+      <!-- MÙA HÈ: Biển mát mẻ + Mặt trời + Dù & Sóng (SVG thuần code) -->
+      <div id="season-summer" class="season-art border-2 border-sky-400 bg-gradient-to-b from-sky-300 via-cyan-200 to-sky-500 text-sky-950">
+        <svg viewBox="0 0 460 76" aria-hidden="true">
+          <circle cx="70" cy="28" r="14" fill="#facc15"/>
+          <g stroke="#fde047" stroke-width="2.5" stroke-linecap="round">
+            <line x1="70" y1="6" x2="70" y2="11"/><line x1="70" y1="45" x2="70" y2="50"/>
+            <line x1="48" y1="28" x2="53" y2="28"/><line x1="87" y1="28" x2="92" y2="28"/>
+            <line x1="54" y1="12" x2="58" y2="16"/><line x1="82" y1="40" x2="86" y2="44"/>
+          </g>
+          <!-- Dù biển -->
+          <g transform="translate(370,14)">
+            <path d="M0 24 Q24 -6 48 24 Z" fill="#f97316" stroke="#ffffff" stroke-width="1.5"/>
+            <line x1="24" y1="24" x2="24" y2="48" stroke="#0f172a" stroke-width="2.5"/>
+          </g>
+          <!-- Sóng biển -->
+          <path d="M0 54 Q38 42 76 54 T152 54 T228 54 T304 54 T380 54 T460 54 L460 76 L0 76 Z" fill="#0284c7"/>
+          <path d="M0 64 Q45 55 90 64 T180 64 T270 64 T360 64 T460 64 L460 76 L0 76 Z" fill="#0369a1"/>
+        </svg>
+        <div class="season-wish bg-sky-900/80 text-sky-100">BIỂN XANH NẮNG VÀNG • GIẢI NHIỆT CỰC MÁT • KÍCH HOẠT 24/7</div>
+      </div>
+
+      <!-- MÙA THU: Lá phong vàng + Trăng thu (SVG thuần code) -->
+      <div id="season-autumn" class="season-art border-2 border-orange-500 bg-gradient-to-r from-amber-800 via-orange-700 to-amber-900 text-amber-100">
+        <svg viewBox="0 0 460 72" aria-hidden="true">
+          <circle cx="230" cy="36" r="22" fill="#fef08a" opacity=".9"/>
+          <path transform="translate(75,36) rotate(-18)" d="M0-18 L6-6 L20-8 L10 3 L16 15 L0 9 L-16 15 L-10 3 L-20-8 L-6-6 Z" fill="#f97316"/>
+          <path transform="translate(385,36) rotate(22)" d="M0-18 L6-6 L20-8 L10 3 L16 15 L0 9 L-16 15 L-10 3 L-20-8 L-6-6 Z" fill="#ea580c"/>
+          <path d="M0 60 Q115 48 230 60 T460 60 L460 72 L0 72 Z" fill="#7c2d12"/>
+        </svg>
+        <div class="season-wish bg-amber-950/80 text-amber-200">THU VÀNG GIÓ NHẸ • ƯU ĐÃI RỰC RỠ • HỖ TRỢ 24/7</div>
+      </div>
+
+      <!-- MÙA ĐÔNG: Bông tuyết + Cây thông (SVG thuần code) -->
+      <div id="season-winter" class="season-art border-2 border-blue-400 bg-gradient-to-r from-slate-900 via-indigo-900 to-blue-900 text-blue-100">
+        <svg viewBox="0 0 460 72" aria-hidden="true">
+          <g transform="translate(70,36)" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round">
+            <line x1="-16" y1="0" x2="16" y2="0"/><line x1="0" y1="-16" x2="0" y2="16"/>
+            <line x1="-11" y1="-11" x2="11" y2="11"/><line x1="-11" y1="11" x2="11" y2="-11"/>
+          </g>
+          <polygon points="230,10 212,34 222,34 206,56 254,56 238,34 248,34" fill="#10b981" stroke="#bbf7d0" stroke-width="1.5"/>
+          <rect x="225" y="56" width="10" height="10" fill="#92400e"/>
+          <g transform="translate(390,36)" stroke="#bae6fd" stroke-width="2.5" stroke-linecap="round">
+            <line x1="-16" y1="0" x2="16" y2="0"/><line x1="0" y1="-16" x2="0" y2="16"/>
+            <line x1="-11" y1="-11" x2="11" y2="11"/><line x1="-11" y1="11" x2="11" y2="-11"/>
+          </g>
+        </svg>
+        <div class="season-wish bg-slate-950/80 text-sky-200">ĐÔNG SANG ẤM ÁP • SALE CUỐI NĂM • VẬN HÀNH 24/7</div>
+      </div>
+
       <section id="sec-home" class="space-y-4 w-full">
         <div class="space-y-2">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Dịch vụ nổi bật</h2>
