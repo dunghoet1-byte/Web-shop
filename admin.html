@@ -96,14 +96,15 @@
           </div>
           <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5 text-xs">
             <h3 class="font-bold text-slate-900 text-sm">Mã giảm giá</h3>
-            <div class="flex gap-2">
-              <input id="newPromoCode" type="text" placeholder="Mã (VD: VIP50K)" class="flex-1 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 uppercase">
-              <select id="newPromoType" class="w-24 rounded-lg border border-slate-300 bg-slate-50 px-2 py-1.5 font-semibold shrink-0">
+            <div class="grid grid-cols-2 gap-2">
+              <input id="newPromoCode" type="text" placeholder="Mã (VD: VIP50K)" class="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 uppercase">
+              <select id="newPromoType" class="rounded-lg border border-slate-300 bg-slate-50 px-2 py-1.5 font-semibold">
                 <option value="percent">% giảm</option>
                 <option value="fixed">Số tiền (đ)</option>
               </select>
-              <input id="newPromoVal" type="number" min="1" placeholder="Giá trị" class="w-24 rounded-lg border border-slate-300 bg-slate-50 px-2 py-1.5 shrink-0">
-              <button type="button" onclick="addPromoCode()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold shrink-0">Thêm</button>
+              <input id="newPromoVal" type="number" min="1" placeholder="Giá trị giảm" class="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5">
+              <input id="newPromoMaxUses" type="number" min="0" value="0" placeholder="Giới hạn lượt (0 = ∞)" class="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5">
+              <button type="button" onclick="addPromoCode()" class="col-span-2 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold">Lưu / Thêm mã</button>
             </div>
             <div id="adminPromoList" class="space-y-1.5"></div>
           </div>
@@ -170,12 +171,17 @@
     ];
     function normalizePromo(entry) {
       if (entry && typeof entry === 'object') {
-        return { type: entry.type === 'fixed' ? 'fixed' : 'percent', value: Number(entry.value) || 0 };
+        return {
+          type: entry.type === 'fixed' ? 'fixed' : 'percent',
+          value: Math.max(0, Number(entry.value) || 0),
+          maxUses: Math.max(0, Number(entry.maxUses) || 0),
+          usedCount: Math.max(0, Number(entry.usedCount) || 0)
+        };
       }
-      return { type: 'percent', value: Number(entry) || 0 };
+      return { type: 'percent', value: Math.max(0, Number(entry) || 0), maxUses: 0, usedCount: 0 };
     }
-    function defaultDB() { return { user: '', userContact: '', balance: 0, isAdmin: false, adminUser: 'dunghoet', adminPass: '10091990dung', settings: { ticker: 'Chào mừng bạn đến với LSHOP.FUN • Nhập mã LSHOP10 giảm ngay 10%!', freeDomain: '.tudong.click', maintenance: false, theme: 'default', promos: { LSHOP10: { type: 'percent', value: 10 } } }, accounts: [], templates: DEFAULT_TEMPLATES.map(t => ({ ...t })), list: [] }; }
-    function loadDB() { let db = defaultDB(); try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const p = JSON.parse(raw); db = { ...defaultDB(), ...p, settings: { ...defaultDB().settings, ...(p.settings || {}), theme: (p.settings && THEME_LABELS[p.settings.theme]) ? p.settings.theme : 'default', promos: (p.settings && p.settings.promos) ? p.settings.promos : { LSHOP10: { type: 'percent', value: 10 } } }, accounts: Array.isArray(p.accounts) && p.accounts.length ? p.accounts : defaultDB().accounts, templates: Array.isArray(p.templates) && p.templates.length ? p.templates : defaultDB().templates, list: Array.isArray(p.list) ? p.list : [] }; } } catch (e) {} db.isAdmin = false; return db; }
+    function defaultDB() { return { user: '', userContact: '', balance: 0, isAdmin: false, adminUser: 'dunghoet', adminPass: '10091990dung', settings: { ticker: 'Chào mừng bạn đến với LSHOP.FUN • Nhập mã LSHOP10 giảm ngay 10%!', freeDomain: '.tudong.click', maintenance: false, theme: 'default', promos: { LSHOP10: { type: 'percent', value: 10, maxUses: 100, usedCount: 0 } } }, accounts: [], templates: DEFAULT_TEMPLATES.map(t => ({ ...t })), list: [] }; }
+    function loadDB() { let db = defaultDB(); try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const p = JSON.parse(raw); db = { ...defaultDB(), ...p, settings: { ...defaultDB().settings, ...(p.settings || {}), theme: (p.settings && THEME_LABELS[p.settings.theme]) ? p.settings.theme : 'default', promos: (p.settings && p.settings.promos) ? p.settings.promos : { LSHOP10: { type: 'percent', value: 10, maxUses: 100, usedCount: 0 } } }, accounts: Array.isArray(p.accounts) && p.accounts.length ? p.accounts : defaultDB().accounts, templates: Array.isArray(p.templates) && p.templates.length ? p.templates : defaultDB().templates, list: Array.isArray(p.list) ? p.list : [] }; } } catch (e) {} db.isAdmin = false; return db; }
     let db = loadDB();
     function saveDB() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...db, isAdmin: false })); } catch (e) {} renderAll(); }
     function logout() { db.user = ''; db.userContact = ''; db.balance = 0; saveDB(); showToast('Đã đăng xuất'); }
@@ -258,7 +264,18 @@
       $('#adminPromoList').innerHTML = promoEntries.length ? promoEntries.map(([code, raw]) => {
         const p = normalizePromo(raw);
         const label = p.type === 'fixed' ? `Giảm ${vnd(p.value)}` : `Giảm ${p.value}%`;
-        return `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-800"><b>${esc(code)}</b> — ${label}</span><button type="button" onclick="deletePromoCode('${esc(code)}')" class="text-red-600 font-semibold">Xóa</button></div>`;
+        const usageText = p.maxUses > 0 ? `${p.usedCount}/${p.maxUses} lượt` : `${p.usedCount} lượt (∞)`;
+        const isFull = p.maxUses > 0 && p.usedCount >= p.maxUses;
+        return `<div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="min-w-0">
+            <div class="text-slate-800 truncate"><b>${esc(code)}</b> — ${label}</div>
+            <div class="text-[10.5px] ${isFull ? 'text-red-600 font-bold' : 'text-slate-500'}">Đã nhập: ${usageText}</div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="resetPromoCount('${esc(code)}')" class="text-slate-700 font-semibold">Reset</button>
+            <button type="button" onclick="deletePromoCode('${esc(code)}')" class="text-red-600 font-semibold">Xóa</button>
+          </div>
+        </div>`;
       }).join('') : '<div class="text-slate-400 text-[11px]">Chưa có mã giảm giá.</div>';
     }
     function saveSystemSettings() {
@@ -274,14 +291,23 @@
       const code = $('#newPromoCode').value.trim().toUpperCase();
       const type = $('#newPromoType').value === 'fixed' ? 'fixed' : 'percent';
       const val = Number($('#newPromoVal').value);
+      const maxUses = Math.max(0, Number($('#newPromoMaxUses').value) || 0);
       if (!code || !val || val < 1) return showToast('Mã hoặc giá trị không hợp lệ.');
       if (type === 'percent' && val > 90) return showToast('% giảm tối đa 90%.');
       if (!db.settings.promos || typeof db.settings.promos !== 'object') db.settings.promos = {};
-      db.settings.promos[code] = { type, value: val };
+      const prev = db.settings.promos[code] ? normalizePromo(db.settings.promos[code]) : { usedCount: 0 };
+      db.settings.promos[code] = { type, value: val, maxUses, usedCount: prev.usedCount };
       $('#newPromoCode').value = '';
       $('#newPromoVal').value = '';
+      $('#newPromoMaxUses').value = '0';
       saveDB();
-      showToast(`Đã thêm mã ${code}`);
+      showToast(`Đã lưu mã ${code}`);
+    }
+    function resetPromoCount(code) {
+      if (!db.settings.promos || !db.settings.promos[code]) return;
+      db.settings.promos[code] = { ...normalizePromo(db.settings.promos[code]), usedCount: 0 };
+      saveDB();
+      showToast(`Đã reset lượt mã ${code}`);
     }
     function deletePromoCode(code) { delete db.settings.promos[code]; saveDB(); showToast(`Đã xóa mã ${code}`); }
     function changeAdminPass() { const np = $('#newAdminPass').value; if (np.length < 6) return showToast('Mật khẩu Admin tối thiểu 6 ký tự.'); db.adminPass = np; $('#newAdminPass').value = ''; saveDB(); showToast('Đã đổi mật khẩu Admin!'); }
