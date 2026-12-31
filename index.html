@@ -330,8 +330,14 @@
       { id: 1, badge: 'Mẫu #1', shortTitle: 'Vòng Quay KC', desc: 'Tích hợp 4 vòng quay may mắn, mở hòm nhận thưởng, quản lý tỷ lệ trúng.', oldPrice: 100000, price: 50000, renewPrice: 40000, tag: 'VÒNG QUAY', img: 'https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=640&q=80' },
       { id: 5, badge: 'Mẫu #5', shortTitle: 'Shop Minecraft', desc: 'Shop đa game tổng hợp kèm hỗ trợ cài đặt hosting và SSL miễn phí.', oldPrice: 100000, price: 50000, renewPrice: 40000, tag: 'MINECRAFT', img: 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=640&q=80' }
     ];
+    function normalizePromo(entry) {
+      if (entry && typeof entry === 'object') {
+        return { type: entry.type === 'fixed' ? 'fixed' : 'percent', value: Number(entry.value) || 0 };
+      }
+      return { type: 'percent', value: Number(entry) || 0 };
+    }
     function defaultDB() {
-      return { user: '', userContact: '', balance: 0, isAdmin: false, adminUser: 'dunghoet', adminPass: '10091990dung', settings: { ticker: 'Chào mừng bạn đến với LSHOP.FUN • Nhập mã LSHOP10 giảm ngay 10%!', freeDomain: '.tudong.click', maintenance: false, promos: { LSHOP10: 10 } }, accounts: [], templates: DEFAULT_TEMPLATES.map(t => ({ ...t })), list: [] };
+      return { user: '', userContact: '', balance: 0, isAdmin: false, adminUser: 'dunghoet', adminPass: '10091990dung', settings: { ticker: 'Chào mừng bạn đến với LSHOP.FUN • Nhập mã LSHOP10 giảm ngay 10%!', freeDomain: '.tudong.click', maintenance: false, promos: { LSHOP10: { type: 'percent', value: 10 } } }, accounts: [], templates: DEFAULT_TEMPLATES.map(t => ({ ...t })), list: [] };
     }
     function loadDB() {
       let db = defaultDB();
@@ -339,7 +345,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const p = JSON.parse(raw);
-          db = { ...defaultDB(), ...p, settings: { ...defaultDB().settings, ...(p.settings || {}), promos: (p.settings && p.settings.promos) ? p.settings.promos : { LSHOP10: 10 } }, accounts: Array.isArray(p.accounts) && p.accounts.length ? p.accounts : defaultDB().accounts, templates: Array.isArray(p.templates) && p.templates.length ? p.templates : defaultDB().templates, list: Array.isArray(p.list) ? p.list : [] };
+          db = { ...defaultDB(), ...p, settings: { ...defaultDB().settings, ...(p.settings || {}), promos: (p.settings && p.settings.promos) ? p.settings.promos : { LSHOP10: { type: 'percent', value: 10 } } }, accounts: Array.isArray(p.accounts) && p.accounts.length ? p.accounts : defaultDB().accounts, templates: Array.isArray(p.templates) && p.templates.length ? p.templates : defaultDB().templates, list: Array.isArray(p.list) ? p.list : [] };
         }
       } catch (e) {}
       return db;
@@ -386,16 +392,56 @@
     }
 
     const demoDialog = $('#demoDialog'), createDialog = $('#createDialog');
-    let selectedTpl = null, createPromoPct = 0;
+    let selectedTpl = null, createPromo = { code: '', type: 'percent', value: 0 };
     function renderShopGrid() {
       $('#tplCountBadge').textContent = `${db.templates.length} mẫu`;
       $('#shopGrid').innerHTML = db.templates.map(tpl => `<div class="light-card rounded-xl overflow-hidden flex flex-col justify-between"><div>${getThumbHTML(tpl)}<div class="p-2 text-center"><h3 class="text-[12px] font-extrabold text-slate-900 truncate">${esc(tpl.shortTitle)}</h3><div class="flex items-center justify-center gap-1.5 mt-1"><span class="text-[10px] text-slate-400 line-through">${vnd(tpl.oldPrice)}</span><span class="text-[12px] font-extrabold text-red-600">${vnd(tpl.price)}</span></div></div></div><div class="px-2 pb-2 grid grid-cols-2 gap-1.5"><button type="button" onclick="openDemoModal(${tpl.id})" class="py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10.5px] font-bold">Xem thử</button><button type="button" onclick="openCreateModal(${tpl.id})" class="btn-mint py-1.5 rounded-lg text-[10.5px] font-extrabold">Tạo Ngay</button></div></div>`).join('');
     }
     function openDemoModal(id) { const tpl = db.templates.find(t => t.id === id); if (!tpl) return; $('#demoTitle').textContent = tpl.shortTitle; $('#demoContent').innerHTML = `<div class="rounded-xl overflow-hidden border border-slate-200">${getThumbHTML(tpl)}</div><div class="text-xs text-slate-600 leading-relaxed">${esc(tpl.desc || 'Giao diện chuẩn mobile, nạp thẻ tự động.')}</div><div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><span class="text-xs text-slate-500">Giá ưu đãi:</span><div><span class="text-xs text-slate-400 line-through mr-1.5">${vnd(tpl.oldPrice)}</span><span class="text-base font-black text-red-600">${vnd(tpl.price)}</span></div></div><button type="button" onclick="demoDialog.close(); openCreateModal(${tpl.id})" class="btn-mint w-full py-2.5 rounded-xl text-sm font-extrabold">Tạo Ngay mẫu này</button>`; demoDialog.showModal(); }
-    function openCreateModal(id) { if (db.settings.maintenance && !db.isAdmin) return showToast('Hệ thống đang bảo trì!'); selectedTpl = db.templates.find(t => t.id === id) || db.templates[0]; if (!selectedTpl) return; createPromoPct = 0; $('#createForm').reset(); $('#cPromoMsg').classList.add('hidden'); $('#cError').classList.add('hidden'); $('#createPreview').innerHTML = `<div class="rounded-xl overflow-hidden border border-slate-200">${getThumbHTML(selectedTpl)}</div>`; toggleCreateDomain(); recalcCreatePrice(); createDialog.showModal(); }
+    function openCreateModal(id) { if (db.settings.maintenance && !db.isAdmin) return showToast('Hệ thống đang bảo trì!'); selectedTpl = db.templates.find(t => t.id === id) || db.templates[0]; if (!selectedTpl) return; createPromo = { code: '', type: 'percent', value: 0 }; $('#createForm').reset(); $('#cPromoMsg').classList.add('hidden'); $('#cError').classList.add('hidden'); $('#createPreview').innerHTML = `<div class="rounded-xl overflow-hidden border border-slate-200">${getThumbHTML(selectedTpl)}</div>`; toggleCreateDomain(); recalcCreatePrice(); createDialog.showModal(); }
     function toggleCreateDomain() { const mode = document.querySelector('input[name="cDomainMode"]:checked').value; $('#cDomainFreeWrap').classList.toggle('hidden', mode !== 'free'); $('#cDomainCustom').classList.toggle('hidden', mode !== 'custom'); }
-    function recalcCreatePrice() { if (!selectedTpl) return 0; const m = Number($('#cDuration').value) || 1; const durMult = m === 1 ? 1 : m === 3 ? 3 * 0.9 : m === 6 ? 6 * 0.85 : 12 * 0.8; const total = Math.round(selectedTpl.price * durMult * (1 - createPromoPct / 100)); $('#cTotalPrice').textContent = vnd(total); const warn = $('#cBalWarn'); if (db.user && db.balance < total) { warn.textContent = `Số dư của bạn (${vnd(db.balance)}) chưa đủ. Hãy nạp thêm ${vnd(total - db.balance)}.`; warn.classList.remove('hidden'); } else warn.classList.add('hidden'); return total; }
-    function applyCreatePromo() { const code = $('#cPromo').value.trim().toUpperCase(); const msg = $('#cPromoMsg'); msg.classList.remove('hidden', 'text-emerald-600', 'text-red-500'); const pct = db.settings.promos && db.settings.promos[code]; if (pct) { createPromoPct = pct; msg.textContent = `✓ Đã áp dụng mã ${code} (Giảm ${pct}%)`; msg.classList.add('text-emerald-600'); } else { createPromoPct = 0; msg.textContent = '✕ Mã giảm giá không hợp lệ.'; msg.classList.add('text-red-500'); } recalcCreatePrice(); }
+    function getDurationMultiplier(months) {
+      const m = Number(months) || 1;
+      if (m === 3) return 3 * 0.9;
+      if (m === 6) return 6 * 0.85;
+      if (m === 12) return 12 * 0.8;
+      return 1;
+    }
+    function recalcCreatePrice() {
+      if (!selectedTpl) return 0;
+      const m = Number($('#cDuration').value) || 1;
+      const baseTotal = Math.round((Number(selectedTpl.price) || 0) * getDurationMultiplier(m));
+      let total = baseTotal;
+      if (createPromo.code && createPromo.value > 0) {
+        total = createPromo.type === 'fixed'
+          ? Math.max(0, baseTotal - createPromo.value)
+          : Math.round(baseTotal * (1 - Math.min(90, Math.max(0, createPromo.value)) / 100));
+      }
+      $('#cTotalPrice').textContent = vnd(total);
+      const warn = $('#cBalWarn');
+      if (db.user && db.balance < total) { warn.textContent = `Số dư của bạn (${vnd(db.balance)}) chưa đủ. Hãy nạp thêm ${vnd(total - db.balance)}.`; warn.classList.remove('hidden'); } else warn.classList.add('hidden');
+      return total;
+    }
+    function applyCreatePromo() {
+      const code = $('#cPromo').value.trim().toUpperCase();
+      const msg = $('#cPromoMsg');
+      msg.classList.remove('hidden', 'text-emerald-600', 'text-red-500');
+      const promos = (db.settings && db.settings.promos) || {};
+      const raw = promos[code];
+      if (raw !== undefined && raw !== null) {
+        const p = normalizePromo(raw);
+        createPromo = { code, ...p };
+        msg.textContent = p.type === 'fixed'
+          ? `✓ Đã áp dụng mã ${code} (Giảm ${vnd(p.value)})`
+          : `✓ Đã áp dụng mã ${code} (Giảm ${p.value}%)`;
+        msg.classList.add('text-emerald-600');
+      } else {
+        createPromo = { code: '', type: 'percent', value: 0 };
+        msg.textContent = '✕ Mã giảm giá không hợp lệ.';
+        msg.classList.add('text-red-500');
+      }
+      recalcCreatePrice();
+    }
     function syncBalance() { const acc = db.accounts.find(a => a.username === db.user); if (acc) acc.balance = db.balance; }
     function initShop() {
       $('#createForm').addEventListener('submit', e => {
@@ -489,9 +535,11 @@
 
   <script>
     (function () {
-      let lastUpdatedAt = 0, pulling = false;
+      let lastUpdatedAt = 0, pulling = false, saving = false, savingUntil = 0;
       async function pull(force = false) {
-        if (pulling) return; pulling = true;
+        if (pulling || saving) return;
+        if (!force && Date.now() < savingUntil) return;
+        pulling = true;
         try {
           const r = await fetch('/api/store?_=' + Date.now(), { cache: 'no-store' });
           if (!r.ok) return;
@@ -518,8 +566,13 @@
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
         if (typeof renderAll === 'function') renderAll();
         if (syncRemote) {
+          saving = true;
+          savingUntil = Date.now() + 3000;
           fetch('/api/store', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings: db.settings, templates: db.templates, list: db.list, accounts: db.accounts }) })
-            .then(r => r.json()).then(j => { if (j && j.store) lastUpdatedAt = j.store.updatedAt || Date.now(); }).catch(() => {});
+            .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(j => { if (j && j.store) lastUpdatedAt = j.store.updatedAt || Date.now(); })
+            .catch(() => { showToast('Lỗi lưu lên server, thử lại!'); })
+            .finally(() => { saving = false; });
         }
       };
       document.addEventListener('DOMContentLoaded', () => { pull(true); setInterval(() => pull(false), 4000); });
