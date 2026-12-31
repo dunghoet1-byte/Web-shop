@@ -8,260 +8,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
-        }
-      }
-    }
-</script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } }
+  </script>
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      max-width: 100vw;
-      overflow-x: hidden;
-      background: #f3f5f9;
-      color: #1e293b;
-      font-family: 'Inter', system-ui, sans-serif;
-    }
-
-    .app-shell {
-      max-width: 480px;
-      width: 100%;
-      margin: 0 auto;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 84px;
-      background: #f3f5f9;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    main {
-      flex: 1 0 auto;
-      width: 100%;
-      padding: 12px;
-      display: block;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    .light-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-    }
-
-    .btn-mint {
-      background: #f0fdf4;
-      color: #059669;
-      border: 1.5px solid #10b981;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .btn-mint:hover, .btn-mint:active {
-      background: #10b981;
-      color: #ffffff;
-    }
-
-    /* Ticker */
-    .ticker-wrap {
-      overflow: hidden;
-      white-space: nowrap;
-      width: 100%;
-    }
-    .ticker-move {
-      display: inline-block;
-      padding-left: 100%;
-      animation: ticker 22s linear infinite;
-    }
-    .ticker-move:hover {
-      animation-play-state: paused;
-    }
-    @keyframes ticker {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
-    }
-
-    /* Logo Tab strict layout */
-    #logoFormBox {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      width: 100%;
-    }
-    .logo-select-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      width: 100%;
-    }
-    .logo-select-row select {
-      width: 100%;
-      min-width: 0;
-      padding: 10px 8px;
-      font-size: 13px;
-    }
-    .logo-submit-btn {
-      width: 100%;
-      white-space: nowrap;
-      font-size: 14px;
-      padding: 12px;
-    }
-
-    /* Footer strict layout */
-    .site-footer {
-      width: 100%;
-      display: block;
-      background: #1e293b;
-      color: #e2e8f0;
-      padding: 20px 16px;
-      font-size: 12px;
-      line-height: 1.5;
-      word-break: break-word;
-      margin-top: 12px;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      width: 100%;
-    }
-
-    /* Bottom Navigation Bar */
-    #bottomNav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      height: 64px;
-      background: #ffffff;
-      border-top: 1px solid #e2e8f0;
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      z-index: 9999;
-      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
-    }
-    .bnav-btn {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 4px 2px;
-      border: none;
-      background: transparent;
-      color: #64748b;
-      cursor: pointer;
-      min-width: 0;
-      touch-action: manipulation;
-    }
-    .bnav-btn span {
-      font-size: 10px;
-      font-weight: 700;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-      display: block;
-    }
-    .bnav-btn.active {
-      color: #10b981;
-    }
-    .bnav-btn.active::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 24px;
-      height: 3px;
-      border-radius: 0 0 4px 4px;
-      background: #10b981;
-    }
-
-    /* Dialogs */
-    dialog {
-      margin: auto;
-      width: min(92vw, 430px);
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      background: #ffffff;
-      color: #0f172a;
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
-      max-height: 88vh;
-      overflow-y: auto;
-    }
-    dialog::backdrop {
-      background: rgba(15, 23, 42, 0.5);
-      backdrop-filter: blur(3px);
-    }
-
-    .chip-radio {
-      position: relative;
-      display: block;
-    }
-    .chip-radio input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-    .chip-radio span {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 9px 6px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      font-size: 12px;
-      font-weight: 700;
-      color: #334155;
-      cursor: pointer;
-    }
-    .chip-radio input:checked + span {
-      background: #ecfdf5;
-      border-color: #10b981;
-      color: #047857;
-    }
-</style>
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; width: 100%; max-width: 100vw; overflow-x: hidden; background: #f3f5f9; color: #1e293b; font-family: 'Inter', system-ui, sans-serif; }
+    .app-shell { max-width: 480px; width: 100%; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding-bottom: 84px; background: #f3f5f9; position: relative; overflow-x: hidden; }
+    main { flex: 1 0 auto; width: 100%; padding: 12px; display: block; }
+    input, select, textarea { width: 100%; min-width: 0; max-width: 100%; }
+    dialog { margin: auto; width: min(92vw, 430px); border-radius: 16px; border: 1px solid #e2e8f0; background: #ffffff; color: #0f172a; padding: 18px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2); max-height: 88vh; overflow-y: auto; }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(3px); }
+  </style>
 </head>
 <body>
-
   <div class="app-shell" style="padding-bottom:0">
     <header class="sticky top-0 z-30 bg-white border-b border-slate-200 px-3 py-2.5">
       <a href="index.html" class="text-sm font-black text-slate-900">← LSHOP.FUN</a>
     </header>
     <main>
-
-      <!-- SECTION 7: ADMIN DASHBOARD (HIDDEN, MINIMALIST) -->
       <section id="sec-admin" class="hidden space-y-3 w-full">
         <div class="flex items-center justify-between bg-white border border-slate-200 rounded-xl px-4 py-3">
           <div>
             <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Quản trị hệ thống</div>
             <div class="text-sm font-bold text-slate-900">Admin: <span id="adminHeaderName">dunghoet</span></div>
           </div>
-          <button type="button" onclick="adminLogout()"
-            class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-semibold">
-            Đăng xuất
-          </button>
+          <button type="button" onclick="adminLogout()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 text-xs font-semibold">Đăng xuất</button>
         </div>
 
         <div class="flex gap-1.5 overflow-x-auto pb-1">
@@ -272,25 +43,12 @@
           <button type="button" data-atab="settings" class="atab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0">Cài đặt</button>
         </div>
 
-        <!-- Admin Tab: Dashboard -->
         <div id="adminPanel-dashboard" class="space-y-2.5">
           <div class="grid grid-cols-2 gap-2.5">
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-              <div class="text-[11px] text-slate-500 font-medium">Doanh thu (đơn xong)</div>
-              <div id="statRevenue" class="text-base font-bold text-slate-900 mt-0.5 truncate">0 đ</div>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-              <div class="text-[11px] text-slate-500 font-medium">Đơn / Thẻ chờ duyệt</div>
-              <div id="statPending" class="text-base font-bold text-slate-900 mt-0.5">0</div>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-              <div class="text-[11px] text-slate-500 font-medium">Tổng người dùng</div>
-              <div id="statUsers" class="text-base font-bold text-slate-900 mt-0.5">0</div>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-              <div class="text-[11px] text-slate-500 font-medium">Tổng mẫu shop</div>
-              <div id="statTemplates" class="text-base font-bold text-slate-900 mt-0.5">0</div>
-            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-[11px] text-slate-500 font-medium">Doanh thu (đơn xong)</div><div id="statRevenue" class="text-base font-bold text-slate-900 mt-0.5 truncate">0 đ</div></div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-[11px] text-slate-500 font-medium">Đơn / Thẻ chờ duyệt</div><div id="statPending" class="text-base font-bold text-slate-900 mt-0.5">0</div></div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-[11px] text-slate-500 font-medium">Tổng người dùng</div><div id="statUsers" class="text-base font-bold text-slate-900 mt-0.5">0</div></div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3"><div class="text-[11px] text-slate-500 font-medium">Tổng mẫu shop</div><div id="statTemplates" class="text-base font-bold text-slate-900 mt-0.5">0</div></div>
           </div>
           <div class="bg-white border border-slate-200 rounded-xl p-3 text-xs text-slate-600 space-y-1.5">
             <div class="font-bold text-slate-900">Tóm tắt nhanh</div>
@@ -300,7 +58,6 @@
           </div>
         </div>
 
-        <!-- Admin Tab: Orders -->
         <div id="adminPanel-orders" class="hidden space-y-2.5">
           <div class="flex gap-1.5 overflow-x-auto pb-1">
             <button type="button" data-afilter="all" class="afilter-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 text-white shrink-0">Tất cả</button>
@@ -311,54 +68,31 @@
           <div id="adminList" class="space-y-2"></div>
         </div>
 
-        <!-- Admin Tab: Templates -->
         <div id="adminPanel-templates" class="hidden space-y-2.5">
-          <button type="button" onclick="openTplModal(null)" class="w-full py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">
-            + Thêm mẫu shop mới
-          </button>
+          <button type="button" onclick="openTplModal(null)" class="w-full py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">+ Thêm mẫu shop mới</button>
           <div id="adminTemplatesList" class="space-y-2"></div>
         </div>
 
-        <!-- Admin Tab: Users -->
-        <div id="adminPanel-users" class="hidden space-y-2">
-          <div id="adminUsersList" class="space-y-2"></div>
-        </div>
+        <div id="adminPanel-users" class="hidden space-y-2"><div id="adminUsersList" class="space-y-2"></div></div>
 
-        <!-- Admin Tab: Settings -->
         <div id="adminPanel-settings" class="hidden space-y-2.5">
           <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 text-xs">
             <h3 class="font-bold text-slate-900 text-sm">Cấu hình chung</h3>
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1">Nội dung thông báo chạy chữ (Ticker)</label>
-              <textarea id="setTicker" rows="2" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-800"></textarea>
-            </div>
-            <div>
-              <label class="block font-semibold text-slate-700 mb-1">Tên miền miễn phí mặc định</label>
-              <input id="setFreeDomain" type="text" placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-800">
-            </div>
-            <label class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer">
-              <span class="font-semibold text-slate-700">Bật chế độ bảo trì</span>
-              <input id="setMaintenance" type="checkbox" class="w-4 h-4 accent-slate-900">
-            </label>
+            <div><label class="block font-semibold text-slate-700 mb-1">Nội dung thông báo chạy chữ (Ticker)</label><textarea id="setTicker" rows="2" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-800"></textarea></div>
+            <div><label class="block font-semibold text-slate-700 mb-1">Tên miền miễn phí mặc định</label><input id="setFreeDomain" type="text" placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-800"></div>
+            <label class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer"><span class="font-semibold text-slate-700">Bật chế độ bảo trì</span><input id="setMaintenance" type="checkbox" class="w-4 h-4 accent-slate-900"></label>
             <button type="button" onclick="saveSystemSettings()" class="w-full py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold">Lưu cấu hình</button>
           </div>
-
           <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5 text-xs">
             <h3 class="font-bold text-slate-900 text-sm">Mã giảm giá</h3>
-            <div class="flex gap-2">
-              <input id="newPromoCode" type="text" placeholder="Nhập vào đây" class="flex-1 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 uppercase">
-              <input id="newPromoPct" type="number" min="1" max="90" placeholder="%" class="w-16 rounded-lg border border-slate-300 bg-slate-50 px-2 py-1.5">
-              <button type="button" onclick="addPromoCode()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold shrink-0">Thêm</button>
-            </div>
+            <div class="flex gap-2"><input id="newPromoCode" type="text" placeholder="Nhập vào đây" class="flex-1 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 uppercase"><input id="newPromoPct" type="number" min="1" max="90" placeholder="%" class="w-16 rounded-lg border border-slate-300 bg-slate-50 px-2 py-1.5"><button type="button" onclick="addPromoCode()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold shrink-0">Thêm</button></div>
             <div id="adminPromoList" class="space-y-1.5"></div>
           </div>
-
           <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5 text-xs">
             <h3 class="font-bold text-slate-900 text-sm">Đổi mật khẩu Admin</h3>
             <input id="newAdminPass" type="password" minlength="6" placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2">
             <button type="button" onclick="changeAdminPass()" class="w-full py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold">Cập nhật mật khẩu</button>
           </div>
-
           <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2 text-xs">
             <h3 class="font-bold text-slate-900 text-sm">Sao lưu / Khôi phục / Reset</h3>
             <div class="grid grid-cols-2 gap-2">
@@ -370,92 +104,36 @@
           </div>
         </div>
       </section>
-
     </main>
   </div>
 
-  <!-- MODAL: ADMIN LOGIN -->
   <dialog id="adminLoginDialog">
-    <div class="flex items-center justify-between mb-3">
-      <h3 class="text-base font-extrabold text-slate-900">Đăng nhập Quản trị viên</h3>
-      <button type="button" onclick="adminLoginDialog.close()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold">✕</button>
-    </div>
+    <div class="flex items-center justify-between mb-3"><h3 class="text-base font-extrabold text-slate-900">Đăng nhập Quản trị viên</h3><button type="button" onclick="adminLoginDialog.close()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold">✕</button></div>
     <div id="adminLoginError" class="hidden mb-3 px-3 py-2 rounded-lg bg-red-50 border border-red-200 text-red-600 text-xs font-semibold"></div>
     <form id="adminLoginForm" class="space-y-2.5" novalidate>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Tài khoản</label>
-        <input name="adminUser" autocomplete="off" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu</label>
-        <input name="adminPass" type="password" autocomplete="off" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
-      </div>
+      <div><label class="block text-xs font-bold text-slate-700 mb-1">Tài khoản</label><input name="adminUser" autocomplete="off" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
+      <div><label class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu</label><input name="adminPass" type="password" autocomplete="off" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
       <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-extrabold">Đăng nhập</button>
     </form>
   </dialog>
 
-  <!-- MODAL: ADMIN TEMPLATE CRUD -->
   <dialog id="tplDialog">
-    <div class="flex items-center justify-between mb-3">
-      <h3 id="tplDlgTitle" class="text-base font-extrabold text-slate-900">Thêm / Sửa mẫu shop</h3>
-      <button type="button" onclick="tplDialog.close()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold">✕</button>
-    </div>
+    <div class="flex items-center justify-between mb-3"><h3 id="tplDlgTitle" class="text-base font-extrabold text-slate-900">Thêm / Sửa mẫu shop</h3><button type="button" onclick="tplDialog.close()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold">✕</button></div>
     <div class="space-y-2.5 text-xs">
-      <div class="w-full aspect-video rounded-xl overflow-hidden border border-slate-200 bg-slate-900 relative">
-        <img id="editTplPreview" src="" alt="Preview" class="w-full h-full object-contain">
-        <span id="editTplBadgePreview" class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-slate-900/90 text-white text-[10px] font-bold"></span>
-      </div>
-      <div class="grid grid-cols-3 gap-2">
-        <div class="col-span-2">
-          <label class="block font-bold text-slate-700 mb-1">Tên mẫu</label>
-          <input id="editTplName" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5">
-        </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Badge</label>
-          <input id="editTplBadge" type="text" oninput="document.getElementById('editTplBadgePreview').textContent = this.value" class="rounded-lg border border-slate-300 px-2.5 py-1.5">
-        </div>
-      </div>
-      <div class="grid grid-cols-3 gap-2">
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Tag game</label>
-          <input id="editTplTag" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5">
-        </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Giá gốc (đ)</label>
-          <input id="editTplOldPrice" type="number" min="0" step="1000" class="rounded-lg border border-slate-300 px-2.5 py-1.5">
-        </div>
-        <div>
-          <label class="block font-bold text-slate-700 mb-1">Giá bán (đ)</label>
-          <input id="editTplPrice" type="number" min="0" step="1000" class="rounded-lg border border-slate-300 px-2.5 py-1.5">
-        </div>
-      </div>
-      <div>
-        <label class="block font-bold text-slate-700 mb-1">Mô tả / tính năng</label>
-        <textarea id="editTplDesc" rows="2" class="rounded-lg border border-slate-300 px-2.5 py-1.5"></textarea>
-      </div>
-      <div>
-        <label class="block font-bold text-slate-700 mb-1">Link ảnh (.jpg, .png, .webp)</label>
-        <input id="editTplImgUrl" type="url" oninput="if(this.value.trim()) document.getElementById('editTplPreview').src = this.value.trim()" placeholder="https://..." class="rounded-lg border border-slate-300 px-2.5 py-1.5">
-      </div>
-      <div>
-        <label class="block font-bold text-slate-700 mb-1">Hoặc tải ảnh từ thiết bị</label>
-        <input id="editTplImgFile" type="file" accept="image/*" class="text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-slate-900 file:text-white file:font-semibold">
-      </div>
-      <div class="flex gap-2 pt-1">
-        <button type="button" onclick="tplDialog.close()" class="flex-1 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold">Hủy</button>
-        <button type="button" onclick="saveTplModal()" class="flex-1 py-2 rounded-lg bg-slate-900 text-white font-semibold">Lưu mẫu</button>
-      </div>
+      <div class="w-full aspect-video rounded-xl overflow-hidden border border-slate-200 bg-slate-900 relative"><img id="editTplPreview" src="" alt="Preview" class="w-full h-full object-contain"><span id="editTplBadgePreview" class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-slate-900/90 text-white text-[10px] font-bold"></span></div>
+      <div class="grid grid-cols-3 gap-2"><div class="col-span-2"><label class="block font-bold text-slate-700 mb-1">Tên mẫu</label><input id="editTplName" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5"></div><div><label class="block font-bold text-slate-700 mb-1">Badge</label><input id="editTplBadge" type="text" oninput="document.getElementById('editTplBadgePreview').textContent = this.value" class="rounded-lg border border-slate-300 px-2.5 py-1.5"></div></div>
+      <div class="grid grid-cols-3 gap-2"><div><label class="block font-bold text-slate-700 mb-1">Tag game</label><input id="editTplTag" type="text" class="rounded-lg border border-slate-300 px-2.5 py-1.5"></div><div><label class="block font-bold text-slate-700 mb-1">Giá gốc (đ)</label><input id="editTplOldPrice" type="number" min="0" step="1000" class="rounded-lg border border-slate-300 px-2.5 py-1.5"></div><div><label class="block font-bold text-slate-700 mb-1">Giá bán (đ)</label><input id="editTplPrice" type="number" min="0" step="1000" class="rounded-lg border border-slate-300 px-2.5 py-1.5"></div></div>
+      <div><label class="block font-bold text-slate-700 mb-1">Mô tả / tính năng</label><textarea id="editTplDesc" rows="2" class="rounded-lg border border-slate-300 px-2.5 py-1.5"></textarea></div>
+      <div><label class="block font-bold text-slate-700 mb-1">Link ảnh (.jpg, .png, .webp)</label><input id="editTplImgUrl" type="url" oninput="if(this.value.trim()) document.getElementById('editTplPreview').src = this.value.trim()" placeholder="https://..." class="rounded-lg border border-slate-300 px-2.5 py-1.5"></div>
+      <div><label class="block font-bold text-slate-700 mb-1">Hoặc tải ảnh từ thiết bị</label><input id="editTplImgFile" type="file" accept="image/*" class="text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:bg-slate-900 file:text-white file:font-semibold"></div>
+      <div class="flex gap-2 pt-1"><button type="button" onclick="tplDialog.close()" class="flex-1 py-2 rounded-lg bg-slate-100 text-slate-700 font-semibold">Hủy</button><button type="button" onclick="saveTplModal()" class="flex-1 py-2 rounded-lg bg-slate-900 text-white font-semibold">Lưu mẫu</button></div>
     </div>
   </dialog>
 
-  <!-- TOAST -->
   <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[10000] px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-bold shadow-xl hidden whitespace-nowrap max-w-[92vw] truncate"></div>
 
   <script>
-// Dữ liệu mẫu, lưu/đọc localStorage, đăng xuất
-
     const STORAGE_KEY = 'lshop_fun_demo';
-
     const DEFAULT_TEMPLATES = [
       { id: 6, badge: 'Mẫu #6', shortTitle: 'Shop Free Fire VIP', desc: 'Nạp thẻ tự động, vòng quay kim cương, rút KC về nick, giao diện mobile chuẩn SEO.', oldPrice: 100000, price: 50000, renewPrice: 40000, tag: 'FREE FIRE', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=640&q=80' },
       { id: 4, badge: 'Mẫu #4', shortTitle: 'Shop Roblox Blox', desc: 'Bán nick Blox Fruits tự động 24/7, tích hợp nạp thẻ & chuyển khoản ngân hàng.', oldPrice: 100000, price: 50000, renewPrice: 40000, tag: 'ROBLOX', img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=640&q=80' },
@@ -464,129 +142,23 @@
       { id: 1, badge: 'Mẫu #1', shortTitle: 'Vòng Quay KC', desc: 'Tích hợp 4 vòng quay may mắn, mở hòm nhận thưởng, quản lý tỷ lệ trúng.', oldPrice: 100000, price: 50000, renewPrice: 40000, tag: 'VÒNG QUAY', img: 'https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=640&q=80' },
       { id: 5, badge: 'Mẫu #5', shortTitle: 'Shop Minecraft', desc: 'Shop đa game tổng hợp kèm hỗ trợ cài đặt hosting và SSL miễn phí.', oldPrice: 100000, price: 50000, renewPrice: 40000, tag: 'MINECRAFT', img: 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=640&q=80' }
     ];
-
-    function defaultDB() {
-      return {
-        user: '',
-        userContact: '',
-        balance: 0,
-        isAdmin: false,
-        adminUser: 'dunghoet',
-        adminPass: '10091990dung',
-        settings: {
-          ticker: 'Chào mừng bạn đến với LSHOP.FUN • Nhập mã LSHOP10 giảm ngay 10%!',
-          freeDomain: '.tudong.click',
-          maintenance: false,
-          promos: { LSHOP10: 10 }
-        },
-        accounts: [],
-        templates: DEFAULT_TEMPLATES.map(t => ({ ...t })),
-        list: []
-      };
-    }
-
-function loadDB() {
-  let db = defaultDB();
-  try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const p = JSON.parse(raw);
-        db = {
-          ...defaultDB(),
-          ...p,
-          settings: {
-            ...defaultDB().settings,
-            ...(p.settings || {}),
-            promos: (p.settings && p.settings.promos) ? p.settings.promos : { LSHOP10: 10 }
-          },
-          accounts: Array.isArray(p.accounts) && p.accounts.length ? p.accounts : defaultDB().accounts,
-          templates: Array.isArray(p.templates) && p.templates.length ? p.templates : defaultDB().templates,
-          list: Array.isArray(p.list) ? p.list : []
-        };
-      }
-    } catch (e) {}
-  return db;
-}
-let db = loadDB();
-
-    function saveDB() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
-      renderAll();
-    }
-
-    function logout() {
-      db.user = '';
-      db.userContact = '';
-      db.balance = 0;
-      saveDB();
-      showToast('Đã đăng xuất');
-    }
-
-// Đồng bộ khi trang khác (index/admin) đang mở cùng lúc sửa dữ liệu
-window.addEventListener('storage', () => { db = loadDB(); renderAll(); });
-</script>
-  <script>
-// Hàm dùng chung: định dạng tiền/ngày, thông báo, ảnh mẫu shop
+    function defaultDB() { return { user: '', userContact: '', balance: 0, isAdmin: false, adminUser: 'dunghoet', adminPass: '10091990dung', settings: { ticker: 'Chào mừng bạn đến với LSHOP.FUN • Nhập mã LSHOP10 giảm ngay 10%!', freeDomain: '.tudong.click', maintenance: false, promos: { LSHOP10: 10 } }, accounts: [], templates: DEFAULT_TEMPLATES.map(t => ({ ...t })), list: [] }; }
+    function loadDB() { let db = defaultDB(); try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const p = JSON.parse(raw); db = { ...defaultDB(), ...p, settings: { ...defaultDB().settings, ...(p.settings || {}), promos: (p.settings && p.settings.promos) ? p.settings.promos : { LSHOP10: 10 } }, accounts: Array.isArray(p.accounts) && p.accounts.length ? p.accounts : defaultDB().accounts, templates: Array.isArray(p.templates) && p.templates.length ? p.templates : defaultDB().templates, list: Array.isArray(p.list) ? p.list : [] }; } } catch (e) {} return db; }
+    let db = loadDB();
+    function saveDB() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {} renderAll(); }
+    function logout() { db.user = ''; db.userContact = ''; db.balance = 0; saveDB(); showToast('Đã đăng xuất'); }
+    window.addEventListener('storage', () => { db = loadDB(); renderAll(); });
 
     const $ = s => document.querySelector(s);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
     const vnd = n => Number(n || 0).toLocaleString('vi-VN') + ' đ';
-    const formatDate = d => {
-      const pad = n => String(n).padStart(2, '0');
-      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-    };
+    let toastTimer = null;
+    function showToast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 2600); }
+    function getThumbHTML(tpl) { return `<div class="relative w-full aspect-video bg-slate-900 overflow-hidden"><img src="${esc(tpl.img)}" alt="${esc(tpl.shortTitle)}" loading="lazy" onerror="this.src='https://placehold.co/640x360/0f172a/67e8f9?text=LSHOP.FUN'" class="w-full h-full object-contain"><div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/30"></div><span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-slate-950/80 text-white text-[9px] font-bold uppercase">${esc(tpl.tag || 'GAME')}</span><span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-extrabold">${esc(tpl.badge)}</span></div>`; }
 
-let toastTimer = null;
-
-    function showToast(msg) {
-      const el = $('#toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
-    }
-
-    function copyText(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Đã sao chép thông tin!');
-      } catch (e) {
-        showToast('Không thể sao chép.');
-      }
-      ta.remove();
-    }
-
-    function getThumbHTML(tpl) {
-      return `
-        <div class="relative w-full aspect-video bg-slate-900 overflow-hidden">
-          <img src="${esc(tpl.img)}" alt="${esc(tpl.shortTitle)}" loading="lazy"
-            onerror="this.src='https://placehold.co/640x360/0f172a/67e8f9?text=LSHOP.FUN'" class="w-full h-full object-contain">
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/30"></div>
-          <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-slate-950/80 text-white text-[9px] font-bold uppercase">${esc(tpl.tag || 'GAME')}</span>
-          <span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-extrabold">${esc(tpl.badge)}</span>
-        </div>
-      `;
-    }
-</script>
-  <script>
-// Trang quản trị: đăng nhập, tổng quan, đơn & thẻ, người dùng
-
-const adminLoginDialog = $('#adminLoginDialog');
-let adminOrderFilter = 'all';
-
-// Chưa đăng nhập thì ẩn bảng quản trị và hiện form đăng nhập
-function renderAll() {
-  $('#sec-admin').classList.toggle('hidden', !db.isAdmin);
-  if (db.isAdmin) renderAdmin();
-  else if (!adminLoginDialog.open) adminLoginDialog.showModal();
-}
-
+    const adminLoginDialog = $('#adminLoginDialog');
+    let adminOrderFilter = 'all';
+    function renderAll() { $('#sec-admin').classList.toggle('hidden', !db.isAdmin); if (db.isAdmin) renderAdmin(); else if (!adminLoginDialog.open) adminLoginDialog.showModal(); }
     function renderAdmin() {
       $('#adminHeaderName').textContent = db.adminUser;
       const doneOrders = db.list.filter(r => r.kind !== 'topup' && r.st === 'done');
@@ -594,361 +166,83 @@ function renderAll() {
       const pendingCount = db.list.filter(r => r.st === 'pending').length;
       const totalBal = db.accounts.reduce((s, a) => s + (a.balance || 0), 0);
       const topupOk = db.list.filter(r => r.kind === 'topup' && r.st === 'done').reduce((s, r) => s + (r.amount || 0), 0);
-
-      $('#statRevenue').textContent = vnd(revenue);
-      $('#statPending').textContent = pendingCount;
-      $('#statUsers').textContent = db.accounts.length;
-      $('#statTemplates').textContent = db.templates.length;
-      $('#statTotalBal').textContent = vnd(totalBal);
-      $('#statTopupOk').textContent = vnd(topupOk);
-      $('#statMaint').textContent = db.settings.maintenance ? 'Đang bật' : 'Đang tắt';
-
-      let list = db.list.map((r, i) => ({ r, i }));
-      if (adminOrderFilter !== 'all') list = list.filter(x => x.r.st === adminOrderFilter);
-      $('#adminList').innerHTML = list.length ? list.map(({ r, i }) => `
-        <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <b class="text-slate-900 truncate">${esc(r.type)}</b>
-            <span class="font-bold text-slate-900 shrink-0">${vnd(r.amount)}</span>
-          </div>
-          <div class="text-slate-500 text-[11px] break-words">Khách: <b class="text-slate-700">${esc(r.user)}</b> · ${esc(r.info)}</div>
-          <div class="flex gap-1.5 pt-1">
-            ${r.st === 'pending' ? `
-              <button type="button" onclick="adminHandleOrder(${i}, true)" class="flex-1 py-1.5 rounded-lg bg-slate-900 text-white font-semibold">Duyệt</button>
-              <button type="button" onclick="adminHandleOrder(${i}, false)" class="flex-1 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 font-semibold">Từ chối</button>
-            ` : `<span class="flex-1 py-1.5 text-[11px] font-semibold text-slate-500">${r.st === 'done' ? 'Hoàn thành' : 'Từ chối'}</span>`}
-            <button type="button" onclick="adminDeleteOrder(${i})" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-red-600 font-semibold">Xóa</button>
-          </div>
-        </div>
-      `).join('') : '<div class="bg-white border border-slate-200 rounded-xl p-4 text-center text-xs text-slate-400">Không có đơn nào.</div>';
-
-  renderAdminTemplates();
-  renderAdminUsers();
-  renderAdminSettings();
-}
-
-function renderAdminUsers() {
-      $('#adminUsersList').innerHTML = db.accounts.length ? db.accounts.map((u, i) => `
-        <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <b class="text-slate-900">${esc(u.username)}</b>
-              ${u.locked ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-red-50 border border-red-200 text-red-600 text-[9px] font-semibold">Đã khóa</span>' : ''}
-              <div class="text-[11px] text-slate-500 truncate">${esc(u.contact)}</div>
-            </div>
-            <div class="font-bold text-slate-900 shrink-0">${vnd(u.balance)}</div>
-          </div>
-          <div class="flex gap-1.5">
-            <button type="button" onclick="adminAdjustBal(${i}, 50000)" class="flex-1 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 font-semibold">+50k</button>
-            <button type="button" onclick="adminAdjustBal(${i}, -50000)" class="flex-1 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 font-semibold">-50k</button>
-            <button type="button" onclick="adminToggleLock(${i})" class="flex-1 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold">${u.locked ? 'Mở' : 'Khóa'}</button>
-            <button type="button" onclick="adminDeleteUser(${i})" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-red-600 font-semibold">Xóa</button>
-          </div>
-        </div>
-      `).join('') : '<div class="bg-white border border-slate-200 rounded-xl p-4 text-center text-xs text-slate-400">Chưa có người dùng.</div>';
-}
-
-    function adminLogout() {
-      db.isAdmin = false;
-      saveDB();
-      location.href = 'index.html';
+      $('#statRevenue').textContent = vnd(revenue); $('#statPending').textContent = pendingCount; $('#statUsers').textContent = db.accounts.length; $('#statTemplates').textContent = db.templates.length; $('#statTotalBal').textContent = vnd(totalBal); $('#statTopupOk').textContent = vnd(topupOk); $('#statMaint').textContent = db.settings.maintenance ? 'Đang bật' : 'Đang tắt';
+      let list = db.list.map((r, i) => ({ r, i })); if (adminOrderFilter !== 'all') list = list.filter(x => x.r.st === adminOrderFilter);
+      $('#adminList').innerHTML = list.length ? list.map(({ r, i }) => `<div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5 text-xs"><div class="flex items-center justify-between gap-2"><b class="text-slate-900 truncate">${esc(r.type)}</b><span class="font-bold text-slate-900 shrink-0">${vnd(r.amount)}</span></div><div class="text-slate-500 text-[11px] break-words">Khách: <b class="text-slate-700">${esc(r.user)}</b> · ${esc(r.info)}</div><div class="flex gap-1.5 pt-1">${r.st === 'pending' ? `<button type="button" onclick="adminHandleOrder(${i}, true)" class="flex-1 py-1.5 rounded-lg bg-slate-900 text-white font-semibold">Duyệt</button><button type="button" onclick="adminHandleOrder(${i}, false)" class="flex-1 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 font-semibold">Từ chối</button>` : `<span class="flex-1 py-1.5 text-[11px] font-semibold text-slate-500">${r.st === 'done' ? 'Hoàn thành' : 'Từ chối'}</span>`}<button type="button" onclick="adminDeleteOrder(${i})" class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-red-600 font-semibold">Xóa</button></div></div>`).join('') : '<div class="bg-white border border-slate-200 rounded-xl p-4 text-center text-xs text-slate-400">Không có đơn nào.</div>';
+      renderAdminTemplates(); renderAdminUsers(); renderAdminSettings();
     }
+    function renderAdminUsers() { $('#adminUsersList').innerHTML = db.accounts.length ? db.accounts.map((u, i) => `<div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2 text-xs"><div class="flex items-center justify-between gap-2"><div class="min-w-0"><b class="text-slate-900">${esc(u.username)}</b>${u.locked ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-red-50 border border-red-200 text-red-600 text-[9px] font-semibold">Đã khóa</span>' : ''}<div class="text-[11px] text-slate-500 truncate">${esc(u.contact)}</div></div><div class="font-bold text-slate-900 shrink-0">${vnd(u.balance)}</div></div><div class="flex gap-1.5"><button type="button" onclick="adminAdjustBal(${i}, 50000)" class="flex-1 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 font-semibold">+50k</button><button type="button" onclick="adminAdjustBal(${i}, -50000)" class="flex-1 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 font-semibold">-50k</button><button type="button" onclick="adminToggleLock(${i})" class="flex-1 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold">${u.locked ? 'Mở' : 'Khóa'}</button><button type="button" onclick="adminDeleteUser(${i})" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-red-600 font-semibold">Xóa</button></div></div>`).join('') : '<div class="bg-white border border-slate-200 rounded-xl p-4 text-center text-xs text-slate-400">Chưa có người dùng.</div>'; }
+    function adminLogout() { db.isAdmin = false; saveDB(); location.href = 'index.html'; }
+    function switchAdminTab(tab) { ['dashboard', 'orders', 'templates', 'users', 'settings'].forEach(t => $('#adminPanel-' + t).classList.toggle('hidden', t !== tab)); document.querySelectorAll('.atab-btn').forEach(b => b.className = b.dataset.atab === tab ? 'atab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white border border-slate-900 shrink-0' : 'atab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0'); }
+    function adminHandleOrder(idx, approve) { const r = db.list[idx]; if (!r || r.st !== 'pending') return; r.st = approve ? 'done' : 'rejected'; const acc = db.accounts.find(a => a.username === r.user); if (r.kind === 'topup' && approve) { if (acc) acc.balance = (acc.balance || 0) + r.amount; if (r.user === db.user) db.balance += r.amount; } if (r.kind === 'buy' && !approve) { if (acc) acc.balance = (acc.balance || 0) + r.amount; if (r.user === db.user) db.balance += r.amount; } saveDB(); showToast(approve ? 'Đã duyệt!' : 'Đã từ chối!'); }
+    function adminDeleteOrder(idx) { db.list.splice(idx, 1); saveDB(); showToast('Đã xóa đơn hàng.'); }
+    function adminAdjustBal(idx, delta) { const u = db.accounts[idx]; if (!u) return; u.balance = Math.max(0, (u.balance || 0) + delta); if (db.user === u.username) db.balance = u.balance; saveDB(); showToast(`Đã cập nhật số dư cho ${u.username}`); }
+    function adminToggleLock(idx) { const u = db.accounts[idx]; if (!u) return; u.locked = !u.locked; if (u.locked && db.user === u.username) logout(); saveDB(); showToast(u.locked ? `Đã khóa ${u.username}` : `Đã mở khóa ${u.username}`); }
+    function adminDeleteUser(idx) { const u = db.accounts[idx]; if (!u) return; if (db.user === u.username) logout(); db.accounts.splice(idx, 1); saveDB(); showToast(`Đã xóa user ${u.username}`); }
 
-    function switchAdminTab(tab) {
-      ['dashboard', 'orders', 'templates', 'users', 'settings'].forEach(t => {
-        $('#adminPanel-' + t).classList.toggle('hidden', t !== tab);
-      });
-      document.querySelectorAll('.atab-btn').forEach(b => {
-        const active = b.dataset.atab === tab;
-        b.className = active
-          ? 'atab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white border border-slate-900 shrink-0'
-          : 'atab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
-      });
-    }
+    const tplDialog = $('#tplDialog');
+    let editingTplId = null, uploadedBase64 = '';
+    function renderAdminTemplates() { $('#adminTemplatesList').innerHTML = db.templates.map(tpl => `<div class="bg-white border border-slate-200 rounded-xl p-2.5 flex items-center gap-2.5"><img src="${esc(tpl.img)}" alt="" class="w-14 h-10 rounded-lg object-contain bg-slate-100 border border-slate-200 shrink-0"><div class="flex-1 min-w-0"><div class="text-xs font-bold text-slate-900 truncate">${esc(tpl.badge)} · ${esc(tpl.shortTitle)}</div><div class="text-[11px] text-slate-500">${vnd(tpl.price)}</div></div><div class="flex gap-1 shrink-0"><button type="button" onclick="openTplModal(${tpl.id})" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-[10.5px] font-semibold">Sửa</button><button type="button" onclick="deleteTpl(${tpl.id})" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-red-600 text-[10.5px] font-semibold">Xóa</button></div></div>`).join(''); }
+    function openTplModal(id) { editingTplId = id; uploadedBase64 = ''; $('#editTplImgFile').value = ''; if (id === null) { $('#tplDlgTitle').textContent = 'Thêm mẫu shop mới'; $('#editTplName').value = ''; $('#editTplBadge').value = `Mẫu #${db.templates.length + 1}`; $('#editTplBadgePreview').textContent = `Mẫu #${db.templates.length + 1}`; $('#editTplTag').value = 'GAME'; $('#editTplOldPrice').value = 100000; $('#editTplPrice').value = 50000; $('#editTplDesc').value = ''; $('#editTplImgUrl').value = 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=640&q=80'; $('#editTplPreview').src = $('#editTplImgUrl').value; } else { const tpl = db.templates.find(t => t.id === id); if (!tpl) return; $('#tplDlgTitle').textContent = `Sửa ${tpl.badge}`; $('#editTplName').value = tpl.shortTitle; $('#editTplBadge').value = tpl.badge; $('#editTplBadgePreview').textContent = tpl.badge; $('#editTplTag').value = tpl.tag || 'GAME'; $('#editTplOldPrice').value = tpl.oldPrice; $('#editTplPrice').value = tpl.price; $('#editTplDesc').value = tpl.desc || ''; $('#editTplImgUrl').value = tpl.img && !tpl.img.startsWith('data:') ? tpl.img : ''; $('#editTplPreview').src = tpl.img; } tplDialog.showModal(); }
+    function saveTplModal() { const shortTitle = $('#editTplName').value.trim(), badge = $('#editTplBadge').value.trim(), tag = $('#editTplTag').value.trim().toUpperCase() || 'GAME', oldPrice = Number($('#editTplOldPrice').value) || 0, price = Number($('#editTplPrice').value) || 0, desc = $('#editTplDesc').value.trim(), url = $('#editTplImgUrl').value.trim(); if (!shortTitle || !badge) return showToast('Vui lòng nhập tên mẫu & badge!'); if (editingTplId === null) { const newId = db.templates.reduce((m, t) => Math.max(m, t.id), 0) + 1; db.templates.unshift({ id: newId, badge, shortTitle, tag, oldPrice, price, renewPrice: 40000, desc, img: uploadedBase64 || url || 'https://placehold.co/640x360/0f172a/67e8f9?text=LSHOP.FUN' }); } else { const tpl = db.templates.find(t => t.id === editingTplId); if (tpl) { tpl.shortTitle = shortTitle; tpl.badge = badge; tpl.tag = tag; tpl.oldPrice = oldPrice; tpl.price = price; tpl.desc = desc; if (uploadedBase64) tpl.img = uploadedBase64; else if (url) tpl.img = url; } } tplDialog.close(); saveDB(); showToast('Đã lưu mẫu shop!'); }
+    function deleteTpl(id) { db.templates = db.templates.filter(t => t.id !== id); saveDB(); showToast('Đã xóa mẫu shop.'); }
+    function initAdminTemplates() { $('#editTplImgFile').addEventListener('change', e => { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = ev => { uploadedBase64 = ev.target.result; $('#editTplPreview').src = uploadedBase64; }; reader.readAsDataURL(file); }); }
 
-    function adminHandleOrder(idx, approve) {
-      const r = db.list[idx];
-      if (!r || r.st !== 'pending') return;
-      r.st = approve ? 'done' : 'rejected';
-      const acc = db.accounts.find(a => a.username === r.user);
-      if (r.kind === 'topup' && approve) {
-        if (acc) acc.balance = (acc.balance || 0) + r.amount;
-        if (r.user === db.user) db.balance += r.amount;
-      }
-      if (r.kind === 'buy' && !approve) {
-        if (acc) acc.balance = (acc.balance || 0) + r.amount;
-        if (r.user === db.user) db.balance += r.amount;
-      }
-      saveDB();
-      showToast(approve ? 'Đã duyệt!' : 'Đã từ chối!');
-    }
+    function renderAdminSettings() { $('#setTicker').value = db.settings.ticker || ''; $('#setFreeDomain').value = db.settings.freeDomain || '.tudong.click'; $('#setMaintenance').checked = Boolean(db.settings.maintenance); const promoEntries = Object.entries(db.settings.promos || {}); $('#adminPromoList').innerHTML = promoEntries.length ? promoEntries.map(([code, pct]) => `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-800"><b>${esc(code)}</b> — Giảm ${pct}%</span><button type="button" onclick="deletePromoCode('${esc(code)}')" class="text-red-600 font-semibold">Xóa</button></div>`).join('') : '<div class="text-slate-400 text-[11px]">Chưa có mã giảm giá.</div>'; }
+    function saveSystemSettings() { db.settings.ticker = $('#setTicker').value.trim(); db.settings.freeDomain = $('#setFreeDomain').value.trim() || '.tudong.click'; db.settings.maintenance = $('#setMaintenance').checked; saveDB(); showToast('Đã lưu cấu hình!'); }
+    function addPromoCode() { const code = $('#newPromoCode').value.trim().toUpperCase(), pct = Number($('#newPromoPct').value); if (!code || !pct || pct < 1 || pct > 90) return showToast('Mã hoặc % không hợp lệ.'); db.settings.promos[code] = pct; $('#newPromoCode').value = ''; $('#newPromoPct').value = ''; saveDB(); showToast(`Đã thêm mã ${code}`); }
+    function deletePromoCode(code) { delete db.settings.promos[code]; saveDB(); showToast(`Đã xóa mã ${code}`); }
+    function changeAdminPass() { const np = $('#newAdminPass').value; if (np.length < 6) return showToast('Mật khẩu Admin tối thiểu 6 ký tự.'); db.adminPass = np; $('#newAdminPass').value = ''; saveDB(); showToast('Đã đổi mật khẩu Admin!'); }
+    function exportBackupJSON() { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'lshop_fun_backup.json'; a.click(); showToast('Đã xuất file JSON.'); }
+    function resetAllData() { db = defaultDB(); localStorage.removeItem(STORAGE_KEY); saveDB(); location.href = 'index.html'; }
+    function initAdminSettings() { $('#importJsonFile').addEventListener('change', e => { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = ev => { try { const parsed = JSON.parse(ev.target.result); db = { ...defaultDB(), ...parsed }; saveDB(); showToast('Khôi phục dữ liệu thành công!'); } catch (err) { showToast('File JSON không hợp lệ.'); } }; reader.readAsText(file); }); }
 
-    function adminDeleteOrder(idx) {
-      db.list.splice(idx, 1);
-      saveDB();
-      showToast('Đã xóa đơn hàng.');
-    }
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.atab-btn').forEach(btn => btn.addEventListener('click', () => switchAdminTab(btn.dataset.atab)));
+      document.querySelectorAll('.afilter-btn').forEach(btn => btn.addEventListener('click', () => { adminOrderFilter = btn.dataset.afilter; document.querySelectorAll('.afilter-btn').forEach(b => b.className = b.dataset.afilter === adminOrderFilter ? 'afilter-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 text-white shrink-0' : 'afilter-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 shrink-0'); renderAdmin(); }));
+      $('#adminLoginForm').addEventListener('submit', e => { e.preventDefault(); const u = e.target.adminUser.value.trim(), p = e.target.adminPass.value; if (u === db.adminUser && p === db.adminPass) { db.isAdmin = true; adminLoginDialog.close(); saveDB(); showToast('Đăng nhập Quản trị viên thành công!'); } else { $('#adminLoginError').textContent = 'Sai tài khoản hoặc mật khẩu.'; $('#adminLoginError').classList.remove('hidden'); } });
+      adminLoginDialog.addEventListener('close', () => { if (!db.isAdmin) location.href = 'index.html'; });
+      initAdminTemplates(); initAdminSettings(); renderAll();
+    });
+  </script>
 
-    function adminAdjustBal(idx, delta) {
-      const u = db.accounts[idx];
-      if (!u) return;
-      u.balance = Math.max(0, (u.balance || 0) + delta);
-      if (db.user === u.username) db.balance = u.balance;
-      saveDB();
-      showToast(`Đã cập nhật số dư cho ${u.username}`);
-    }
-
-    function adminToggleLock(idx) {
-      const u = db.accounts[idx];
-      if (!u) return;
-      u.locked = !u.locked;
-      if (u.locked && db.user === u.username) logout();
-      saveDB();
-      showToast(u.locked ? `Đã khóa ${u.username}` : `Đã mở khóa ${u.username}`);
-    }
-
-    function adminDeleteUser(idx) {
-      const u = db.accounts[idx];
-      if (!u) return;
-      if (db.user === u.username) logout();
-      db.accounts.splice(idx, 1);
-      saveDB();
-      showToast(`Đã xóa user ${u.username}`);
-    }
-
-document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('.atab-btn').forEach(btn => {
-        btn.addEventListener('click', () => switchAdminTab(btn.dataset.atab));
-      });
-
-      document.querySelectorAll('.afilter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          adminOrderFilter = btn.dataset.afilter;
-          document.querySelectorAll('.afilter-btn').forEach(b => {
-            b.className = b.dataset.afilter === adminOrderFilter
-              ? 'afilter-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 text-white shrink-0'
-              : 'afilter-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 shrink-0';
-          });
-          renderAdmin();
-        });
-      });
-
-      $('#adminLoginForm').addEventListener('submit', e => {
-        e.preventDefault();
-        const u = e.target.adminUser.value.trim();
-        const p = e.target.adminPass.value;
-        if (u === db.adminUser && p === db.adminPass) {
-          db.isAdmin = true;
-          adminLoginDialog.close();
-          saveDB();
-              showToast('Đăng nhập Quản trị viên thành công!');
-        } else {
-          $('#adminLoginError').textContent = 'Sai tài khoản hoặc mật khẩu.';
-          $('#adminLoginError').classList.remove('hidden');
-        }
-      });
-
-  // Đóng form khi chưa đăng nhập thì về trang chủ
-  adminLoginDialog.addEventListener('close', () => { if (!db.isAdmin) location.href = 'index.html'; });
-
-  initAdminTemplates();
-  initAdminSettings();
-  renderAll();
-});
-</script>
   <script>
-// Thêm / sửa / xóa mẫu shop
-
-const tplDialog = $('#tplDialog');
-let editingTplId = null;
-let uploadedBase64 = '';
-
-function renderAdminTemplates() {
-      $('#adminTemplatesList').innerHTML = db.templates.map(tpl => `
-        <div class="bg-white border border-slate-200 rounded-xl p-2.5 flex items-center gap-2.5">
-          <img src="${esc(tpl.img)}" alt="" class="w-14 h-10 rounded-lg object-contain bg-slate-100 border border-slate-200 shrink-0">
-          <div class="flex-1 min-w-0">
-            <div class="text-xs font-bold text-slate-900 truncate">${esc(tpl.badge)} · ${esc(tpl.shortTitle)}</div>
-            <div class="text-[11px] text-slate-500">${vnd(tpl.price)}</div>
-          </div>
-          <div class="flex gap-1 shrink-0">
-            <button type="button" onclick="openTplModal(${tpl.id})" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-[10.5px] font-semibold">Sửa</button>
-            <button type="button" onclick="deleteTpl(${tpl.id})" class="px-2 py-1.5 rounded-lg bg-white border border-slate-200 text-red-600 text-[10.5px] font-semibold">Xóa</button>
-          </div>
-        </div>
-      `).join('');
-}
-
-    function openTplModal(id) {
-      editingTplId = id;
-      uploadedBase64 = '';
-      $('#editTplImgFile').value = '';
-      if (id === null) {
-        $('#tplDlgTitle').textContent = 'Thêm mẫu shop mới';
-        $('#editTplName').value = '';
-        $('#editTplBadge').value = `Mẫu #${db.templates.length + 1}`;
-        $('#editTplBadgePreview').textContent = `Mẫu #${db.templates.length + 1}`;
-        $('#editTplTag').value = 'GAME';
-        $('#editTplOldPrice').value = 100000;
-        $('#editTplPrice').value = 50000;
-        $('#editTplDesc').value = '';
-        $('#editTplImgUrl').value = 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=640&q=80';
-        $('#editTplPreview').src = $('#editTplImgUrl').value;
-      } else {
-        const tpl = db.templates.find(t => t.id === id);
-        if (!tpl) return;
-        $('#tplDlgTitle').textContent = `Sửa ${tpl.badge}`;
-        $('#editTplName').value = tpl.shortTitle;
-        $('#editTplBadge').value = tpl.badge;
-        $('#editTplBadgePreview').textContent = tpl.badge;
-        $('#editTplTag').value = tpl.tag || 'GAME';
-        $('#editTplOldPrice').value = tpl.oldPrice;
-        $('#editTplPrice').value = tpl.price;
-        $('#editTplDesc').value = tpl.desc || '';
-        $('#editTplImgUrl').value = tpl.img && !tpl.img.startsWith('data:') ? tpl.img : '';
-        $('#editTplPreview').src = tpl.img;
-      }
-      tplDialog.showModal();
-    }
-
-    function saveTplModal() {
-      const shortTitle = $('#editTplName').value.trim();
-      const badge = $('#editTplBadge').value.trim();
-      const tag = $('#editTplTag').value.trim().toUpperCase() || 'GAME';
-      const oldPrice = Number($('#editTplOldPrice').value) || 0;
-      const price = Number($('#editTplPrice').value) || 0;
-      const desc = $('#editTplDesc').value.trim();
-      const url = $('#editTplImgUrl').value.trim();
-      if (!shortTitle || !badge) return showToast('Vui lòng nhập tên mẫu & badge!');
-
-      if (editingTplId === null) {
-        const newId = db.templates.reduce((m, t) => Math.max(m, t.id), 0) + 1;
-        db.templates.unshift({
-          id: newId, badge, shortTitle, tag, oldPrice, price, renewPrice: 40000, desc,
-          img: uploadedBase64 || url || 'https://placehold.co/640x360/0f172a/67e8f9?text=LSHOP.FUN'
-        });
-      } else {
-        const tpl = db.templates.find(t => t.id === editingTplId);
-        if (tpl) {
-          tpl.shortTitle = shortTitle;
-          tpl.badge = badge;
-          tpl.tag = tag;
-          tpl.oldPrice = oldPrice;
-          tpl.price = price;
-          tpl.desc = desc;
-          if (uploadedBase64) tpl.img = uploadedBase64;
-          else if (url) tpl.img = url;
-        }
-      }
-      tplDialog.close();
-      saveDB();
-      showToast('Đã lưu mẫu shop!');
-    }
-
-    function deleteTpl(id) {
-      db.templates = db.templates.filter(t => t.id !== id);
-      saveDB();
-      showToast('Đã xóa mẫu shop.');
-    }
-
-function initAdminTemplates() {
-      $('#editTplImgFile').addEventListener('change', e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = ev => {
-          uploadedBase64 = ev.target.result;
-          $('#editTplPreview').src = uploadedBase64;
-        };
-        reader.readAsDataURL(file);
-      });
-}
-</script>
-  <script>
-// Cấu hình, mã giảm giá, đổi mật khẩu, sao lưu
-
-function renderAdminSettings() {
-      $('#setTicker').value = db.settings.ticker || '';
-      $('#setFreeDomain').value = db.settings.freeDomain || '.tudong.click';
-      $('#setMaintenance').checked = Boolean(db.settings.maintenance);
-
-      const promoEntries = Object.entries(db.settings.promos || {});
-      $('#adminPromoList').innerHTML = promoEntries.length ? promoEntries.map(([code, pct]) => `
-        <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200">
-          <span class="text-slate-800"><b>${esc(code)}</b> — Giảm ${pct}%</span>
-          <button type="button" onclick="deletePromoCode('${esc(code)}')" class="text-red-600 font-semibold">Xóa</button>
-        </div>
-      `).join('') : '<div class="text-slate-400 text-[11px]">Chưa có mã giảm giá.</div>';
-}
-
-    function saveSystemSettings() {
-      db.settings.ticker = $('#setTicker').value.trim();
-      db.settings.freeDomain = $('#setFreeDomain').value.trim() || '.tudong.click';
-      db.settings.maintenance = $('#setMaintenance').checked;
-      saveDB();
-      showToast('Đã lưu cấu hình!');
-    }
-
-    function addPromoCode() {
-      const code = $('#newPromoCode').value.trim().toUpperCase();
-      const pct = Number($('#newPromoPct').value);
-      if (!code || !pct || pct < 1 || pct > 90) return showToast('Mã hoặc % không hợp lệ.');
-      db.settings.promos[code] = pct;
-      $('#newPromoCode').value = '';
-      $('#newPromoPct').value = '';
-      saveDB();
-      showToast(`Đã thêm mã ${code}`);
-    }
-
-    function deletePromoCode(code) {
-      delete db.settings.promos[code];
-      saveDB();
-      showToast(`Đã xóa mã ${code}`);
-    }
-
-    function changeAdminPass() {
-      const np = $('#newAdminPass').value;
-      if (np.length < 6) return showToast('Mật khẩu Admin tối thiểu 6 ký tự.');
-      db.adminPass = np;
-      $('#newAdminPass').value = '';
-      saveDB();
-      showToast('Đã đổi mật khẩu Admin!');
-    }
-
-    function exportBackupJSON() {
-      const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'lshop_fun_backup.json';
-      a.click();
-      showToast('Đã xuất file JSON.');
-    }
-
-    function resetAllData() {
-      db = defaultDB();
-      localStorage.removeItem(STORAGE_KEY);
-      saveDB();
-      location.href = 'index.html';
-    }
-
-function initAdminSettings() {
-      $('#importJsonFile').addEventListener('change', e => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = ev => {
-          try {
-            const parsed = JSON.parse(ev.target.result);
-            db = { ...defaultDB(), ...parsed };
-            saveDB();
-            showToast('Khôi phục dữ liệu thành công!');
-          } catch (err) {
-            showToast('File JSON không hợp lệ.');
+    (function () {
+      let lastUpdatedAt = 0, pulling = false;
+      async function pull(force = false) {
+        if (pulling) return; pulling = true;
+        try {
+          const r = await fetch('/api/store?_=' + Date.now(), { cache: 'no-store' });
+          if (!r.ok) return;
+          const s = await r.json();
+          if (force || (s.updatedAt && s.updatedAt !== lastUpdatedAt)) {
+            if (s.settings) db.settings = s.settings;
+            if (Array.isArray(s.templates) && s.templates.length) db.templates = s.templates;
+            if (Array.isArray(s.list)) db.list = s.list;
+            if (Array.isArray(s.accounts)) {
+              db.accounts = s.accounts;
+              const me = db.accounts.find(a => a.username === db.user);
+              if (me) { db.balance = me.balance || 0; if (me.locked && typeof logout === 'function') logout(false); }
+            }
+            lastUpdatedAt = s.updatedAt || Date.now();
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+            if (typeof renderAll === 'function') renderAll();
           }
-        };
-        reader.readAsText(file);
-      });
-}
-</script>
+        } catch (e) {}
+        pulling = false;
+      }
+      const oldLogout = typeof logout === 'function' ? logout : null;
+      window.logout = function (syncRemote = true) { if (oldLogout) oldLogout(syncRemote); else { db.user = ''; db.userContact = ''; db.balance = 0; saveDB(syncRemote); } };
+      window.saveDB = function (syncRemote = true) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+        if (typeof renderAll === 'function') renderAll();
+        if (syncRemote) {
+          fetch('/api/store', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings: db.settings, templates: db.templates, list: db.list, accounts: db.accounts }) })
+            .then(r => r.json()).then(j => { if (j && j.store) lastUpdatedAt = j.store.updatedAt || Date.now(); }).catch(() => {});
+        }
+      };
+      document.addEventListener('DOMContentLoaded', () => { pull(true); setInterval(() => pull(false), 4000); });
+    })();
+  </script>
 </body>
 </html>
