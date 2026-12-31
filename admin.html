@@ -55,6 +55,7 @@
             <div class="flex justify-between"><span>Tổng số dư user:</span><b id="statTotalBal" class="text-slate-900">0 đ</b></div>
             <div class="flex justify-between"><span>Nạp thẻ thành công:</span><b id="statTopupOk" class="text-slate-900">0 đ</b></div>
             <div class="flex justify-between"><span>Chế độ bảo trì:</span><b id="statMaint" class="text-slate-900">Đang tắt</b></div>
+            <div class="flex justify-between"><span>Giao diện mùa:</span><b id="statTheme" class="text-slate-900">Mặc định</b></div>
           </div>
         </div>
 
@@ -78,10 +79,20 @@
         <div id="adminPanel-settings" class="hidden space-y-2.5">
           <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3 text-xs">
             <h3 class="font-bold text-slate-900 text-sm">Cấu hình chung</h3>
+            <div>
+              <label for="setTheme" class="block font-semibold text-slate-700 mb-1">Giao diện trang chủ theo mùa</label>
+              <select id="setTheme" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-800 font-semibold">
+                <option value="default">Mặc định</option>
+                <option value="tet">Giao diện Tết</option>
+                <option value="summer">Giao diện Mùa hè</option>
+                <option value="autumn">Giao diện Mùa thu</option>
+                <option value="winter">Giao diện Mùa đông</option>
+              </select>
+            </div>
             <div><label class="block font-semibold text-slate-700 mb-1">Nội dung thông báo chạy chữ (Ticker)</label><textarea id="setTicker" rows="2" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-800"></textarea></div>
             <div><label class="block font-semibold text-slate-700 mb-1">Tên miền miễn phí mặc định</label><input id="setFreeDomain" type="text" placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-xs text-slate-800"></div>
             <label class="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 border border-slate-200 cursor-pointer"><span class="font-semibold text-slate-700">Bật chế độ bảo trì</span><input id="setMaintenance" type="checkbox" class="w-4 h-4 accent-slate-900"></label>
-            <button type="button" onclick="saveSystemSettings()" class="w-full py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold">Lưu cấu hình</button>
+            <button type="button" onclick="saveSystemSettings()" class="w-full py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold">Lưu cấu hình &amp; đổi giao diện</button>
           </div>
           <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5 text-xs">
             <h3 class="font-bold text-slate-900 text-sm">Mã giảm giá</h3>
@@ -142,6 +153,13 @@
 
   <script>
     const STORAGE_KEY = 'lshop_fun_demo';
+    const THEME_LABELS = {
+      default: 'Mặc định',
+      tet: 'Giao diện Tết',
+      summer: 'Giao diện Mùa hè',
+      autumn: 'Giao diện Mùa thu',
+      winter: 'Giao diện Mùa đông'
+    };
     const DEFAULT_TEMPLATES = [
       { id: 6, badge: 'Mẫu #6', shortTitle: 'Shop Free Fire VIP', desc: 'Nạp thẻ tự động, vòng quay kim cương, rút KC về nick, giao diện mobile chuẩn SEO.', oldPrice: 100000, price: 50000, renewPrice: 40000, tag: 'FREE FIRE', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=640&q=80' },
       { id: 4, badge: 'Mẫu #4', shortTitle: 'Shop Roblox Blox', desc: 'Bán nick Blox Fruits tự động 24/7, tích hợp nạp thẻ & chuyển khoản ngân hàng.', oldPrice: 100000, price: 50000, renewPrice: 40000, tag: 'ROBLOX', img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=640&q=80' },
@@ -156,8 +174,8 @@
       }
       return { type: 'percent', value: Number(entry) || 0 };
     }
-    function defaultDB() { return { user: '', userContact: '', balance: 0, isAdmin: false, adminUser: 'dunghoet', adminPass: '10091990dung', settings: { ticker: 'Chào mừng bạn đến với LSHOP.FUN • Nhập mã LSHOP10 giảm ngay 10%!', freeDomain: '.tudong.click', maintenance: false, promos: { LSHOP10: { type: 'percent', value: 10 } } }, accounts: [], templates: DEFAULT_TEMPLATES.map(t => ({ ...t })), list: [] }; }
-    function loadDB() { let db = defaultDB(); try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const p = JSON.parse(raw); db = { ...defaultDB(), ...p, settings: { ...defaultDB().settings, ...(p.settings || {}), promos: (p.settings && p.settings.promos) ? p.settings.promos : { LSHOP10: { type: 'percent', value: 10 } } }, accounts: Array.isArray(p.accounts) && p.accounts.length ? p.accounts : defaultDB().accounts, templates: Array.isArray(p.templates) && p.templates.length ? p.templates : defaultDB().templates, list: Array.isArray(p.list) ? p.list : [] }; } } catch (e) {} db.isAdmin = false; return db; }
+    function defaultDB() { return { user: '', userContact: '', balance: 0, isAdmin: false, adminUser: 'dunghoet', adminPass: '10091990dung', settings: { ticker: 'Chào mừng bạn đến với LSHOP.FUN • Nhập mã LSHOP10 giảm ngay 10%!', freeDomain: '.tudong.click', maintenance: false, theme: 'default', promos: { LSHOP10: { type: 'percent', value: 10 } } }, accounts: [], templates: DEFAULT_TEMPLATES.map(t => ({ ...t })), list: [] }; }
+    function loadDB() { let db = defaultDB(); try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const p = JSON.parse(raw); db = { ...defaultDB(), ...p, settings: { ...defaultDB().settings, ...(p.settings || {}), theme: (p.settings && THEME_LABELS[p.settings.theme]) ? p.settings.theme : 'default', promos: (p.settings && p.settings.promos) ? p.settings.promos : { LSHOP10: { type: 'percent', value: 10 } } }, accounts: Array.isArray(p.accounts) && p.accounts.length ? p.accounts : defaultDB().accounts, templates: Array.isArray(p.templates) && p.templates.length ? p.templates : defaultDB().templates, list: Array.isArray(p.list) ? p.list : [] }; } } catch (e) {} db.isAdmin = false; return db; }
     let db = loadDB();
     function saveDB() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...db, isAdmin: false })); } catch (e) {} renderAll(); }
     function logout() { db.user = ''; db.userContact = ''; db.balance = 0; saveDB(); showToast('Đã đăng xuất'); }
@@ -189,7 +207,8 @@
       const pendingCount = db.list.filter(r => r.st === 'pending').length;
       const totalBal = db.accounts.reduce((s, a) => s + (a.balance || 0), 0);
       const topupOk = db.list.filter(r => r.kind === 'topup' && r.st === 'done').reduce((s, r) => s + (r.amount || 0), 0);
-      $('#statRevenue').textContent = vnd(revenue); $('#statPending').textContent = pendingCount; $('#statUsers').textContent = db.accounts.length; $('#statTemplates').textContent = db.templates.length; $('#statTotalBal').textContent = vnd(totalBal); $('#statTopupOk').textContent = vnd(topupOk); $('#statMaint').textContent = db.settings.maintenance ? 'Đang bật' : 'Đang tắt';
+      const curTheme = THEME_LABELS[db.settings && db.settings.theme] || 'Mặc định';
+      $('#statRevenue').textContent = vnd(revenue); $('#statPending').textContent = pendingCount; $('#statUsers').textContent = db.accounts.length; $('#statTemplates').textContent = db.templates.length; $('#statTotalBal').textContent = vnd(totalBal); $('#statTopupOk').textContent = vnd(topupOk); $('#statMaint').textContent = db.settings.maintenance ? 'Đang bật' : 'Đang tắt'; $('#statTheme').textContent = curTheme;
       let list = db.list.map((r, i) => ({ r, i })); if (adminOrderFilter !== 'all') list = list.filter(x => x.r.st === adminOrderFilter);
       $('#adminList').innerHTML = list.length ? list.map(({ r, i }) => `
         <div class="bg-white border border-slate-200 rounded-xl p-3 space-y-1.5 text-xs">
@@ -230,6 +249,8 @@
     function initAdminTemplates() { $('#editTplImgFile').addEventListener('change', e => { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = ev => { uploadedBase64 = ev.target.result; $('#editTplPreview').src = uploadedBase64; }; reader.readAsDataURL(file); }); }
 
     function renderAdminSettings() {
+      const themeVal = THEME_LABELS[db.settings && db.settings.theme] ? db.settings.theme : 'default';
+      $('#setTheme').value = themeVal;
       $('#setTicker').value = db.settings.ticker || '';
       $('#setFreeDomain').value = db.settings.freeDomain || '.tudong.click';
       $('#setMaintenance').checked = Boolean(db.settings.maintenance);
@@ -240,7 +261,15 @@
         return `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-800"><b>${esc(code)}</b> — ${label}</span><button type="button" onclick="deletePromoCode('${esc(code)}')" class="text-red-600 font-semibold">Xóa</button></div>`;
       }).join('') : '<div class="text-slate-400 text-[11px]">Chưa có mã giảm giá.</div>';
     }
-    function saveSystemSettings() { db.settings.ticker = $('#setTicker').value.trim(); db.settings.freeDomain = $('#setFreeDomain').value.trim() || '.tudong.click'; db.settings.maintenance = $('#setMaintenance').checked; saveDB(); showToast('Đã lưu cấu hình!'); }
+    function saveSystemSettings() {
+      const chosenTheme = $('#setTheme').value;
+      db.settings.theme = THEME_LABELS[chosenTheme] ? chosenTheme : 'default';
+      db.settings.ticker = $('#setTicker').value.trim();
+      db.settings.freeDomain = $('#setFreeDomain').value.trim() || '.tudong.click';
+      db.settings.maintenance = $('#setMaintenance').checked;
+      saveDB();
+      showToast(`Đã đổi sang ${THEME_LABELS[db.settings.theme]}!`);
+    }
     function addPromoCode() {
       const code = $('#newPromoCode').value.trim().toUpperCase();
       const type = $('#newPromoType').value === 'fixed' ? 'fixed' : 'percent';
@@ -284,7 +313,7 @@
           const s = await r.json();
           if (force || (s.updatedAt && s.updatedAt !== lastUpdatedAt)) {
             const keepAdmin = Boolean(db.isAdmin);
-            if (s.settings) db.settings = s.settings;
+            if (s.settings) db.settings = { ...defaultDB().settings, ...s.settings, theme: (THEME_LABELS[s.settings.theme] ? s.settings.theme : 'default') };
             if (Array.isArray(s.templates) && s.templates.length) db.templates = s.templates;
             if (Array.isArray(s.list)) db.list = s.list;
             if (Array.isArray(s.accounts)) {
@@ -298,7 +327,7 @@
             if (typeof renderAll === 'function') renderAll();
           }
         } catch (e) {}
-        pulling = false;
+        finally { pulling = false; }
       }
       const oldLogout = typeof logout === 'function' ? logout : null;
       window.logout = function (syncRemote = true) { if (oldLogout) oldLogout(syncRemote); else { db.user = ''; db.userContact = ''; db.balance = 0; saveDB(syncRemote); } };
