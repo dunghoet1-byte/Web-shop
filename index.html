@@ -15,245 +15,44 @@
         }
       }
     }
-</script>
+  </script>
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      max-width: 100vw;
-      overflow-x: hidden;
-      background: #f3f5f9;
-      color: #1e293b;
-      font-family: 'Inter', system-ui, sans-serif;
-    }
-
-    .app-shell {
-      max-width: 480px;
-      width: 100%;
-      margin: 0 auto;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      padding-bottom: 84px;
-      background: #f3f5f9;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    main {
-      flex: 1 0 auto;
-      width: 100%;
-      padding: 12px;
-      display: block;
-    }
-
-    input, select, textarea {
-      width: 100%;
-      min-width: 0;
-      max-width: 100%;
-    }
-
-    .light-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-    }
-
-    .btn-mint {
-      background: #f0fdf4;
-      color: #059669;
-      border: 1.5px solid #10b981;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .btn-mint:hover, .btn-mint:active {
-      background: #10b981;
-      color: #ffffff;
-    }
-
-    /* Ticker */
-    .ticker-wrap {
-      overflow: hidden;
-      white-space: nowrap;
-      width: 100%;
-    }
-    .ticker-move {
-      display: inline-block;
-      padding-left: 100%;
-      animation: ticker 22s linear infinite;
-    }
-    .ticker-move:hover {
-      animation-play-state: paused;
-    }
-    @keyframes ticker {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-100%); }
-    }
-
-    /* Logo Tab strict layout */
-    #logoFormBox {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      width: 100%;
-    }
-    .logo-select-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      width: 100%;
-    }
-    .logo-select-row select {
-      width: 100%;
-      min-width: 0;
-      padding: 10px 8px;
-      font-size: 13px;
-    }
-    .logo-submit-btn {
-      width: 100%;
-      white-space: nowrap;
-      font-size: 14px;
-      padding: 12px;
-    }
-
-    /* Footer strict layout */
-    .site-footer {
-      width: 100%;
-      display: block;
-      background: #1e293b;
-      color: #e2e8f0;
-      padding: 20px 16px;
-      font-size: 12px;
-      line-height: 1.5;
-      word-break: break-word;
-      margin-top: 12px;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      width: 100%;
-    }
-
-    /* Bottom Navigation Bar */
-    #bottomNav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      height: 64px;
-      background: #ffffff;
-      border-top: 1px solid #e2e8f0;
-      display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      z-index: 9999;
-      box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
-    }
-    .bnav-btn {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 4px 2px;
-      border: none;
-      background: transparent;
-      color: #64748b;
-      cursor: pointer;
-      min-width: 0;
-      touch-action: manipulation;
-    }
-    .bnav-btn span {
-      font-size: 10px;
-      font-weight: 700;
-      line-height: 1.2;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 100%;
-      display: block;
-    }
-    .bnav-btn.active {
-      color: #10b981;
-    }
-    .bnav-btn.active::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 24px;
-      height: 3px;
-      border-radius: 0 0 4px 4px;
-      background: #10b981;
-    }
-
-    /* Dialogs */
-    dialog {
-      margin: auto;
-      width: min(92vw, 430px);
-      border-radius: 16px;
-      border: 1px solid #e2e8f0;
-      background: #ffffff;
-      color: #0f172a;
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
-      max-height: 88vh;
-      overflow-y: auto;
-    }
-    dialog::backdrop {
-      background: rgba(15, 23, 42, 0.5);
-      backdrop-filter: blur(3px);
-    }
-
-    .chip-radio {
-      position: relative;
-      display: block;
-    }
-    .chip-radio input {
-      position: absolute;
-      opacity: 0;
-      pointer-events: none;
-    }
-    .chip-radio span {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 9px 6px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      font-size: 12px;
-      font-weight: 700;
-      color: #334155;
-      cursor: pointer;
-    }
-    .chip-radio input:checked + span {
-      background: #ecfdf5;
-      border-color: #10b981;
-      color: #047857;
-    }
-</style>
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; width: 100%; max-width: 100vw; overflow-x: hidden; background: #f3f5f9; color: #1e293b; font-family: 'Inter', system-ui, sans-serif; }
+    .app-shell { max-width: 480px; width: 100%; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; padding-bottom: 84px; background: #f3f5f9; position: relative; overflow-x: hidden; }
+    main { flex: 1 0 auto; width: 100%; padding: 12px; display: block; }
+    input, select, textarea { width: 100%; min-width: 0; max-width: 100%; }
+    .light-card { background: #ffffff; border: 1px solid #e2e8f0; box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04); }
+    .btn-mint { background: #f0fdf4; color: #059669; border: 1.5px solid #10b981; transition: background 0.15s ease, color 0.15s ease; }
+    .btn-mint:hover, .btn-mint:active { background: #10b981; color: #ffffff; }
+    .ticker-wrap { overflow: hidden; white-space: nowrap; width: 100%; }
+    .ticker-move { display: inline-block; padding-left: 100%; animation: ticker 22s linear infinite; }
+    .ticker-move:hover { animation-play-state: paused; }
+    @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+    #logoFormBox { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+    .logo-select-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+    .logo-select-row select { width: 100%; min-width: 0; padding: 10px 8px; font-size: 13px; }
+    .logo-submit-btn { width: 100%; white-space: nowrap; font-size: 14px; padding: 12px; }
+    .site-footer { width: 100%; display: block; background: #1e293b; color: #e2e8f0; padding: 20px 16px; font-size: 12px; line-height: 1.5; word-break: break-word; margin-top: 12px; }
+    .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }
+    #bottomNav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 480px; height: 64px; background: #ffffff; border-top: 1px solid #e2e8f0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); z-index: 9999; box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05); }
+    .bnav-btn { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px; border: none; background: transparent; color: #64748b; cursor: pointer; min-width: 0; touch-action: manipulation; }
+    .bnav-btn span { font-size: 10px; font-weight: 700; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; display: block; }
+    .bnav-btn.active { color: #10b981; }
+    .bnav-btn.active::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 24px; height: 3px; border-radius: 0 0 4px 4px; background: #10b981; }
+    dialog { margin: auto; width: min(92vw, 430px); border-radius: 16px; border: 1px solid #e2e8f0; background: #ffffff; color: #0f172a; padding: 18px; box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2); max-height: 88vh; overflow-y: auto; }
+    dialog::backdrop { background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(3px); }
+    .chip-radio { position: relative; display: block; }
+    .chip-radio input { position: absolute; opacity: 0; pointer-events: none; }
+    .chip-radio span { display: flex; align-items: center; justify-content: center; padding: 9px 6px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 12px; font-weight: 700; color: #334155; cursor: pointer; }
+    .chip-radio input:checked + span { background: #ecfdf5; border-color: #10b981; color: #047857; }
+  </style>
 </head>
 <body>
-
   <div class="app-shell">
-
-    <!-- STICKY HEADER -->
     <header class="sticky top-0 z-30 bg-white border-b border-slate-200 px-3 py-2.5 flex items-center justify-between gap-2 w-full">
       <div class="flex items-center gap-2 min-w-0">
-        <button type="button" id="secretLogoN" aria-label="LSHOP.FUN"
-          class="w-9 h-9 rounded-xl bg-slate-900 text-white font-black text-lg flex items-center justify-center shrink-0 select-none active:scale-95 transition-transform">
-          L
-        </button>
+        <button type="button" id="secretLogoN" aria-label="LSHOP.FUN" class="w-9 h-9 rounded-xl bg-slate-900 text-white font-black text-lg flex items-center justify-center shrink-0 select-none active:scale-95 transition-transform">L</button>
         <div onclick="navigate('home')" class="cursor-pointer min-w-0 leading-tight">
           <div class="text-sm font-black tracking-tight text-slate-900 truncate">LSHOP.FUN</div>
           <div class="text-[10px] font-semibold text-slate-500 truncate">Tạo Shop Game Tự Động</div>
@@ -262,7 +61,6 @@
       <div id="headerUserArea" class="shrink-0"></div>
     </header>
 
-    <!-- TICKER BAR -->
     <div class="bg-slate-900 text-slate-100 px-3 py-1.5 flex items-center gap-2 text-[11px] w-full">
       <span class="px-1.5 py-0.5 rounded bg-emerald-500 text-white text-[9px] font-extrabold uppercase shrink-0">Live</span>
       <div class="ticker-wrap flex-1 min-w-0">
@@ -270,17 +68,12 @@
       </div>
     </div>
 
-    <!-- MAINTENANCE BANNER -->
     <div id="maintenanceBanner" class="hidden bg-amber-50 border-b border-amber-200 px-3 py-2 text-center text-[11px] font-bold text-amber-800">
       Hệ thống đang bảo trì tạm thời. Vui lòng quay lại sau!
     </div>
 
-    <!-- MAIN CONTENT -->
     <main>
-
-      <!-- SECTION 1: TRANG CHỦ -->
       <section id="sec-home" class="space-y-4 w-full">
-        <!-- Service Cards -->
         <div class="space-y-2">
           <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Dịch vụ nổi bật</h2>
           <div class="grid grid-cols-2 gap-2.5">
@@ -307,29 +100,16 @@
           </div>
         </div>
 
-        <!-- Quick 3-step guide -->
         <div class="light-card rounded-xl p-3 space-y-2">
           <div class="text-xs font-extrabold text-slate-900">Hướng dẫn 3 bước nhanh</div>
           <div class="grid grid-cols-3 gap-2 text-center text-[10.5px]">
-            <div class="bg-slate-50 rounded-lg p-2 border border-slate-100">
-              <div class="font-black text-emerald-600 text-xs">Bước 1</div>
-              <div class="text-slate-600 mt-0.5">Chọn mẫu shop</div>
-            </div>
-            <div class="bg-slate-50 rounded-lg p-2 border border-slate-100">
-              <div class="font-black text-emerald-600 text-xs">Bước 2</div>
-              <div class="text-slate-600 mt-0.5">Nhập tên &amp; miền</div>
-            </div>
-            <div class="bg-slate-50 rounded-lg p-2 border border-slate-100">
-              <div class="font-black text-emerald-600 text-xs">Bước 3</div>
-              <div class="text-slate-600 mt-0.5">Kích hoạt 24/7</div>
-            </div>
+            <div class="bg-slate-50 rounded-lg p-2 border border-slate-100"><div class="font-black text-emerald-600 text-xs">Bước 1</div><div class="text-slate-600 mt-0.5">Chọn mẫu shop</div></div>
+            <div class="bg-slate-50 rounded-lg p-2 border border-slate-100"><div class="font-black text-emerald-600 text-xs">Bước 2</div><div class="text-slate-600 mt-0.5">Nhập tên &amp; miền</div></div>
+            <div class="bg-slate-50 rounded-lg p-2 border border-slate-100"><div class="font-black text-emerald-600 text-xs">Bước 3</div><div class="text-slate-600 mt-0.5">Kích hoạt 24/7</div></div>
           </div>
-          <p class="text-[10.5px] text-slate-500">
-            Miễn phí tên miền phụ <b id="freeDomainNote" class="text-slate-700">.tudong.click</b> hoặc gắn tên miền riêng của bạn.
-          </p>
+          <p class="text-[10.5px] text-slate-500">Miễn phí tên miền phụ <b id="freeDomainNote" class="text-slate-700">.tudong.click</b> hoặc gắn tên miền riêng của bạn.</p>
         </div>
 
-        <!-- Templates Grid -->
         <div id="templatesAnchor" class="space-y-2.5">
           <div class="flex items-center justify-between">
             <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Kho mẫu Shop Game</h2>
@@ -339,16 +119,13 @@
         </div>
       </section>
 
-      <!-- SECTION 2: TẠO LOGO (SINGLE VERTICAL COLUMN) -->
       <section id="sec-logo" class="hidden w-full">
         <div class="mb-3">
           <h2 class="text-sm font-black uppercase tracking-wide text-slate-900">Tạo Logo Shop Game</h2>
           <p class="text-[11px] text-slate-500 mt-0.5">Tùy chỉnh tên shop, slogan, biểu tượng và tông màu.</p>
         </div>
-
         <div class="light-card rounded-2xl p-4 w-full">
           <div id="logoFormBox">
-            <!-- Live Preview Card -->
             <div class="w-full h-32 rounded-xl bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 flex flex-col items-center justify-center px-3 text-center">
               <div class="flex items-center justify-center gap-2 max-w-full">
                 <span id="logoEmojiOut" class="text-2xl shrink-0">⚡</span>
@@ -356,27 +133,18 @@
               </div>
               <span id="logoSubOut" class="text-[10px] tracking-[0.18em] text-slate-300 font-semibold mt-1 uppercase max-w-full truncate">UY TÍN - TỰ ĐỘNG - 24/7</span>
             </div>
-
-            <!-- Input: Tên shop -->
             <div class="w-full">
               <label for="logoTextIn" class="block text-xs font-bold text-slate-700 mb-1">Tên shop</label>
-              <input id="logoTextIn" type="text" value="LSHOP.FUN" maxlength="20" oninput="updateLogoPreview()"
-                class="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-emerald-500">
+              <input id="logoTextIn" type="text" value="LSHOP.FUN" maxlength="20" oninput="updateLogoPreview()" class="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-emerald-500">
             </div>
-
-            <!-- Input: Slogan phụ -->
             <div class="w-full">
               <label for="logoSubIn" class="block text-xs font-bold text-slate-700 mb-1">Slogan phụ</label>
-              <input id="logoSubIn" type="text" value="UY TÍN - TỰ ĐỘNG - 24/7" maxlength="32" oninput="updateLogoPreview()"
-                class="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-emerald-500">
+              <input id="logoSubIn" type="text" value="UY TÍN - TỰ ĐỘNG - 24/7" maxlength="32" oninput="updateLogoPreview()" class="rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:outline-none focus:border-emerald-500">
             </div>
-
-            <!-- 2-column row: Biểu tượng & Tông màu -->
             <div class="logo-select-row">
               <div class="min-w-0">
                 <label for="logoEmojiIn" class="block text-xs font-bold text-slate-700 mb-1">Biểu tượng</label>
-                <select id="logoEmojiIn" onchange="updateLogoPreview()"
-                  class="rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-emerald-500">
+                <select id="logoEmojiIn" onchange="updateLogoPreview()" class="rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-emerald-500">
                   <option value="⚡">⚡ Tia sét</option>
                   <option value="🔥">🔥 Ngọn lửa</option>
                   <option value="👑">👑 Vương miện</option>
@@ -386,8 +154,7 @@
               </div>
               <div class="min-w-0">
                 <label for="logoColorIn" class="block text-xs font-bold text-slate-700 mb-1">Tông màu</label>
-                <select id="logoColorIn" onchange="updateLogoPreview()"
-                  class="rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-emerald-500">
+                <select id="logoColorIn" onchange="updateLogoPreview()" class="rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:border-emerald-500">
                   <option value="from-amber-300 via-orange-400 to-pink-500">Vàng - Cam (FF)</option>
                   <option value="from-cyan-300 via-blue-400 to-indigo-400">Xanh Cyan (LQ)</option>
                   <option value="from-violet-300 via-fuchsia-400 to-pink-400">Tím - Hồng (RB)</option>
@@ -395,28 +162,16 @@
                 </select>
               </div>
             </div>
-
-            <!-- Submit Button -->
-            <button type="button" onclick="sendLogoRequest()"
-              class="btn-mint logo-submit-btn rounded-xl font-extrabold text-center">
-              Gửi yêu cầu thiết kế logo
-            </button>
+            <button type="button" onclick="sendLogoRequest()" class="btn-mint logo-submit-btn rounded-xl font-extrabold text-center">Gửi yêu cầu thiết kế logo</button>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 3: ĐẶT RIÊNG -->
       <section id="sec-order" class="hidden space-y-3 w-full">
         <h2 class="text-sm font-black uppercase tracking-wide text-slate-900">Đặt làm shop riêng / Mua Code</h2>
         <form id="customOrderForm" class="light-card rounded-2xl p-4 space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Tên shop dự kiến <span class="text-red-500">*</span></label>
-            <input name="shopName" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Tên miền mong muốn <span class="text-red-500">*</span></label>
-            <input name="domain" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
-          </div>
+          <div><label class="block text-xs font-bold text-slate-700 mb-1">Tên shop dự kiến <span class="text-red-500">*</span></label><input name="shopName" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
+          <div><label class="block text-xs font-bold text-slate-700 mb-1">Tên miền mong muốn <span class="text-red-500">*</span></label><input name="domain" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Loại dịch vụ</label>
             <select name="type" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white">
@@ -426,33 +181,23 @@
               <option value="Mua trọn bộ Source Code">Mua trọn bộ Source Code tự cài</option>
             </select>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Ngân sách dự kiến (đ) <span class="text-red-500">*</span></label>
-            <input name="budget" type="number" min="50000" step="10000" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Mô tả chi tiết <span class="text-red-500">*</span></label>
-            <textarea name="note" rows="3" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
-          </div>
+          <div><label class="block text-xs font-bold text-slate-700 mb-1">Ngân sách dự kiến (đ) <span class="text-red-500">*</span></label><input name="budget" type="number" min="50000" step="10000" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
+          <div><label class="block text-xs font-bold text-slate-700 mb-1">Mô tả chi tiết <span class="text-red-500">*</span></label><textarea name="note" rows="3" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea></div>
           <button type="submit" class="btn-mint w-full py-2.5 rounded-xl text-sm font-extrabold">Gửi yêu cầu</button>
         </form>
       </section>
 
-      <!-- SECTION 4: LỊCH SỬ -->
       <section id="sec-history" class="hidden space-y-3 w-full">
         <h2 class="text-sm font-black uppercase tracking-wide text-slate-900">Lịch sử đơn hàng</h2>
-
         <div class="flex gap-1.5 overflow-x-auto pb-1">
           <button type="button" data-hfilter="all" class="hfilter-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-slate-900 text-white shrink-0">Tất cả</button>
           <button type="button" data-hfilter="pending" class="hfilter-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white border border-slate-200 text-slate-600 shrink-0">Đang chờ</button>
           <button type="button" data-hfilter="done" class="hfilter-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white border border-slate-200 text-slate-600 shrink-0">Hoàn thành</button>
           <button type="button" data-hfilter="rejected" class="hfilter-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white border border-slate-200 text-slate-600 shrink-0">Từ chối</button>
         </div>
-
         <div id="historyList" class="space-y-2.5"></div>
       </section>
 
-      <!-- SECTION 5: NẠP TIỀN -->
       <section id="sec-wallet" class="hidden space-y-3 w-full">
         <h2 class="text-sm font-black uppercase tracking-wide text-slate-900">Nạp thẻ cào tự động</h2>
         <form id="topupForm" class="light-card rounded-2xl p-4 space-y-3">
@@ -473,30 +218,20 @@
               <label class="chip-radio"><input type="radio" name="amount" value="500000"><span>500.000đ</span></label>
             </div>
           </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Số seri (8 - 20 chữ số)</label>
-            <input name="serial" inputmode="numeric" pattern="[0-9]{8,20}" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Mã thẻ (10 - 20 chữ số)</label>
-            <input name="code" inputmode="numeric" pattern="[0-9]{10,20}" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
-          </div>
+          <div><label class="block text-xs font-bold text-slate-700 mb-1">Số seri (8 - 20 chữ số)</label><input name="serial" inputmode="numeric" pattern="[0-9]{8,20}" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
+          <div><label class="block text-xs font-bold text-slate-700 mb-1">Mã thẻ (10 - 20 chữ số)</label><input name="code" inputmode="numeric" pattern="[0-9]{10,20}" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
           <button type="submit" class="btn-mint w-full py-2.5 rounded-xl text-sm font-extrabold">Nạp thẻ</button>
         </form>
-
         <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-600 pt-1">Thẻ đã gửi</h3>
         <div id="myCardsList" class="space-y-2"></div>
       </section>
 
-      <!-- SECTION 6: TÀI KHOẢN -->
       <section id="sec-account" class="hidden space-y-3 w-full">
         <h2 class="text-sm font-black uppercase tracking-wide text-slate-900">Tài khoản</h2>
         <div id="panelProfile" class="light-card rounded-2xl p-4"></div>
       </section>
-
     </main>
 
-    <!-- FOOTER (DIRECT CHILD OF .app-shell, STRICTLY AFTER </main>) -->
     <footer class="site-footer">
       <div class="footer-grid">
         <div class="min-w-0">
@@ -512,154 +247,81 @@
           </ul>
         </div>
       </div>
-      <div class="border-t border-slate-700 mt-4 pt-3 text-center text-[11px] text-slate-400">
-        © 2026 LSHOP.FUN — Hệ thống tạo shop game tự động.
-      </div>
+      <div class="border-t border-slate-700 mt-4 pt-3 text-center text-[11px] text-slate-400">© 2026 LSHOP.FUN — Hệ thống tạo shop game tự động.</div>
     </footer>
-
   </div>
 
-  <!-- FIXED BOTTOM NAVIGATION BAR -->
   <nav id="bottomNav">
-    <button type="button" class="bnav-btn active" data-tab="home">
-      <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg>
-      <span>Trang chủ</span>
-    </button>
-    <button type="button" class="bnav-btn" data-tab="logo">
-      <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
-      <span>Tạo Logo</span>
-    </button>
-    <button type="button" class="bnav-btn" data-tab="order">
-      <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>
-      <span>Đặt riêng</span>
-    </button>
-    <button type="button" class="bnav-btn" data-tab="history">
-      <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-      <span>Lịch sử</span>
-    </button>
-    <button type="button" class="bnav-btn" data-tab="wallet">
-      <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
-      <span>Nạp tiền</span>
-    </button>
-    <button type="button" class="bnav-btn" data-tab="account">
-      <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
-      <span>Tài khoản</span>
-    </button>
+    <button type="button" class="bnav-btn active" data-tab="home"><svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10"/></svg><span>Trang chủ</span></button>
+    <button type="button" class="bnav-btn" data-tab="logo"><svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg><span>Tạo Logo</span></button>
+    <button type="button" class="bnav-btn" data-tab="order"><svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg><span>Đặt riêng</span></button>
+    <button type="button" class="bnav-btn" data-tab="history"><svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg><span>Lịch sử</span></button>
+    <button type="button" class="bnav-btn" data-tab="wallet"><svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg><span>Nạp tiền</span></button>
+    <button type="button" class="bnav-btn" data-tab="account"><svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg><span>Tài khoản</span></button>
   </nav>
 
-  <!-- MODAL: DEMO -->
   <dialog id="demoDialog">
-    <div class="flex items-center justify-between mb-3">
-      <h3 id="demoTitle" class="text-sm font-extrabold text-slate-900 pr-2">Xem thử mẫu</h3>
-      <button type="button" onclick="demoDialog.close()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold shrink-0">✕</button>
-    </div>
+    <div class="flex items-center justify-between mb-3"><h3 id="demoTitle" class="text-sm font-extrabold text-slate-900 pr-2">Xem thử mẫu</h3><button type="button" onclick="demoDialog.close()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold shrink-0">✕</button></div>
     <div id="demoContent" class="space-y-3"></div>
   </dialog>
 
-  <!-- MODAL: CREATE SHOP -->
   <dialog id="createDialog">
-    <div class="flex items-center justify-between mb-2.5">
-      <h3 class="text-base font-extrabold text-slate-900">Khởi tạo Shop Game</h3>
-      <button type="button" onclick="createDialog.close()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold">✕</button>
-    </div>
+    <div class="flex items-center justify-between mb-2.5"><h3 class="text-base font-extrabold text-slate-900">Khởi tạo Shop Game</h3><button type="button" onclick="createDialog.close()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold">✕</button></div>
     <div id="createPreview" class="mb-3"></div>
     <form id="createForm" class="space-y-2.5" novalidate>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Tên shop <span class="text-red-500">*</span></label>
-        <input id="cShopName" required minlength="3" placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
-      </div>
+      <div><label class="block text-xs font-bold text-slate-700 mb-1">Tên shop <span class="text-red-500">*</span></label><input id="cShopName" required minlength="3" placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Chế độ tên miền</label>
         <div class="grid grid-cols-2 gap-2">
           <label class="chip-radio"><input type="radio" name="cDomainMode" value="free" checked onchange="toggleCreateDomain()"><span>Miền miễn phí</span></label>
           <label class="chip-radio"><input type="radio" name="cDomainMode" value="custom" onchange="toggleCreateDomain()"><span>Tên miền riêng</span></label>
         </div>
-        <div id="cDomainFreeWrap" class="flex items-center mt-2">
-          <input id="cDomainSub" type="text" placeholder="Nhập vào đây" class="flex-1 rounded-l-lg border border-slate-300 px-3 py-2 text-sm">
-          <span id="cFreeExtLabel" class="px-2.5 py-2 bg-slate-100 border border-l-0 border-slate-300 rounded-r-lg text-xs font-bold text-slate-600 shrink-0">.tudong.click</span>
-        </div>
+        <div id="cDomainFreeWrap" class="flex items-center mt-2"><input id="cDomainSub" type="text" placeholder="Nhập vào đây" class="flex-1 rounded-l-lg border border-slate-300 px-3 py-2 text-sm"><span id="cFreeExtLabel" class="px-2.5 py-2 bg-slate-100 border border-l-0 border-slate-300 rounded-r-lg text-xs font-bold text-slate-600 shrink-0">.tudong.click</span></div>
         <input id="cDomainCustom" type="text" placeholder="Nhập vào đây" class="hidden mt-2 rounded-lg border border-slate-300 px-3 py-2 text-sm">
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Thời hạn thuê</label>
         <select id="cDuration" onchange="recalcCreatePrice()" class="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold bg-white">
-          <option value="1">1 tháng (x1 giá)</option>
-          <option value="3">3 tháng (Giảm 10%)</option>
-          <option value="6">6 tháng (Giảm 15%)</option>
-          <option value="12">12 tháng (Giảm 20%)</option>
+          <option value="1">1 tháng (x1 giá)</option><option value="3">3 tháng (Giảm 10%)</option><option value="6">6 tháng (Giảm 15%)</option><option value="12">12 tháng (Giảm 20%)</option>
         </select>
       </div>
       <div>
         <label class="block text-xs font-bold text-slate-700 mb-1">Mã giảm giá</label>
-        <div class="flex gap-2">
-          <input id="cPromo" type="text" placeholder="Nhập vào đây" class="flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm uppercase">
-          <button type="button" onclick="applyCreatePromo()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold shrink-0">Áp dụng</button>
-        </div>
+        <div class="flex gap-2"><input id="cPromo" type="text" placeholder="Nhập vào đây" class="flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm uppercase"><button type="button" onclick="applyCreatePromo()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold shrink-0">Áp dụng</button></div>
         <p id="cPromoMsg" class="text-[11px] font-semibold mt-1 hidden"></p>
       </div>
-      <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between">
-        <span class="text-xs font-bold text-slate-600">Tổng thanh toán:</span>
-        <span id="cTotalPrice" class="text-base font-black text-red-600">50.000 đ</span>
-      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 flex items-center justify-between"><span class="text-xs font-bold text-slate-600">Tổng thanh toán:</span><span id="cTotalPrice" class="text-base font-black text-red-600">50.000 đ</span></div>
       <div id="cBalWarn" class="hidden px-3 py-2 rounded-lg bg-amber-50 border border-amber-300 text-amber-800 text-[11px] font-semibold"></div>
       <div id="cError" class="hidden px-3 py-2 rounded-lg bg-red-50 border border-red-200 text-red-600 text-xs font-semibold"></div>
       <button type="submit" class="btn-mint w-full py-2.5 rounded-xl text-sm font-extrabold">Xác nhận tạo shop</button>
     </form>
   </dialog>
 
-  <!-- MODAL: AUTH -->
   <dialog id="authDialog">
-    <div class="flex items-center justify-between mb-3">
-      <h3 class="text-base font-extrabold text-slate-900">Tài khoản LSHOP.FUN</h3>
-      <button type="button" onclick="authDialog.close()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold">✕</button>
-    </div>
+    <div class="flex items-center justify-between mb-3"><h3 class="text-base font-extrabold text-slate-900">Tài khoản LSHOP.FUN</h3><button type="button" onclick="authDialog.close()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center font-bold">✕</button></div>
     <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-slate-100 border border-slate-200 mb-3">
       <button type="button" id="authTabLogin" onclick="switchAuthTab('login')" class="py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white">Đăng nhập</button>
       <button type="button" id="authTabRegister" onclick="switchAuthTab('register')" class="py-1.5 rounded-lg text-xs font-extrabold text-slate-500">Đăng ký</button>
     </div>
     <div id="authError" class="hidden mb-3 px-3 py-2 rounded-lg bg-red-50 border border-red-200 text-red-600 text-xs font-semibold"></div>
-
     <form id="loginForm" class="space-y-2.5" novalidate>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Tên đăng nhập / Gmail / SĐT</label>
-        <input name="identifier" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu</label>
-        <input name="password" type="password" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
-      </div>
+      <div><label class="block text-xs font-bold text-slate-700 mb-1">Tên đăng nhập / Gmail / SĐT</label><input name="identifier" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
+      <div><label class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu</label><input name="password" type="password" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
       <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold">Đăng nhập</button>
     </form>
-
     <form id="registerForm" class="hidden space-y-2.5" novalidate>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Tên đăng nhập <span class="text-red-500">*</span></label>
-        <input name="username" required minlength="3" placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Gmail hoặc Số điện thoại <span class="text-red-500">*</span></label>
-        <input name="contact" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu <span class="text-red-500">*</span></label>
-        <input name="password" type="password" required minlength="6" placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
-      </div>
-      <div>
-        <label class="block text-xs font-bold text-slate-700 mb-1">Xác nhận lại mật khẩu <span class="text-red-500">*</span></label>
-        <input name="confirmPassword" type="password" required minlength="6" placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
-      </div>
+      <div><label class="block text-xs font-bold text-slate-700 mb-1">Tên đăng nhập <span class="text-red-500">*</span></label><input name="username" required minlength="3" placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
+      <div><label class="block text-xs font-bold text-slate-700 mb-1">Gmail hoặc Số điện thoại <span class="text-red-500">*</span></label><input name="contact" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
+      <div><label class="block text-xs font-bold text-slate-700 mb-1">Mật khẩu <span class="text-red-500">*</span></label><input name="password" type="password" required minlength="6" placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
+      <div><label class="block text-xs font-bold text-slate-700 mb-1">Xác nhận lại mật khẩu <span class="text-red-500">*</span></label><input name="confirmPassword" type="password" required minlength="6" placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
       <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-extrabold">Đăng ký tài khoản</button>
     </form>
   </dialog>
 
-  <!-- TOAST -->
   <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-[10000] px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-bold shadow-xl hidden whitespace-nowrap max-w-[92vw] truncate"></div>
 
   <script>
-// Dữ liệu mẫu, lưu/đọc localStorage, đăng xuất
-
     const STORAGE_KEY = 'lshop_fun_demo';
-
     const DEFAULT_TEMPLATES = [
       { id: 6, badge: 'Mẫu #6', shortTitle: 'Shop Free Fire VIP', desc: 'Nạp thẻ tự động, vòng quay kim cương, rút KC về nick, giao diện mobile chuẩn SEO.', oldPrice: 100000, price: 50000, renewPrice: 40000, tag: 'FREE FIRE', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=640&q=80' },
       { id: 4, badge: 'Mẫu #4', shortTitle: 'Shop Roblox Blox', desc: 'Bán nick Blox Fruits tự động 24/7, tích hợp nạp thẻ & chuyển khoản ngân hàng.', oldPrice: 100000, price: 50000, renewPrice: 40000, tag: 'ROBLOX', img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=640&q=80' },
@@ -668,612 +330,179 @@
       { id: 1, badge: 'Mẫu #1', shortTitle: 'Vòng Quay KC', desc: 'Tích hợp 4 vòng quay may mắn, mở hòm nhận thưởng, quản lý tỷ lệ trúng.', oldPrice: 100000, price: 50000, renewPrice: 40000, tag: 'VÒNG QUAY', img: 'https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=640&q=80' },
       { id: 5, badge: 'Mẫu #5', shortTitle: 'Shop Minecraft', desc: 'Shop đa game tổng hợp kèm hỗ trợ cài đặt hosting và SSL miễn phí.', oldPrice: 100000, price: 50000, renewPrice: 40000, tag: 'MINECRAFT', img: 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=640&q=80' }
     ];
-
     function defaultDB() {
-      return {
-        user: '',
-        userContact: '',
-        balance: 0,
-        isAdmin: false,
-        adminUser: 'dunghoet',
-        adminPass: '10091990dung',
-        settings: {
-          ticker: 'Chào mừng bạn đến với LSHOP.FUN • Nhập mã LSHOP10 giảm ngay 10%!',
-          freeDomain: '.tudong.click',
-          maintenance: false,
-          promos: { LSHOP10: 10 }
-        },
-        accounts: [],
-        templates: DEFAULT_TEMPLATES.map(t => ({ ...t })),
-        list: []
-      };
+      return { user: '', userContact: '', balance: 0, isAdmin: false, adminUser: 'dunghoet', adminPass: '10091990dung', settings: { ticker: 'Chào mừng bạn đến với LSHOP.FUN • Nhập mã LSHOP10 giảm ngay 10%!', freeDomain: '.tudong.click', maintenance: false, promos: { LSHOP10: 10 } }, accounts: [], templates: DEFAULT_TEMPLATES.map(t => ({ ...t })), list: [] };
     }
-
-function loadDB() {
-  let db = defaultDB();
-  try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const p = JSON.parse(raw);
-        db = {
-          ...defaultDB(),
-          ...p,
-          settings: {
-            ...defaultDB().settings,
-            ...(p.settings || {}),
-            promos: (p.settings && p.settings.promos) ? p.settings.promos : { LSHOP10: 10 }
-          },
-          accounts: Array.isArray(p.accounts) && p.accounts.length ? p.accounts : defaultDB().accounts,
-          templates: Array.isArray(p.templates) && p.templates.length ? p.templates : defaultDB().templates,
-          list: Array.isArray(p.list) ? p.list : []
-        };
-      }
-    } catch (e) {}
-  return db;
-}
-let db = loadDB();
-
-    function saveDB() {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
-      renderAll();
+    function loadDB() {
+      let db = defaultDB();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          db = { ...defaultDB(), ...p, settings: { ...defaultDB().settings, ...(p.settings || {}), promos: (p.settings && p.settings.promos) ? p.settings.promos : { LSHOP10: 10 } }, accounts: Array.isArray(p.accounts) && p.accounts.length ? p.accounts : defaultDB().accounts, templates: Array.isArray(p.templates) && p.templates.length ? p.templates : defaultDB().templates, list: Array.isArray(p.list) ? p.list : [] };
+        }
+      } catch (e) {}
+      return db;
     }
-
-    function logout() {
-      db.user = '';
-      db.userContact = '';
-      db.balance = 0;
-      saveDB();
-      showToast('Đã đăng xuất');
-    }
-
-// Đồng bộ khi trang khác (index/admin) đang mở cùng lúc sửa dữ liệu
-window.addEventListener('storage', () => { db = loadDB(); renderAll(); });
-</script>
-  <script>
-// Hàm dùng chung: định dạng tiền/ngày, thông báo, ảnh mẫu shop
+    let db = loadDB();
+    function saveDB() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {} renderAll(); }
+    function logout() { db.user = ''; db.userContact = ''; db.balance = 0; saveDB(); showToast('Đã đăng xuất'); }
+    window.addEventListener('storage', () => { db = loadDB(); renderAll(); });
 
     const $ = s => document.querySelector(s);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
     const vnd = n => Number(n || 0).toLocaleString('vi-VN') + ' đ';
-    const formatDate = d => {
-      const pad = n => String(n).padStart(2, '0');
-      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-    };
+    const formatDate = d => { const pad = n => String(n).padStart(2, '0'); return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+    let toastTimer = null;
+    function showToast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add('hidden'), 2600); }
+    function copyText(text) { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); showToast('Đã sao chép thông tin!'); } catch (e) { showToast('Không thể sao chép.'); } ta.remove(); }
+    function getThumbHTML(tpl) { return `<div class="relative w-full aspect-video bg-slate-900 overflow-hidden"><img src="${esc(tpl.img)}" alt="${esc(tpl.shortTitle)}" loading="lazy" onerror="this.src='https://placehold.co/640x360/0f172a/67e8f9?text=LSHOP.FUN'" class="w-full h-full object-contain"><div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/30"></div><span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-slate-950/80 text-white text-[9px] font-bold uppercase">${esc(tpl.tag || 'GAME')}</span><span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-extrabold">${esc(tpl.badge)}</span></div>`; }
 
-let toastTimer = null;
-
-    function showToast(msg) {
-      const el = $('#toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
-    }
-
-    function copyText(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('Đã sao chép thông tin!');
-      } catch (e) {
-        showToast('Không thể sao chép.');
-      }
-      ta.remove();
-    }
-
-    function getThumbHTML(tpl) {
-      return `
-        <div class="relative w-full aspect-video bg-slate-900 overflow-hidden">
-          <img src="${esc(tpl.img)}" alt="${esc(tpl.shortTitle)}" loading="lazy"
-            onerror="this.src='https://placehold.co/640x360/0f172a/67e8f9?text=LSHOP.FUN'" class="w-full h-full object-contain">
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/30"></div>
-          <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-slate-950/80 text-white text-[9px] font-bold uppercase">${esc(tpl.tag || 'GAME')}</span>
-          <span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-extrabold">${esc(tpl.badge)}</span>
-        </div>
-      `;
-    }
-</script>
-  <script>
-// Vẽ lại giao diện trang khách, chuyển tab
-
-function renderAll() {
-  renderHeader();
-  renderShopGrid();
-  renderHistory();
-  renderCards();
-  renderProfile();
-}
-
-function renderHeader() {
+    function renderAll() { renderHeader(); renderShopGrid(); renderHistory(); renderCards(); renderProfile(); }
+    function renderHeader() {
       $('#tickerText').textContent = db.settings.ticker || 'Chào mừng bạn đến với LSHOP.FUN!';
       $('#freeDomainNote').textContent = db.settings.freeDomain || '.tudong.click';
       $('#cFreeExtLabel').textContent = db.settings.freeDomain || '.tudong.click';
       $('#maintenanceBanner').classList.toggle('hidden', !db.settings.maintenance);
-
       if (db.user) {
-        $('#headerUserArea').innerHTML = `
-          <div onclick="navigate('account')" class="flex items-center gap-2 cursor-pointer">
-            <div class="text-right leading-tight">
-              <div class="text-xs font-extrabold text-slate-900 max-w-[90px] truncate">${esc(db.user)}</div>
-              <div class="text-[10.5px] font-bold text-emerald-600">${vnd(db.balance)}</div>
-            </div>
-            <div class="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-black text-xs shrink-0">
-              ${esc(db.user.charAt(0).toUpperCase())}
-            </div>
-          </div>
-        `;
+        $('#headerUserArea').innerHTML = `<div onclick="navigate('account')" class="flex items-center gap-2 cursor-pointer"><div class="text-right leading-tight"><div class="text-xs font-extrabold text-slate-900 max-w-[90px] truncate">${esc(db.user)}</div><div class="text-[10.5px] font-bold text-emerald-600">${vnd(db.balance)}</div></div><div class="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-black text-xs shrink-0">${esc(db.user.charAt(0).toUpperCase())}</div></div>`;
       } else {
-        $('#headerUserArea').innerHTML = `
-          <div class="flex items-center gap-1.5">
-            <button type="button" onclick="openAuth('login')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">Đăng nhập</button>
-            <button type="button" onclick="openAuth('register')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-xs font-bold text-white">Đăng ký</button>
-          </div>
-        `;
+        $('#headerUserArea').innerHTML = `<div class="flex items-center gap-1.5"><button type="button" onclick="openAuth('login')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">Đăng nhập</button><button type="button" onclick="openAuth('register')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-xs font-bold text-white">Đăng ký</button></div>`;
       }
-}
-
+    }
     function navigate(tab) {
-      ['home', 'logo', 'order', 'history', 'wallet', 'account'].forEach(t => {
-        const el = document.getElementById('sec-' + t);
-        if (el) el.classList.toggle('hidden', t !== tab);
-      });
-      document.querySelectorAll('.bnav-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.tab === tab);
-      });
+      ['home', 'logo', 'order', 'history', 'wallet', 'account'].forEach(t => { const el = document.getElementById('sec-' + t); if (el) el.classList.toggle('hidden', t !== tab); });
+      document.querySelectorAll('.bnav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-
-let secretClickCount = 0;
-let secretClickTimer = null;
-
-    function handleSecretLogoClick(e) {
-      if (e) e.stopPropagation();
-      secretClickCount++;
-      clearTimeout(secretClickTimer);
-      secretClickTimer = setTimeout(() => { secretClickCount = 0; }, 2500);
-      if (secretClickCount >= 10) {
-        secretClickCount = 0;
-        clearTimeout(secretClickTimer);
-        location.href = 'admin.html';
-      }
-    }
-
-function renderProfile() {
+    let secretClickCount = 0, secretClickTimer = null;
+    function handleSecretLogoClick(e) { if (e) e.stopPropagation(); secretClickCount++; clearTimeout(secretClickTimer); secretClickTimer = setTimeout(() => { secretClickCount = 0; }, 2500); if (secretClickCount >= 10) { secretClickCount = 0; clearTimeout(secretClickTimer); location.href = 'admin.html'; } }
+    function renderProfile() {
       if (db.user) {
-        $('#panelProfile').innerHTML = `
-          <div class="flex items-center justify-between gap-3 mb-3">
-            <div class="flex items-center gap-3 min-w-0">
-              <div class="w-11 h-11 rounded-full bg-slate-900 text-white flex items-center justify-center font-black text-lg shrink-0">
-                ${esc(db.user.charAt(0).toUpperCase())}
-              </div>
-              <div class="min-w-0">
-                <div class="font-extrabold text-sm text-slate-900 truncate">${esc(db.user)}</div>
-                <div class="text-[11px] text-slate-500 truncate">${esc(db.userContact || '')}</div>
-                <div class="text-xs font-extrabold text-emerald-600 mt-0.5">Số dư: ${vnd(db.balance)}</div>
-              </div>
-            </div>
-            <button type="button" onclick="logout()" class="px-3 py-1.5 rounded-lg bg-red-50 border border-red-200 text-red-600 text-xs font-bold shrink-0">Thoát</button>
-          </div>
-          <button type="button" onclick="navigate('wallet')" class="btn-mint w-full py-2.5 rounded-xl text-xs font-extrabold">Nạp thêm tiền</button>
-        `;
+        $('#panelProfile').innerHTML = `<div class="flex items-center justify-between gap-3 mb-3"><div class="flex items-center gap-3 min-w-0"><div class="w-11 h-11 rounded-full bg-slate-900 text-white flex items-center justify-center font-black text-lg shrink-0">${esc(db.user.charAt(0).toUpperCase())}</div><div class="min-w-0"><div class="font-extrabold text-sm text-slate-900 truncate">${esc(db.user)}</div><div class="text-[11px] text-slate-500 truncate">${esc(db.userContact || '')}</div><div class="text-xs font-extrabold text-emerald-600 mt-0.5">Số dư: ${vnd(db.balance)}</div></div></div><button type="button" onclick="logout()" class="px-3 py-1.5 rounded-lg bg-red-50 border border-red-200 text-red-600 text-xs font-bold shrink-0">Thoát</button></div><button type="button" onclick="navigate('wallet')" class="btn-mint w-full py-2.5 rounded-xl text-xs font-extrabold">Nạp thêm tiền</button>`;
       } else {
-        $('#panelProfile').innerHTML = `
-          <p class="text-xs text-slate-500 text-center mb-3">Đăng nhập để quản lý đơn hàng và số dư của bạn.</p>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="openAuth('login')" class="py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Đăng nhập</button>
-            <button type="button" onclick="openAuth('register')" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Đăng ký</button>
-          </div>
-        `;
+        $('#panelProfile').innerHTML = `<p class="text-xs text-slate-500 text-center mb-3">Đăng nhập để quản lý đơn hàng và số dư của bạn.</p><div class="grid grid-cols-2 gap-2"><button type="button" onclick="openAuth('login')" class="py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Đăng nhập</button><button type="button" onclick="openAuth('register')" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Đăng ký</button></div>`;
       }
-}
-</script>
-  <script>
-// Kho mẫu, xem thử, tạo shop, mã giảm giá
+    }
 
-const demoDialog = $('#demoDialog');
-const createDialog = $('#createDialog');
-let selectedTpl = null;
-let createPromoPct = 0;
-
-function renderShopGrid() {
+    const demoDialog = $('#demoDialog'), createDialog = $('#createDialog');
+    let selectedTpl = null, createPromoPct = 0;
+    function renderShopGrid() {
       $('#tplCountBadge').textContent = `${db.templates.length} mẫu`;
-      $('#shopGrid').innerHTML = db.templates.map(tpl => `
-        <div class="light-card rounded-xl overflow-hidden flex flex-col justify-between">
-          <div>
-            ${getThumbHTML(tpl)}
-            <div class="p-2 text-center">
-              <h3 class="text-[12px] font-extrabold text-slate-900 truncate">${esc(tpl.shortTitle)}</h3>
-              <div class="flex items-center justify-center gap-1.5 mt-1">
-                <span class="text-[10px] text-slate-400 line-through">${vnd(tpl.oldPrice)}</span>
-                <span class="text-[12px] font-extrabold text-red-600">${vnd(tpl.price)}</span>
-              </div>
-            </div>
-          </div>
-          <div class="px-2 pb-2 grid grid-cols-2 gap-1.5">
-            <button type="button" onclick="openDemoModal(${tpl.id})" class="py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10.5px] font-bold">Xem thử</button>
-            <button type="button" onclick="openCreateModal(${tpl.id})" class="btn-mint py-1.5 rounded-lg text-[10.5px] font-extrabold">Tạo Ngay</button>
-          </div>
-        </div>
-      `).join('');
-}
-
-    function openDemoModal(id) {
-      const tpl = db.templates.find(t => t.id === id);
-      if (!tpl) return;
-      $('#demoTitle').textContent = tpl.shortTitle;
-      $('#demoContent').innerHTML = `
-        <div class="rounded-xl overflow-hidden border border-slate-200">${getThumbHTML(tpl)}</div>
-        <div class="text-xs text-slate-600 leading-relaxed">${esc(tpl.desc || 'Giao diện chuẩn mobile, nạp thẻ tự động.')}</div>
-        <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
-          <span class="text-xs text-slate-500">Giá ưu đãi:</span>
-          <div>
-            <span class="text-xs text-slate-400 line-through mr-1.5">${vnd(tpl.oldPrice)}</span>
-            <span class="text-base font-black text-red-600">${vnd(tpl.price)}</span>
-          </div>
-        </div>
-        <button type="button" onclick="demoDialog.close(); openCreateModal(${tpl.id})" class="btn-mint w-full py-2.5 rounded-xl text-sm font-extrabold">Tạo Ngay mẫu này</button>
-      `;
-      demoDialog.showModal();
+      $('#shopGrid').innerHTML = db.templates.map(tpl => `<div class="light-card rounded-xl overflow-hidden flex flex-col justify-between"><div>${getThumbHTML(tpl)}<div class="p-2 text-center"><h3 class="text-[12px] font-extrabold text-slate-900 truncate">${esc(tpl.shortTitle)}</h3><div class="flex items-center justify-center gap-1.5 mt-1"><span class="text-[10px] text-slate-400 line-through">${vnd(tpl.oldPrice)}</span><span class="text-[12px] font-extrabold text-red-600">${vnd(tpl.price)}</span></div></div></div><div class="px-2 pb-2 grid grid-cols-2 gap-1.5"><button type="button" onclick="openDemoModal(${tpl.id})" class="py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10.5px] font-bold">Xem thử</button><button type="button" onclick="openCreateModal(${tpl.id})" class="btn-mint py-1.5 rounded-lg text-[10.5px] font-extrabold">Tạo Ngay</button></div></div>`).join('');
     }
-
-    function openCreateModal(id) {
-      if (db.settings.maintenance && !db.isAdmin) return showToast('Hệ thống đang bảo trì!');
-      selectedTpl = db.templates.find(t => t.id === id) || db.templates[0];
-      if (!selectedTpl) return;
-      createPromoPct = 0;
-      $('#createForm').reset();
-      $('#cPromoMsg').classList.add('hidden');
-      $('#cError').classList.add('hidden');
-      $('#createPreview').innerHTML = `<div class="rounded-xl overflow-hidden border border-slate-200">${getThumbHTML(selectedTpl)}</div>`;
-      toggleCreateDomain();
-      recalcCreatePrice();
-      createDialog.showModal();
-    }
-
-    function toggleCreateDomain() {
-      const mode = document.querySelector('input[name="cDomainMode"]:checked').value;
-      $('#cDomainFreeWrap').classList.toggle('hidden', mode !== 'free');
-      $('#cDomainCustom').classList.toggle('hidden', mode !== 'custom');
-    }
-
-    function recalcCreatePrice() {
-      if (!selectedTpl) return 0;
-      const m = Number($('#cDuration').value) || 1;
-      const durMult = m === 1 ? 1 : m === 3 ? 3 * 0.9 : m === 6 ? 6 * 0.85 : 12 * 0.8;
-      const total = Math.round(selectedTpl.price * durMult * (1 - createPromoPct / 100));
-      $('#cTotalPrice').textContent = vnd(total);
-      const warn = $('#cBalWarn');
-      if (db.user && db.balance < total) {
-        warn.textContent = `Số dư của bạn (${vnd(db.balance)}) chưa đủ. Hãy nạp thêm ${vnd(total - db.balance)}.`;
-        warn.classList.remove('hidden');
-      } else {
-        warn.classList.add('hidden');
-      }
-      return total;
-    }
-
-    function applyCreatePromo() {
-      const code = $('#cPromo').value.trim().toUpperCase();
-      const msg = $('#cPromoMsg');
-      msg.classList.remove('hidden', 'text-emerald-600', 'text-red-500');
-      const pct = db.settings.promos && db.settings.promos[code];
-      if (pct) {
-        createPromoPct = pct;
-        msg.textContent = `✓ Đã áp dụng mã ${code} (Giảm ${pct}%)`;
-        msg.classList.add('text-emerald-600');
-      } else {
-        createPromoPct = 0;
-        msg.textContent = '✕ Mã giảm giá không hợp lệ.';
-        msg.classList.add('text-red-500');
-      }
-      recalcCreatePrice();
-    }
-
-    function syncBalance() {
-      const acc = db.accounts.find(a => a.username === db.user);
-      if (acc) acc.balance = db.balance;
-    }
-
-function initShop() {
+    function openDemoModal(id) { const tpl = db.templates.find(t => t.id === id); if (!tpl) return; $('#demoTitle').textContent = tpl.shortTitle; $('#demoContent').innerHTML = `<div class="rounded-xl overflow-hidden border border-slate-200">${getThumbHTML(tpl)}</div><div class="text-xs text-slate-600 leading-relaxed">${esc(tpl.desc || 'Giao diện chuẩn mobile, nạp thẻ tự động.')}</div><div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><span class="text-xs text-slate-500">Giá ưu đãi:</span><div><span class="text-xs text-slate-400 line-through mr-1.5">${vnd(tpl.oldPrice)}</span><span class="text-base font-black text-red-600">${vnd(tpl.price)}</span></div></div><button type="button" onclick="demoDialog.close(); openCreateModal(${tpl.id})" class="btn-mint w-full py-2.5 rounded-xl text-sm font-extrabold">Tạo Ngay mẫu này</button>`; demoDialog.showModal(); }
+    function openCreateModal(id) { if (db.settings.maintenance && !db.isAdmin) return showToast('Hệ thống đang bảo trì!'); selectedTpl = db.templates.find(t => t.id === id) || db.templates[0]; if (!selectedTpl) return; createPromoPct = 0; $('#createForm').reset(); $('#cPromoMsg').classList.add('hidden'); $('#cError').classList.add('hidden'); $('#createPreview').innerHTML = `<div class="rounded-xl overflow-hidden border border-slate-200">${getThumbHTML(selectedTpl)}</div>`; toggleCreateDomain(); recalcCreatePrice(); createDialog.showModal(); }
+    function toggleCreateDomain() { const mode = document.querySelector('input[name="cDomainMode"]:checked').value; $('#cDomainFreeWrap').classList.toggle('hidden', mode !== 'free'); $('#cDomainCustom').classList.toggle('hidden', mode !== 'custom'); }
+    function recalcCreatePrice() { if (!selectedTpl) return 0; const m = Number($('#cDuration').value) || 1; const durMult = m === 1 ? 1 : m === 3 ? 3 * 0.9 : m === 6 ? 6 * 0.85 : 12 * 0.8; const total = Math.round(selectedTpl.price * durMult * (1 - createPromoPct / 100)); $('#cTotalPrice').textContent = vnd(total); const warn = $('#cBalWarn'); if (db.user && db.balance < total) { warn.textContent = `Số dư của bạn (${vnd(db.balance)}) chưa đủ. Hãy nạp thêm ${vnd(total - db.balance)}.`; warn.classList.remove('hidden'); } else warn.classList.add('hidden'); return total; }
+    function applyCreatePromo() { const code = $('#cPromo').value.trim().toUpperCase(); const msg = $('#cPromoMsg'); msg.classList.remove('hidden', 'text-emerald-600', 'text-red-500'); const pct = db.settings.promos && db.settings.promos[code]; if (pct) { createPromoPct = pct; msg.textContent = `✓ Đã áp dụng mã ${code} (Giảm ${pct}%)`; msg.classList.add('text-emerald-600'); } else { createPromoPct = 0; msg.textContent = '✕ Mã giảm giá không hợp lệ.'; msg.classList.add('text-red-500'); } recalcCreatePrice(); }
+    function syncBalance() { const acc = db.accounts.find(a => a.username === db.user); if (acc) acc.balance = db.balance; }
+    function initShop() {
       $('#createForm').addEventListener('submit', e => {
-        e.preventDefault();
-        if (!needAuth()) return;
-        const err = $('#cError');
-        err.classList.add('hidden');
+        e.preventDefault(); if (!needAuth()) return;
+        const err = $('#cError'); err.classList.add('hidden');
         const shopName = $('#cShopName').value.trim();
         const mode = document.querySelector('input[name="cDomainMode"]:checked').value;
-        const domain = mode === 'free'
-          ? ($('#cDomainSub').value.trim() ? $('#cDomainSub').value.trim() + (db.settings.freeDomain || '.tudong.click') : '')
-          : $('#cDomainCustom').value.trim();
-        const months = Number($('#cDuration').value) || 1;
-        const total = recalcCreatePrice();
-
+        const domain = mode === 'free' ? ($('#cDomainSub').value.trim() ? $('#cDomainSub').value.trim() + (db.settings.freeDomain || '.tudong.click') : '') : $('#cDomainCustom').value.trim();
+        const months = Number($('#cDuration').value) || 1; const total = recalcCreatePrice();
         if (shopName.length < 3) { err.textContent = 'Tên shop tối thiểu 3 ký tự.'; return err.classList.remove('hidden'); }
         if (!domain) { err.textContent = 'Vui lòng nhập tên miền.'; return err.classList.remove('hidden'); }
-        if (db.balance < total) {
-          createDialog.close();
-          navigate('wallet');
-          return showToast('Số dư không đủ, vui lòng nạp thêm thẻ!');
-        }
-
-        db.balance -= total;
-        syncBalance();
-        db.list.unshift({
-          orderId: 'NW' + String(Date.now()).slice(-6),
-          type: `${selectedTpl.badge} - ${selectedTpl.tag}`,
-          amount: total,
-          domain,
-          info: `Shop: ${shopName} | ${domain} | ${months} tháng`,
-          kind: 'buy',
-          user: db.user,
-          st: 'pending',
-          createdAt: formatDate(new Date())
-        });
-        createDialog.close();
-        saveDB();
-        showToast('Đã gửi đơn tạo shop!');
-        navigate('history');
+        if (db.balance < total) { createDialog.close(); navigate('wallet'); return showToast('Số dư không đủ, vui lòng nạp thêm thẻ!'); }
+        db.balance -= total; syncBalance();
+        db.list.unshift({ orderId: 'NW' + String(Date.now()).slice(-6), type: `${selectedTpl.badge} - ${selectedTpl.tag}`, amount: total, domain, info: `Shop: ${shopName} | ${domain} | ${months} tháng`, kind: 'buy', user: db.user, st: 'pending', createdAt: formatDate(new Date()) });
+        createDialog.close(); saveDB(); showToast('Đã gửi đơn tạo shop!'); navigate('history');
       });
-}
-</script>
-  <script>
-// Tạo logo và đặt shop riêng
-
-    function updateLogoPreview() {
-      $('#logoTextOut').textContent = $('#logoTextIn').value.trim().toUpperCase() || 'LSHOP.FUN';
-      $('#logoSubOut').textContent = $('#logoSubIn').value.trim().toUpperCase() || 'UY TÍN - TỰ ĐỘNG - 24/7';
-      $('#logoEmojiOut').textContent = $('#logoEmojiIn').value;
-      $('#logoTextOut').className = `text-xl font-black tracking-wider bg-gradient-to-r ${$('#logoColorIn').value} bg-clip-text text-transparent truncate`;
     }
 
-    function sendLogoRequest() {
-      if (!needAuth()) return;
-      const name = $('#logoTextIn').value.trim() || 'LSHOP.FUN';
-      const sub = $('#logoSubIn').value.trim() || '';
-      db.list.unshift({
-        orderId: 'LG' + String(Date.now()).slice(-6),
-        type: 'Thiết kế Logo',
-        amount: 20000,
-        domain: '-',
-        info: `Logo: ${name} (${sub})`,
-        kind: 'logo',
-        user: db.user,
-        st: 'pending',
-        createdAt: formatDate(new Date())
-      });
-      saveDB();
-      showToast('Đã gửi yêu cầu tạo logo!');
-      navigate('history');
-    }
+    function updateLogoPreview() { $('#logoTextOut').textContent = $('#logoTextIn').value.trim().toUpperCase() || 'LSHOP.FUN'; $('#logoSubOut').textContent = $('#logoSubIn').value.trim().toUpperCase() || 'UY TÍN - TỰ ĐỘNG - 24/7'; $('#logoEmojiOut').textContent = $('#logoEmojiIn').value; $('#logoTextOut').className = `text-xl font-black tracking-wider bg-gradient-to-r ${$('#logoColorIn').value} bg-clip-text text-transparent truncate`; }
+    function sendLogoRequest() { if (!needAuth()) return; const name = $('#logoTextIn').value.trim() || 'LSHOP.FUN'; const sub = $('#logoSubIn').value.trim() || ''; db.list.unshift({ orderId: 'LG' + String(Date.now()).slice(-6), type: 'Thiết kế Logo', amount: 20000, domain: '-', info: `Logo: ${name} (${sub})`, kind: 'logo', user: db.user, st: 'pending', createdAt: formatDate(new Date()) }); saveDB(); showToast('Đã gửi yêu cầu tạo logo!'); navigate('history'); }
+    function initCustomOrder() { $('#customOrderForm').addEventListener('submit', e => { e.preventDefault(); if (!needAuth()) return; const d = Object.fromEntries(new FormData(e.target)); db.list.unshift({ orderId: 'DR' + String(Date.now()).slice(-6), type: d.type, amount: Number(d.budget), domain: d.domain, info: `${d.shopName} (${d.domain}) | ${d.note}`, kind: 'req', user: db.user, st: 'pending', createdAt: formatDate(new Date()) }); e.target.reset(); saveDB(); showToast('Đã gửi yêu cầu đặt làm riêng!'); navigate('history'); }); }
 
-function initCustomOrder() {
-      $('#customOrderForm').addEventListener('submit', e => {
-        e.preventDefault();
-        if (!needAuth()) return;
-        const d = Object.fromEntries(new FormData(e.target));
-        db.list.unshift({
-          orderId: 'DR' + String(Date.now()).slice(-6),
-          type: d.type,
-          amount: Number(d.budget),
-          domain: d.domain,
-          info: `${d.shopName} (${d.domain}) | ${d.note}`,
-          kind: 'req',
-          user: db.user,
-          st: 'pending',
-          createdAt: formatDate(new Date())
-        });
-        e.target.reset();
-        saveDB();
-        showToast('Đã gửi yêu cầu đặt làm riêng!');
-        navigate('history');
-      });
-}
-</script>
-  <script>
-// Lịch sử đơn hàng
+    let historyFilter = 'all';
+    function renderHistory() { let myOrders = db.list.filter(r => r.user === db.user && (r.kind === 'buy' || r.kind === 'req' || r.kind === 'logo')); if (historyFilter !== 'all') myOrders = myOrders.filter(r => r.st === historyFilter); $('#historyList').innerHTML = myOrders.length ? myOrders.map(r => { const idx = db.list.indexOf(r); const stBadge = r.st === 'done' ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px]">Hoàn thành</span>' : r.st === 'rejected' ? '<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold text-[10px]">Từ chối</span>' : '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-bold text-[10px]">Đang chờ</span>'; return `<div class="light-card rounded-xl p-3 space-y-1.5 text-xs"><div class="flex items-center justify-between gap-2"><div class="font-bold text-slate-900 truncate">#${esc(r.orderId || idx)} · ${esc(r.type)}</div>${stBadge}</div><div class="text-slate-600 text-[11px] break-words">${esc(r.info)}</div><div class="flex items-center justify-between pt-1"><span class="font-extrabold text-red-600">${vnd(r.amount)}</span><button type="button" onclick="copyOrder(${idx})" class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-bold">Sao chép</button></div></div>`; }).join('') : '<div class="light-card rounded-xl p-5 text-center text-xs text-slate-400">Chưa có đơn hàng nào.</div>'; }
+    function copyOrder(idx) { const r = db.list[idx]; if (!r) return; copyText(`Mã đơn: #${r.orderId} | Dịch vụ: ${r.type} | Thanh toán: ${vnd(r.amount)} | ${r.info}`); }
+    function initHistory() { document.querySelectorAll('.hfilter-btn').forEach(btn => btn.addEventListener('click', () => { historyFilter = btn.dataset.hfilter; document.querySelectorAll('.hfilter-btn').forEach(b => b.className = b.dataset.hfilter === historyFilter ? 'hfilter-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-slate-900 text-white shrink-0' : 'hfilter-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white border border-slate-200 text-slate-600 shrink-0'); renderAll(); })); }
 
-let historyFilter = 'all';
+    function renderCards() { const myCards = db.list.filter(r => r.user === db.user && r.kind === 'topup'); $('#myCardsList').innerHTML = myCards.length ? myCards.map(r => `<div class="light-card rounded-xl p-3 flex items-center justify-between text-xs gap-2"><div class="min-w-0"><div class="font-bold text-slate-900">${esc(r.type)} · <span class="text-red-600">${vnd(r.amount)}</span></div><div class="text-slate-500 text-[11px] truncate">${esc(r.info)}</div></div><span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${r.st === 'done' ? 'bg-emerald-100 text-emerald-700' : r.st === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'}">${r.st === 'done' ? 'Hoàn thành' : r.st === 'rejected' ? 'Từ chối' : 'Đang chờ'}</span></div>`).join('') : '<div class="light-card rounded-xl p-4 text-center text-xs text-slate-400">Bạn chưa gửi thẻ nào.</div>'; }
+    function initWallet() { $('#topupForm').addEventListener('submit', e => { e.preventDefault(); if (!needAuth()) return; const d = Object.fromEntries(new FormData(e.target)); db.list.unshift({ orderId: 'TC' + String(Date.now()).slice(-6), type: 'Nạp thẻ ' + d.telco, amount: Number(d.amount), info: `${d.telco} - Seri ***${d.serial.slice(-4)}`, kind: 'topup', user: db.user, st: 'pending', createdAt: formatDate(new Date()) }); e.target.reset(); saveDB(); showToast('Đã gửi thẻ nạp! Chờ Admin duyệt.'); }); }
 
-function renderHistory() {
-      let myOrders = db.list.filter(r => r.user === db.user && (r.kind === 'buy' || r.kind === 'req' || r.kind === 'logo'));
-      if (historyFilter !== 'all') myOrders = myOrders.filter(r => r.st === historyFilter);
-      $('#historyList').innerHTML = myOrders.length ? myOrders.map(r => {
-        const idx = db.list.indexOf(r);
-        const stBadge = r.st === 'done'
-          ? '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px]">Hoàn thành</span>'
-          : r.st === 'rejected'
-            ? '<span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700 font-bold text-[10px]">Từ chối</span>'
-            : '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 font-bold text-[10px]">Đang chờ</span>';
-        return `
-          <div class="light-card rounded-xl p-3 space-y-1.5 text-xs">
-            <div class="flex items-center justify-between gap-2">
-              <div class="font-bold text-slate-900 truncate">#${esc(r.orderId || idx)} · ${esc(r.type)}</div>
-              ${stBadge}
-            </div>
-            <div class="text-slate-600 text-[11px] break-words">${esc(r.info)}</div>
-            <div class="flex items-center justify-between pt-1">
-              <span class="font-extrabold text-red-600">${vnd(r.amount)}</span>
-              <button type="button" onclick="copyOrder(${idx})" class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-bold">Sao chép</button>
-            </div>
-          </div>
-        `;
-      }).join('') : '<div class="light-card rounded-xl p-5 text-center text-xs text-slate-400">Chưa có đơn hàng nào.</div>';
-}
-
-    function copyOrder(idx) {
-      const r = db.list[idx];
-      if (!r) return;
-      copyText(`Mã đơn: #${r.orderId} | Dịch vụ: ${r.type} | Thanh toán: ${vnd(r.amount)} | ${r.info}`);
-    }
-
-function initHistory() {
-      document.querySelectorAll('.hfilter-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          historyFilter = btn.dataset.hfilter;
-          document.querySelectorAll('.hfilter-btn').forEach(b => {
-            b.className = b.dataset.hfilter === historyFilter
-              ? 'hfilter-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-slate-900 text-white shrink-0'
-              : 'hfilter-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white border border-slate-200 text-slate-600 shrink-0';
-          });
-          renderAll();
-        });
-      });
-}
-</script>
-  <script>
-// Nạp thẻ cào
-
-function renderCards() {
-      const myCards = db.list.filter(r => r.user === db.user && r.kind === 'topup');
-      $('#myCardsList').innerHTML = myCards.length ? myCards.map(r => `
-        <div class="light-card rounded-xl p-3 flex items-center justify-between text-xs gap-2">
-          <div class="min-w-0">
-            <div class="font-bold text-slate-900">${esc(r.type)} · <span class="text-red-600">${vnd(r.amount)}</span></div>
-            <div class="text-slate-500 text-[11px] truncate">${esc(r.info)}</div>
-          </div>
-          <span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${r.st === 'done' ? 'bg-emerald-100 text-emerald-700' : r.st === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'}">
-            ${r.st === 'done' ? 'Hoàn thành' : r.st === 'rejected' ? 'Từ chối' : 'Đang chờ'}
-          </span>
-        </div>
-      `).join('') : '<div class="light-card rounded-xl p-4 text-center text-xs text-slate-400">Bạn chưa gửi thẻ nào.</div>';
-}
-
-function initWallet() {
-      $('#topupForm').addEventListener('submit', e => {
-        e.preventDefault();
-        if (!needAuth()) return;
-        const d = Object.fromEntries(new FormData(e.target));
-        db.list.unshift({
-          orderId: 'TC' + String(Date.now()).slice(-6),
-          type: 'Nạp thẻ ' + d.telco,
-          amount: Number(d.amount),
-          info: `${d.telco} - Seri ***${d.serial.slice(-4)}`,
-          kind: 'topup',
-          user: db.user,
-          st: 'pending',
-          createdAt: formatDate(new Date())
-        });
-        e.target.reset();
-        saveDB();
-        showToast('Đã gửi thẻ nạp! Chờ Admin duyệt.');
-      });
-}
-</script>
-  <script>
-// Đăng nhập, đăng ký khách hàng
-
-const authDialog = $('#authDialog');
-
-    function showAuthError(msg) {
-      const el = $('#authError');
-      if (!msg) el.classList.add('hidden');
-      else { el.textContent = msg; el.classList.remove('hidden'); }
-    }
-
-    function switchAuthTab(mode) {
-      const isLogin = mode === 'login';
-      $('#loginForm').classList.toggle('hidden', !isLogin);
-      $('#registerForm').classList.toggle('hidden', isLogin);
-      $('#authTabLogin').className = isLogin ? 'py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white' : 'py-1.5 rounded-lg text-xs font-extrabold text-slate-500';
-      $('#authTabRegister').className = !isLogin ? 'py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white' : 'py-1.5 rounded-lg text-xs font-extrabold text-slate-500';
-      showAuthError('');
-    }
-
-    function openAuth(mode = 'login') {
-      $('#loginForm').reset();
-      $('#registerForm').reset();
-      switchAuthTab(mode);
-      authDialog.showModal();
-    }
-
-    function needAuth() {
-      if (db.user) return true;
-      openAuth('login');
-      return false;
-    }
-
-function initAuth() {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      const vnPhoneRegex = /^(0[35789])[0-9]{8}$/;
+    const authDialog = $('#authDialog');
+    function showAuthError(msg) { const el = $('#authError'); if (!msg) el.classList.add('hidden'); else { el.textContent = msg; el.classList.remove('hidden'); } }
+    function switchAuthTab(mode) { const isLogin = mode === 'login'; $('#loginForm').classList.toggle('hidden', !isLogin); $('#registerForm').classList.toggle('hidden', isLogin); $('#authTabLogin').className = isLogin ? 'py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white' : 'py-1.5 rounded-lg text-xs font-extrabold text-slate-500'; $('#authTabRegister').className = !isLogin ? 'py-1.5 rounded-lg text-xs font-extrabold bg-emerald-600 text-white' : 'py-1.5 rounded-lg text-xs font-extrabold text-slate-500'; showAuthError(''); }
+    function openAuth(mode = 'login') { $('#loginForm').reset(); $('#registerForm').reset(); switchAuthTab(mode); authDialog.showModal(); }
+    function needAuth() { if (db.user) return true; openAuth('login'); return false; }
+    function initAuth() {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/, vnPhoneRegex = /^(0[35789])[0-9]{8}$/;
       $('#registerForm').addEventListener('submit', e => {
         e.preventDefault();
-        const username = e.target.username.value.trim();
-        const contact = e.target.contact.value.trim();
-        const password = e.target.password.value;
-        const confirmPassword = e.target.confirmPassword.value;
-
+        const username = e.target.username.value.trim(), contact = e.target.contact.value.trim(), password = e.target.password.value, confirmPassword = e.target.confirmPassword.value;
         if (username.length < 3) return showAuthError('Tên đăng nhập tối thiểu 3 ký tự.');
         if (username.toLowerCase() === db.adminUser.toLowerCase()) return showAuthError('Tên đăng nhập này không khả dụng.');
         if (!emailRegex.test(contact) && !vnPhoneRegex.test(contact)) return showAuthError('Nhập Gmail hợp lệ hoặc SĐT Việt Nam (10 số).');
         if (password.length < 6) return showAuthError('Mật khẩu tối thiểu 6 ký tự.');
         if (password !== confirmPassword) return showAuthError('Mật khẩu xác nhận không trùng khớp!');
-        if (db.accounts.some(a => a.username.toLowerCase() === username.toLowerCase() || a.contact.toLowerCase() === contact.toLowerCase())) {
-          return showAuthError('Tên đăng nhập hoặc Gmail/SĐT đã tồn tại.');
-        }
-
+        if (db.accounts.some(a => a.username.toLowerCase() === username.toLowerCase() || a.contact.toLowerCase() === contact.toLowerCase())) return showAuthError('Tên đăng nhập hoặc Gmail/SĐT đã tồn tại.');
         db.accounts.push({ username, contact, password, balance: 0, locked: false });
-        db.user = username;
-        db.userContact = contact;
-        db.balance = 0;
-        authDialog.close();
-        saveDB();
-        showToast(`Đăng ký thành công! Chào ${username}`);
+        db.user = username; db.userContact = contact; db.balance = 0;
+        authDialog.close(); saveDB(); showToast(`Đăng ký thành công! Chào ${username}`);
       });
-
       $('#loginForm').addEventListener('submit', e => {
         e.preventDefault();
-        const id = e.target.identifier.value.trim();
-        const pw = e.target.password.value;
-        const found = db.accounts.find(a =>
-          (a.username.toLowerCase() === id.toLowerCase() || a.contact.toLowerCase() === id.toLowerCase()) && a.password === pw
-        );
+        const id = e.target.identifier.value.trim(), pw = e.target.password.value;
+        const found = db.accounts.find(a => (a.username.toLowerCase() === id.toLowerCase() || a.contact.toLowerCase() === id.toLowerCase()) && a.password === pw);
         if (!found) return showAuthError('Sai thông tin đăng nhập hoặc mật khẩu.');
         if (found.locked) return showAuthError('Tài khoản đang bị khóa.');
-        db.user = found.username;
-        db.userContact = found.contact;
-        db.balance = found.balance || 0;
-        authDialog.close();
-        saveDB();
-        showToast(`Chào mừng ${found.username}!`);
+        db.user = found.username; db.userContact = found.contact; db.balance = found.balance || 0;
+        authDialog.close(); saveDB(); showToast(`Chào mừng ${found.username}!`);
       });
-}
-</script>
-  <script>
-// Khởi động trang khách
+    }
 
-document.addEventListener('DOMContentLoaded', () => {
-      $('#bottomNav').addEventListener('click', e => {
-        const btn = e.target.closest('.bnav-btn');
-        if (btn && btn.dataset.tab) {
-          e.preventDefault();
-          navigate(btn.dataset.tab);
-        }
-      });
-
-      document.addEventListener('click', e => {
-        const t = e.target.closest('[data-nav]');
-        if (t && t.dataset.nav) {
-          e.preventDefault();
-          navigate(t.dataset.nav);
-        }
-      });
-
+    document.addEventListener('DOMContentLoaded', () => {
+      $('#bottomNav').addEventListener('click', e => { const btn = e.target.closest('.bnav-btn'); if (btn && btn.dataset.tab) { e.preventDefault(); navigate(btn.dataset.tab); } });
+      document.addEventListener('click', e => { const t = e.target.closest('[data-nav]'); if (t && t.dataset.nav) { e.preventDefault(); navigate(t.dataset.nav); } });
       $('#secretLogoN').addEventListener('click', handleSecretLogoClick);
+      initShop(); initCustomOrder(); initHistory(); initWallet(); initAuth();
+      renderAll(); navigate('home');
+    });
+  </script>
 
-  initShop();
-  initCustomOrder();
-  initHistory();
-  initWallet();
-  initAuth();
-
-  renderAll();
-  navigate('home');
-});
-</script>
+  <script>
+    (function () {
+      let lastUpdatedAt = 0, pulling = false;
+      async function pull(force = false) {
+        if (pulling) return; pulling = true;
+        try {
+          const r = await fetch('/api/store?_=' + Date.now(), { cache: 'no-store' });
+          if (!r.ok) return;
+          const s = await r.json();
+          if (force || (s.updatedAt && s.updatedAt !== lastUpdatedAt)) {
+            if (s.settings) db.settings = s.settings;
+            if (Array.isArray(s.templates) && s.templates.length) db.templates = s.templates;
+            if (Array.isArray(s.list)) db.list = s.list;
+            if (Array.isArray(s.accounts)) {
+              db.accounts = s.accounts;
+              const me = db.accounts.find(a => a.username === db.user);
+              if (me) { db.balance = me.balance || 0; if (me.locked && typeof logout === 'function') logout(false); }
+            }
+            lastUpdatedAt = s.updatedAt || Date.now();
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+            if (typeof renderAll === 'function') renderAll();
+          }
+        } catch (e) {}
+        pulling = false;
+      }
+      const oldLogout = typeof logout === 'function' ? logout : null;
+      window.logout = function (syncRemote = true) { if (oldLogout) oldLogout(syncRemote); else { db.user = ''; db.userContact = ''; db.balance = 0; saveDB(syncRemote); } };
+      window.saveDB = function (syncRemote = true) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+        if (typeof renderAll === 'function') renderAll();
+        if (syncRemote) {
+          fetch('/api/store', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings: db.settings, templates: db.templates, list: db.list, accounts: db.accounts }) })
+            .then(r => r.json()).then(j => { if (j && j.store) lastUpdatedAt = j.store.updatedAt || Date.now(); }).catch(() => {});
+        }
+      };
+      document.addEventListener('DOMContentLoaded', () => { pull(true); setInterval(() => pull(false), 4000); });
+    })();
+  </script>
 </body>
 </html>
