@@ -85,7 +85,15 @@
           </div>
           <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5 text-xs">
             <h3 class="font-bold text-slate-900 text-sm">Mã giảm giá</h3>
-            <div class="flex gap-2"><input id="newPromoCode" type="text" placeholder="Nhập vào đây" class="flex-1 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 uppercase"><input id="newPromoPct" type="number" min="1" max="90" placeholder="%" class="w-16 rounded-lg border border-slate-300 bg-slate-50 px-2 py-1.5"><button type="button" onclick="addPromoCode()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold shrink-0">Thêm</button></div>
+            <div class="flex gap-2">
+              <input id="newPromoCode" type="text" placeholder="Mã (VD: VIP50K)" class="flex-1 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 uppercase">
+              <select id="newPromoType" class="w-24 rounded-lg border border-slate-300 bg-slate-50 px-2 py-1.5 font-semibold shrink-0">
+                <option value="percent">% giảm</option>
+                <option value="fixed">Số tiền (đ)</option>
+              </select>
+              <input id="newPromoVal" type="number" min="1" placeholder="Giá trị" class="w-24 rounded-lg border border-slate-300 bg-slate-50 px-2 py-1.5 shrink-0">
+              <button type="button" onclick="addPromoCode()" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white font-semibold shrink-0">Thêm</button>
+            </div>
             <div id="adminPromoList" class="space-y-1.5"></div>
           </div>
           <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5 text-xs">
@@ -142,12 +150,18 @@
       { id: 1, badge: 'Mẫu #1', shortTitle: 'Vòng Quay KC', desc: 'Tích hợp 4 vòng quay may mắn, mở hòm nhận thưởng, quản lý tỷ lệ trúng.', oldPrice: 100000, price: 50000, renewPrice: 40000, tag: 'VÒNG QUAY', img: 'https://images.unsplash.com/photo-1560253023-3ec5d502959f?auto=format&fit=crop&w=640&q=80' },
       { id: 5, badge: 'Mẫu #5', shortTitle: 'Shop Minecraft', desc: 'Shop đa game tổng hợp kèm hỗ trợ cài đặt hosting và SSL miễn phí.', oldPrice: 100000, price: 50000, renewPrice: 40000, tag: 'MINECRAFT', img: 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=640&q=80' }
     ];
-    function defaultDB() { return { user: '', userContact: '', balance: 0, isAdmin: false, adminUser: 'dunghoet', adminPass: '10091990dung', settings: { ticker: 'Chào mừng bạn đến với LSHOP.FUN • Nhập mã LSHOP10 giảm ngay 10%!', freeDomain: '.tudong.click', maintenance: false, promos: { LSHOP10: 10 } }, accounts: [], templates: DEFAULT_TEMPLATES.map(t => ({ ...t })), list: [] }; }
-    function loadDB() { let db = defaultDB(); try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const p = JSON.parse(raw); db = { ...defaultDB(), ...p, settings: { ...defaultDB().settings, ...(p.settings || {}), promos: (p.settings && p.settings.promos) ? p.settings.promos : { LSHOP10: 10 } }, accounts: Array.isArray(p.accounts) && p.accounts.length ? p.accounts : defaultDB().accounts, templates: Array.isArray(p.templates) && p.templates.length ? p.templates : defaultDB().templates, list: Array.isArray(p.list) ? p.list : [] }; } } catch (e) {} return db; }
+    function normalizePromo(entry) {
+      if (entry && typeof entry === 'object') {
+        return { type: entry.type === 'fixed' ? 'fixed' : 'percent', value: Number(entry.value) || 0 };
+      }
+      return { type: 'percent', value: Number(entry) || 0 };
+    }
+    function defaultDB() { return { user: '', userContact: '', balance: 0, isAdmin: false, adminUser: 'dunghoet', adminPass: '10091990dung', settings: { ticker: 'Chào mừng bạn đến với LSHOP.FUN • Nhập mã LSHOP10 giảm ngay 10%!', freeDomain: '.tudong.click', maintenance: false, promos: { LSHOP10: { type: 'percent', value: 10 } } }, accounts: [], templates: DEFAULT_TEMPLATES.map(t => ({ ...t })), list: [] }; }
+    function loadDB() { let db = defaultDB(); try { const raw = localStorage.getItem(STORAGE_KEY); if (raw) { const p = JSON.parse(raw); db = { ...defaultDB(), ...p, settings: { ...defaultDB().settings, ...(p.settings || {}), promos: (p.settings && p.settings.promos) ? p.settings.promos : { LSHOP10: { type: 'percent', value: 10 } } }, accounts: Array.isArray(p.accounts) && p.accounts.length ? p.accounts : defaultDB().accounts, templates: Array.isArray(p.templates) && p.templates.length ? p.templates : defaultDB().templates, list: Array.isArray(p.list) ? p.list : [] }; } } catch (e) {} db.isAdmin = false; return db; }
     let db = loadDB();
-    function saveDB() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {} renderAll(); }
+    function saveDB() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...db, isAdmin: false })); } catch (e) {} renderAll(); }
     function logout() { db.user = ''; db.userContact = ''; db.balance = 0; saveDB(); showToast('Đã đăng xuất'); }
-    window.addEventListener('storage', () => { db = loadDB(); renderAll(); });
+    window.addEventListener('storage', () => { const keepAdmin = db.isAdmin; db = loadDB(); db.isAdmin = keepAdmin; renderAll(); });
 
     const $ = s => document.querySelector(s);
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -185,11 +199,11 @@
             <div class="bg-slate-50 border border-slate-200 rounded-lg p-2 space-y-1 text-[11px] font-mono">
               <div class="flex items-center justify-between gap-2">
                 <span class="truncate">Seri: <b class="text-slate-900 select-all">${esc(r.serial || 'Không có')}</b></span>
-                ${r.serial ? `<button type="button" onclick="copyText('${esc(r.serial)}')" class="px-2 py-0.5 rounded bg-white border border-slate-300 font-sans font-semibold text-[10px] shrink-0">Copy</button>` : ''}
+                ${r.serial ? `<button type="button" data-copy="${esc(r.serial)}" class="copy-btn px-2 py-0.5 rounded bg-white border border-slate-300 font-sans font-semibold text-[10px] shrink-0">Copy</button>` : ''}
               </div>
               <div class="flex items-center justify-between gap-2">
                 <span class="truncate">Mã thẻ: <b class="text-slate-900 select-all">${esc(r.code || 'Không có')}</b></span>
-                ${r.code ? `<button type="button" onclick="copyText('${esc(r.code)}')" class="px-2 py-0.5 rounded bg-white border border-slate-300 font-sans font-semibold text-[10px] shrink-0">Copy</button>` : ''}
+                ${r.code ? `<button type="button" data-copy="${esc(r.code)}" class="copy-btn px-2 py-0.5 rounded bg-white border border-slate-300 font-sans font-semibold text-[10px] shrink-0">Copy</button>` : ''}
               </div>
             </div>
           ` : ''}
@@ -199,7 +213,7 @@
       renderAdminTemplates(); renderAdminUsers(); renderAdminSettings();
     }
     function renderAdminUsers() { $('#adminUsersList').innerHTML = db.accounts.length ? db.accounts.map((u, i) => `<div class="bg-white border border-slate-200 rounded-xl p-3 space-y-2 text-xs"><div class="flex items-center justify-between gap-2"><div class="min-w-0"><b class="text-slate-900">${esc(u.username)}</b>${u.locked ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-red-50 border border-red-200 text-red-600 text-[9px] font-semibold">Đã khóa</span>' : ''}<div class="text-[11px] text-slate-500 truncate">${esc(u.contact)}</div></div><div class="font-bold text-slate-900 shrink-0">${vnd(u.balance)}</div></div><div class="flex gap-1.5"><button type="button" onclick="adminAdjustBal(${i}, 50000)" class="flex-1 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 font-semibold">+50k</button><button type="button" onclick="adminAdjustBal(${i}, -50000)" class="flex-1 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 font-semibold">-50k</button><button type="button" onclick="adminToggleLock(${i})" class="flex-1 py-1 rounded-lg bg-white border border-slate-200 text-slate-700 font-semibold">${u.locked ? 'Mở' : 'Khóa'}</button><button type="button" onclick="adminDeleteUser(${i})" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-red-600 font-semibold">Xóa</button></div></div>`).join('') : '<div class="bg-white border border-slate-200 rounded-xl p-4 text-center text-xs text-slate-400">Chưa có người dùng.</div>'; }
-    function adminLogout() { db.isAdmin = false; saveDB(); location.href = 'index.html'; }
+    function adminLogout() { db.isAdmin = false; try { localStorage.removeItem(STORAGE_KEY); } catch (e) {} location.href = 'index.html'; }
     function switchAdminTab(tab) { ['dashboard', 'orders', 'templates', 'users', 'settings'].forEach(t => $('#adminPanel-' + t).classList.toggle('hidden', t !== tab)); document.querySelectorAll('.atab-btn').forEach(b => b.className = b.dataset.atab === tab ? 'atab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white border border-slate-900 shrink-0' : 'atab-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-600 shrink-0'); }
     function adminHandleOrder(idx, approve) { const r = db.list[idx]; if (!r || r.st !== 'pending') return; r.st = approve ? 'done' : 'rejected'; const acc = db.accounts.find(a => a.username === r.user); if (r.kind === 'topup' && approve) { if (acc) acc.balance = (acc.balance || 0) + r.amount; if (r.user === db.user) db.balance += r.amount; } if (r.kind === 'buy' && !approve) { if (acc) acc.balance = (acc.balance || 0) + r.amount; if (r.user === db.user) db.balance += r.amount; } saveDB(); showToast(approve ? 'Đã duyệt!' : 'Đã từ chối!'); }
     function adminDeleteOrder(idx) { db.list.splice(idx, 1); saveDB(); showToast('Đã xóa đơn hàng.'); }
@@ -215,18 +229,42 @@
     function deleteTpl(id) { db.templates = db.templates.filter(t => t.id !== id); saveDB(); showToast('Đã xóa mẫu shop.'); }
     function initAdminTemplates() { $('#editTplImgFile').addEventListener('change', e => { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = ev => { uploadedBase64 = ev.target.result; $('#editTplPreview').src = uploadedBase64; }; reader.readAsDataURL(file); }); }
 
-    function renderAdminSettings() { $('#setTicker').value = db.settings.ticker || ''; $('#setFreeDomain').value = db.settings.freeDomain || '.tudong.click'; $('#setMaintenance').checked = Boolean(db.settings.maintenance); const promoEntries = Object.entries(db.settings.promos || {}); $('#adminPromoList').innerHTML = promoEntries.length ? promoEntries.map(([code, pct]) => `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-800"><b>${esc(code)}</b> — Giảm ${pct}%</span><button type="button" onclick="deletePromoCode('${esc(code)}')" class="text-red-600 font-semibold">Xóa</button></div>`).join('') : '<div class="text-slate-400 text-[11px]">Chưa có mã giảm giá.</div>'; }
+    function renderAdminSettings() {
+      $('#setTicker').value = db.settings.ticker || '';
+      $('#setFreeDomain').value = db.settings.freeDomain || '.tudong.click';
+      $('#setMaintenance').checked = Boolean(db.settings.maintenance);
+      const promoEntries = Object.entries(db.settings.promos || {});
+      $('#adminPromoList').innerHTML = promoEntries.length ? promoEntries.map(([code, raw]) => {
+        const p = normalizePromo(raw);
+        const label = p.type === 'fixed' ? `Giảm ${vnd(p.value)}` : `Giảm ${p.value}%`;
+        return `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200"><span class="text-slate-800"><b>${esc(code)}</b> — ${label}</span><button type="button" onclick="deletePromoCode('${esc(code)}')" class="text-red-600 font-semibold">Xóa</button></div>`;
+      }).join('') : '<div class="text-slate-400 text-[11px]">Chưa có mã giảm giá.</div>';
+    }
     function saveSystemSettings() { db.settings.ticker = $('#setTicker').value.trim(); db.settings.freeDomain = $('#setFreeDomain').value.trim() || '.tudong.click'; db.settings.maintenance = $('#setMaintenance').checked; saveDB(); showToast('Đã lưu cấu hình!'); }
-    function addPromoCode() { const code = $('#newPromoCode').value.trim().toUpperCase(), pct = Number($('#newPromoPct').value); if (!code || !pct || pct < 1 || pct > 90) return showToast('Mã hoặc % không hợp lệ.'); db.settings.promos[code] = pct; $('#newPromoCode').value = ''; $('#newPromoPct').value = ''; saveDB(); showToast(`Đã thêm mã ${code}`); }
+    function addPromoCode() {
+      const code = $('#newPromoCode').value.trim().toUpperCase();
+      const type = $('#newPromoType').value === 'fixed' ? 'fixed' : 'percent';
+      const val = Number($('#newPromoVal').value);
+      if (!code || !val || val < 1) return showToast('Mã hoặc giá trị không hợp lệ.');
+      if (type === 'percent' && val > 90) return showToast('% giảm tối đa 90%.');
+      if (!db.settings.promos || typeof db.settings.promos !== 'object') db.settings.promos = {};
+      db.settings.promos[code] = { type, value: val };
+      $('#newPromoCode').value = '';
+      $('#newPromoVal').value = '';
+      saveDB();
+      showToast(`Đã thêm mã ${code}`);
+    }
     function deletePromoCode(code) { delete db.settings.promos[code]; saveDB(); showToast(`Đã xóa mã ${code}`); }
     function changeAdminPass() { const np = $('#newAdminPass').value; if (np.length < 6) return showToast('Mật khẩu Admin tối thiểu 6 ký tự.'); db.adminPass = np; $('#newAdminPass').value = ''; saveDB(); showToast('Đã đổi mật khẩu Admin!'); }
     function exportBackupJSON() { const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'lshop_fun_backup.json'; a.click(); showToast('Đã xuất file JSON.'); }
     function resetAllData() { db = defaultDB(); localStorage.removeItem(STORAGE_KEY); saveDB(); location.href = 'index.html'; }
-    function initAdminSettings() { $('#importJsonFile').addEventListener('change', e => { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = ev => { try { const parsed = JSON.parse(ev.target.result); db = { ...defaultDB(), ...parsed }; saveDB(); showToast('Khôi phục dữ liệu thành công!'); } catch (err) { showToast('File JSON không hợp lệ.'); } }; reader.readAsText(file); }); }
+    function initAdminSettings() { $('#importJsonFile').addEventListener('change', e => { const file = e.target.files[0]; if (!file) return; const reader = new FileReader(); reader.onload = ev => { try { const parsed = JSON.parse(ev.target.result); db = { ...defaultDB(), ...parsed, isAdmin: true }; saveDB(); showToast('Khôi phục dữ liệu thành công!'); } catch (err) { showToast('File JSON không hợp lệ.'); } }; reader.readAsText(file); }); }
 
     document.addEventListener('DOMContentLoaded', () => {
+      db.isAdmin = false;
       document.querySelectorAll('.atab-btn').forEach(btn => btn.addEventListener('click', () => switchAdminTab(btn.dataset.atab)));
       document.querySelectorAll('.afilter-btn').forEach(btn => btn.addEventListener('click', () => { adminOrderFilter = btn.dataset.afilter; document.querySelectorAll('.afilter-btn').forEach(b => b.className = b.dataset.afilter === adminOrderFilter ? 'afilter-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-slate-900 text-white shrink-0' : 'afilter-btn px-2.5 py-1 rounded-md text-[11px] font-semibold bg-white border border-slate-200 text-slate-600 shrink-0'); renderAdmin(); }));
+      document.addEventListener('click', e => { const btn = e.target.closest('.copy-btn'); if (btn && btn.dataset.copy) copyText(btn.dataset.copy); });
       $('#adminLoginForm').addEventListener('submit', e => { e.preventDefault(); const u = e.target.adminUser.value.trim(), p = e.target.adminPass.value; if (u === db.adminUser && p === db.adminPass) { db.isAdmin = true; adminLoginDialog.close(); saveDB(); showToast('Đăng nhập Quản trị viên thành công!'); } else { $('#adminLoginError').textContent = 'Sai tài khoản hoặc mật khẩu.'; $('#adminLoginError').classList.remove('hidden'); } });
       adminLoginDialog.addEventListener('close', () => { if (!db.isAdmin) location.href = 'index.html'; });
       initAdminTemplates(); initAdminSettings(); renderAll();
@@ -235,14 +273,17 @@
 
   <script>
     (function () {
-      let lastUpdatedAt = 0, pulling = false;
+      let lastUpdatedAt = 0, pulling = false, saving = false, savingUntil = 0;
       async function pull(force = false) {
-        if (pulling) return; pulling = true;
+        if (pulling || saving) return;
+        if (!force && Date.now() < savingUntil) return;
+        pulling = true;
         try {
           const r = await fetch('/api/store?_=' + Date.now(), { cache: 'no-store' });
           if (!r.ok) return;
           const s = await r.json();
           if (force || (s.updatedAt && s.updatedAt !== lastUpdatedAt)) {
+            const keepAdmin = Boolean(db.isAdmin);
             if (s.settings) db.settings = s.settings;
             if (Array.isArray(s.templates) && s.templates.length) db.templates = s.templates;
             if (Array.isArray(s.list)) db.list = s.list;
@@ -251,8 +292,9 @@
               const me = db.accounts.find(a => a.username === db.user);
               if (me) { db.balance = me.balance || 0; if (me.locked && typeof logout === 'function') logout(false); }
             }
+            db.isAdmin = keepAdmin;
             lastUpdatedAt = s.updatedAt || Date.now();
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...db, isAdmin: false })); } catch (e) {}
             if (typeof renderAll === 'function') renderAll();
           }
         } catch (e) {}
@@ -261,11 +303,16 @@
       const oldLogout = typeof logout === 'function' ? logout : null;
       window.logout = function (syncRemote = true) { if (oldLogout) oldLogout(syncRemote); else { db.user = ''; db.userContact = ''; db.balance = 0; saveDB(syncRemote); } };
       window.saveDB = function (syncRemote = true) {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...db, isAdmin: false })); } catch (e) {}
         if (typeof renderAll === 'function') renderAll();
         if (syncRemote) {
+          saving = true;
+          savingUntil = Date.now() + 3000;
           fetch('/api/store', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ settings: db.settings, templates: db.templates, list: db.list, accounts: db.accounts }) })
-            .then(r => r.json()).then(j => { if (j && j.store) lastUpdatedAt = j.store.updatedAt || Date.now(); }).catch(() => {});
+            .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+            .then(j => { if (j && j.store) lastUpdatedAt = j.store.updatedAt || Date.now(); })
+            .catch(() => { showToast('Lỗi lưu lên server, thử lại!'); })
+            .finally(() => { saving = false; });
         }
       };
       document.addEventListener('DOMContentLoaded', () => { pull(true); setInterval(() => pull(false), 4000); });
