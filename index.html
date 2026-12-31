@@ -181,7 +181,6 @@
             <span id="tplCountBadge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">0 mẫu</span>
           </div>
 
-          <!-- Tìm kiếm, lọc game & sắp xếp -->
           <div class="light-card rounded-2xl p-2.5 space-y-2">
             <div class="flex gap-2">
               <input id="tplSearch" type="search" oninput="renderShopGrid()" placeholder="Tìm mẫu theo tên hoặc game..." class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs">
@@ -438,15 +437,23 @@
       { id: 5, badge: 'Mẫu #5', shortTitle: 'Shop Minecraft', desc: 'Shop đa game tổng hợp kèm hỗ trợ cài đặt hosting và SSL miễn phí.', oldPrice: 100000, price: 50000, renewPrice: 40000, tag: 'MINECRAFT', img: 'https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=640&q=80' }
     ];
     function normalizePromo(entry) {
-      if (entry && typeof entry === 'object') {
-        const type = entry.type === 'fixed' ? 'fixed' : 'percent';
-        const value = Math.max(0, Number(entry.value) || 0);
-        return { type, value };
+      const e = (entry && typeof entry === 'object') ? entry : {};
+      return {
+        type: e.type === 'fixed' ? 'fixed' : 'percent',
+        value: Math.max(0, Number(e.value) || 0),
+        maxUses: Math.max(0, Number(e.maxUses) || 0),
+        usedCount: Math.max(0, Number(e.usedCount) || 0)
+      };
+    }
+    function getPromoStatus(entry) {
+      const p = normalizePromo(entry);
+      if (p.maxUses > 0 && p.usedCount >= p.maxUses) {
+        return { ok: false, reason: `Mã đã hết lượt (${p.usedCount}/${p.maxUses}).`, promo: p };
       }
-      return { type: 'percent', value: Math.max(0, Number(entry) || 0) };
+      return { ok: true, reason: '', promo: p };
     }
     function defaultDB() {
-      return { user: '', userContact: '', balance: 0, isAdmin: false, adminUser: 'dunghoet', adminPass: '10091990dung', settings: { ticker: 'Chào mừng bạn đến với LSHOP.FUN • Nhập mã LSHOP10 giảm ngay 10%!', freeDomain: '.tudong.click', maintenance: false, theme: 'default', promos: { LSHOP10: { type: 'percent', value: 10 } } }, accounts: [], templates: DEFAULT_TEMPLATES.map(t => ({ ...t })), list: [] };
+      return { user: '', userContact: '', balance: 0, isAdmin: false, adminUser: 'dunghoet', adminPass: '10091990dung', settings: { ticker: 'Chào mừng bạn đến với LSHOP.FUN • Nhập mã LSHOP10 giảm ngay 10%!', freeDomain: '.tudong.click', maintenance: false, theme: 'default', promos: { LSHOP10: { type: 'percent', value: 10, maxUses: 100, usedCount: 0 } } }, accounts: [], templates: DEFAULT_TEMPLATES.map(t => ({ ...t })), list: [] };
     }
     function loadDB() {
       let db = defaultDB();
@@ -454,7 +461,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const p = JSON.parse(raw);
-          db = { ...defaultDB(), ...p, settings: { ...defaultDB().settings, ...(p.settings || {}), promos: (p.settings && p.settings.promos) ? p.settings.promos : { LSHOP10: { type: 'percent', value: 10 } } }, accounts: Array.isArray(p.accounts) && p.accounts.length ? p.accounts : defaultDB().accounts, templates: Array.isArray(p.templates) && p.templates.length ? p.templates : defaultDB().templates, list: Array.isArray(p.list) ? p.list : [] };
+          db = { ...defaultDB(), ...p, settings: { ...defaultDB().settings, ...(p.settings || {}), promos: (p.settings && p.settings.promos) ? p.settings.promos : { LSHOP10: { type: 'percent', value: 10, maxUses: 100, usedCount: 0 } } }, accounts: Array.isArray(p.accounts) && p.accounts.length ? p.accounts : defaultDB().accounts, templates: Array.isArray(p.templates) && p.templates.length ? p.templates : defaultDB().templates, list: Array.isArray(p.list) ? p.list : [] };
         }
       } catch (e) {}
       return db;
@@ -505,7 +512,7 @@
     }
 
     const demoDialog = $('#demoDialog'), createDialog = $('#createDialog');
-    let selectedTpl = null, createPromo = { code: '', type: 'percent', value: 0 }, activeCat = 'all';
+    let selectedTpl = null, createPromo = { code: '', type: 'percent', value: 0, maxUses: 0, usedCount: 0 }, activeCat = 'all';
     function renderShopGrid() {
       const q = ($('#tplSearch') && $('#tplSearch').value || '').trim().toLowerCase();
       const sort = ($('#tplSort') && $('#tplSort').value) || 'default';
@@ -520,7 +527,7 @@
       $('#shopGrid').innerHTML = items.length ? items.map(tpl => `<div class="light-card rounded-2xl overflow-hidden flex flex-col justify-between"><div>${getThumbHTML(tpl)}<div class="p-2 text-center"><h3 class="text-[12px] font-extrabold text-slate-900 truncate">${esc(tpl.shortTitle)}</h3><div class="flex items-center justify-center gap-1.5 mt-1"><span class="text-[10px] text-slate-400 line-through">${vnd(tpl.oldPrice)}</span><span class="text-[12px] font-extrabold text-red-600">${vnd(tpl.price)}</span></div></div></div><div class="px-2 pb-2 grid grid-cols-2 gap-1.5"><button type="button" onclick="openDemoModal(${tpl.id})" class="py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10.5px] font-bold">Xem thử</button><button type="button" onclick="openCreateModal(${tpl.id})" class="btn-mint py-1.5 rounded-lg text-[10.5px] font-extrabold">Tạo Ngay</button></div></div>`).join('') : '<div class="light-card rounded-2xl p-5 col-span-2 text-center text-xs text-slate-500">Không tìm thấy mẫu phù hợp.</div>';
     }
     function openDemoModal(id) { const tpl = db.templates.find(t => t.id === id); if (!tpl) return; $('#demoTitle').textContent = tpl.shortTitle; $('#demoContent').innerHTML = `<div class="rounded-xl overflow-hidden border border-slate-200">${getThumbHTML(tpl)}</div><div class="text-xs text-slate-600 leading-relaxed">${esc(tpl.desc || 'Giao diện chuẩn mobile, nạp thẻ tự động.')}</div><div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><span class="text-xs text-slate-500">Giá ưu đãi:</span><div><span class="text-xs text-slate-400 line-through mr-1.5">${vnd(tpl.oldPrice)}</span><span class="text-base font-black text-red-600">${vnd(tpl.price)}</span></div></div><button type="button" onclick="demoDialog.close(); openCreateModal(${tpl.id})" class="btn-mint w-full py-2.5 rounded-xl text-sm font-extrabold">Tạo Ngay mẫu này</button>`; demoDialog.showModal(); }
-    function openCreateModal(id) { if (db.settings.maintenance && !db.isAdmin) return showToast('Hệ thống đang bảo trì!'); selectedTpl = db.templates.find(t => t.id === id) || db.templates[0]; if (!selectedTpl) return; createPromo = { code: '', type: 'percent', value: 0 }; $('#createForm').reset(); $('#cPromoMsg').classList.add('hidden'); $('#cError').classList.add('hidden'); $('#createPreview').innerHTML = `<div class="rounded-xl overflow-hidden border border-slate-200">${getThumbHTML(selectedTpl)}</div>`; toggleCreateDomain(); recalcCreatePrice(); createDialog.showModal(); }
+    function openCreateModal(id) { if (db.settings.maintenance && !db.isAdmin) return showToast('Hệ thống đang bảo trì!'); selectedTpl = db.templates.find(t => t.id === id) || db.templates[0]; if (!selectedTpl) return; createPromo = { code: '', type: 'percent', value: 0, maxUses: 0, usedCount: 0 }; $('#createForm').reset(); $('#cPromoMsg').classList.add('hidden'); $('#cError').classList.add('hidden'); $('#createPreview').innerHTML = `<div class="rounded-xl overflow-hidden border border-slate-200">${getThumbHTML(selectedTpl)}</div>`; toggleCreateDomain(); recalcCreatePrice(); createDialog.showModal(); }
     function toggleCreateDomain() { const mode = document.querySelector('input[name="cDomainMode"]:checked').value; $('#cDomainFreeWrap').classList.toggle('hidden', mode !== 'free'); $('#cDomainCustom').classList.toggle('hidden', mode !== 'custom'); }
     function getDurationMultiplier(months) {
       const m = Number(months) || 1;
@@ -553,18 +560,28 @@
       msg.classList.remove('hidden', 'text-emerald-600', 'text-red-500');
       const promos = (db.settings && db.settings.promos) || {};
       const raw = promos[code];
-      if (raw !== undefined && raw !== null) {
-        const p = normalizePromo(raw);
-        createPromo = { code, ...p };
-        msg.textContent = p.type === 'fixed'
-          ? `✓ Đã áp dụng mã ${code} (Giảm ${vnd(p.value)})`
-          : `✓ Đã áp dụng mã ${code} (Giảm ${p.value}%)`;
-        msg.classList.add('text-emerald-600');
-      } else {
-        createPromo = { code: '', type: 'percent', value: 0 };
+      if (!raw) {
+        createPromo = { code: '', type: 'percent', value: 0, maxUses: 0, usedCount: 0 };
         msg.textContent = '✕ Mã giảm giá không hợp lệ.';
         msg.classList.add('text-red-500');
+        recalcCreatePrice();
+        return;
       }
+      const check = getPromoStatus(raw);
+      if (!check.ok) {
+        createPromo = { code: '', type: 'percent', value: 0, maxUses: 0, usedCount: 0 };
+        msg.textContent = '✕ ' + check.reason;
+        msg.classList.add('text-red-500');
+        recalcCreatePrice();
+        return;
+      }
+      const p = check.promo;
+      createPromo = { code, ...p };
+      const leftText = p.maxUses > 0 ? ` · còn ${p.maxUses - p.usedCount}/${p.maxUses} lượt` : ' · không giới hạn';
+      msg.textContent = p.type === 'fixed'
+        ? `✓ Đã áp dụng ${code} (Giảm ${vnd(p.value)}${leftText})`
+        : `✓ Đã áp dụng ${code} (Giảm ${p.value}%${leftText})`;
+      msg.classList.add('text-emerald-600');
       recalcCreatePrice();
     }
     function syncBalance() { const acc = db.accounts.find(a => a.username === db.user); if (acc) acc.balance = db.balance; }
@@ -584,6 +601,15 @@
         if (shopName.length < 3) { err.textContent = 'Tên shop tối thiểu 3 ký tự.'; return err.classList.remove('hidden'); }
         if (!domain) { err.textContent = 'Vui lòng nhập tên miền.'; return err.classList.remove('hidden'); }
         if (db.balance < total) { createDialog.close(); navigate('wallet'); return showToast('Số dư không đủ, vui lòng nạp thêm thẻ!'); }
+        if (createPromo.code && db.settings && db.settings.promos && db.settings.promos[createPromo.code]) {
+          const cur = normalizePromo(db.settings.promos[createPromo.code]);
+          if (cur.maxUses > 0 && cur.usedCount >= cur.maxUses) {
+            err.textContent = 'Mã giảm giá vừa hết lượt sử dụng.';
+            return err.classList.remove('hidden');
+          }
+          cur.usedCount += 1;
+          db.settings.promos[createPromo.code] = cur;
+        }
         db.balance -= total; syncBalance();
         db.list.unshift({ orderId: 'NW' + String(Date.now()).slice(-6), type: `${selectedTpl.badge} - ${selectedTpl.tag}`, templateId: selectedTpl.id, amount: total, domain, info: `Shop: ${shopName} | ${domain} | ${months} tháng`, kind: 'buy', user: db.user, st: 'pending', createdAt: formatDate(new Date()) });
         createDialog.close(); saveDB(); showToast('Đã gửi đơn tạo shop!'); navigate('history');
