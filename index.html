@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>LSHOP.FUN - Hệ Thống Tạo Shop Game Tự Động</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -47,59 +47,53 @@
     .chip-radio input { position: absolute; opacity: 0; pointer-events: none; }
     .chip-radio span { display: flex; align-items: center; justify-content: center; padding: 9px 6px; border-radius: 10px; border: 1px solid #cbd5e1; background: #f8fafc; font-size: 12px; font-weight: 700; color: #334155; cursor: pointer; }
     .chip-radio input:checked + span { background: #ecfdf5; border-color: #10b981; color: #047857; }
+    .cat-pill { padding: 5px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800; border: 1px solid #cbd5e1; background: #fff; color: #334155; white-space: nowrap; cursor: pointer; }
+    .cat-pill.active { background: #0f172a; color: #fff; border-color: #0f172a; }
 
-    /* Canvas hiệu ứng chuyển động theo mùa */
-    #seasonCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1; display: none; }
+    /* ===== GIAO DIỆN 4 MÙA ===== */
+    #seasonBg, #seasonCanvas { position: fixed; left: 0; top: 0; pointer-events: none; display: none; }
+    #seasonBg { z-index: 0; }
+    #seasonCanvas { z-index: 2; }
+    .app-shell { z-index: 1; }
+    .season-hero { display: none; position: relative; overflow: hidden; height: 230px; border-radius: 22px; margin-bottom: 14px; color: #fff; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 16px 36px rgba(15,23,42,.35); }
+    .season-hero.compact { height: 124px; }
+    .season-hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .hero-text { position: absolute; left: 0; right: 0; top: 0; padding: 12px 14px; text-align: center; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+    .hero-tag { font-size: 9.5px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; opacity: .95; }
+    .hero-title { font-family: 'Playfair Display', Georgia, serif; font-size: 27px; font-weight: 800; line-height: 1.2; margin-top: 4px; color: var(--th-title); }
+    .hero-sub { font-size: 11px; font-weight: 500; letter-spacing: .02em; margin-top: 3px; }
+    .season-hero.compact .hero-sub { display: none; }
 
-    .season-hero { display: none; position: relative; overflow: hidden; border-radius: 18px; padding: 14px 16px; margin-bottom: 12px; color: #fff; box-shadow: 0 14px 32px rgba(15,23,42,0.18); }
-    .season-hero .tag-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: 10px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase; background: rgba(255,255,255,0.18); backdrop-filter: blur(6px); }
-    .season-hero .hero-title { font-size: 17px; font-weight: 900; margin-top: 6px; line-height: 1.2; }
-    .season-hero .hero-sub { font-size: 11.5px; opacity: .92; margin-top: 3px; }
+    html[data-theme="tet"] { --th-accent: #dc2626; --th-dark: #7f1d1d; --th-border: #fbbf24; --th-title: #fce7a8; --th-head: #fde68a; }
+    html[data-theme="summer"] { --th-accent: #0f766e; --th-dark: #07303f; --th-border: #7dd3fc; --th-title: #fff; --th-head: #fff; }
+    html[data-theme="autumn"] { --th-accent: #c2410c; --th-dark: #7c2d12; --th-border: #fdba74; --th-title: #ffe7b0; --th-head: #fff7ed; }
+    html[data-theme="winter"] { --th-accent: #4f46e5; --th-dark: #1e1b4b; --th-border: #93c5fd; --th-title: #e0f2fe; --th-head: #e0f2fe; }
 
-    /* Mùa Tết */
-    html[data-theme="tet"] { --th-accent: #dc2626; --th-dark: #7f1d1d; --th-soft: #fff1f2; --th-border: #f59e0b; }
-    html[data-theme="tet"] #seasonCanvas { display: block; }
-    html[data-theme="tet"] #hero-tet { display: block; background: radial-gradient(circle at 85% 15%, rgba(253,224,71,0.35), transparent 45%), linear-gradient(135deg, #7f1d1d 0%, #b91c1c 52%, #dc2626 100%); border: 1.5px solid #fbbf24; }
-    html[data-theme="tet"] body, html[data-theme="tet"] .app-shell { background: radial-gradient(circle at 50% 0%, #ffe4e6 0%, #fffbeb 45%, #fff7ed 100%); }
-
-    /* Mùa Hè */
-    html[data-theme="summer"] { --th-accent: #0284c7; --th-dark: #0369a1; --th-soft: #e0f2fe; --th-border: #38bdf8; }
-    html[data-theme="summer"] #seasonCanvas { display: block; }
-    html[data-theme="summer"] #hero-summer { display: block; background: radial-gradient(circle at 82% 20%, rgba(254,240,138,0.55), transparent 40%), linear-gradient(135deg, #0369a1 0%, #0284c7 52%, #06b6d4 100%); border: 1.5px solid #7dd3fc; }
-    html[data-theme="summer"] body, html[data-theme="summer"] .app-shell { background: radial-gradient(circle at 50% 0%, #bae6fd 0%, #e0f2fe 52%, #f0fdfa 100%); }
-
-    /* Mùa Thu */
-    html[data-theme="autumn"] { --th-accent: #c2410c; --th-dark: #7c2d12; --th-soft: #ffedd5; --th-border: #f97316; }
-    html[data-theme="autumn"] #seasonCanvas { display: block; }
-    html[data-theme="autumn"] #hero-autumn { display: block; background: radial-gradient(circle at 80% 20%, rgba(254,240,138,0.35), transparent 42%), linear-gradient(135deg, #7c2d12 0%, #c2410c 55%, #d97706 100%); border: 1.5px solid #fdba74; }
-    html[data-theme="autumn"] body, html[data-theme="autumn"] .app-shell { background: radial-gradient(circle at 50% 0%, #fed7aa 0%, #fef3c7 52%, #ffedd5 100%); }
-
-    /* Mùa Đông */
-    html[data-theme="winter"] { --th-accent: #4f46e5; --th-dark: #1e1b4b; --th-soft: #e0e7ff; --th-border: #93c5fd; }
-    html[data-theme="winter"] #seasonCanvas { display: block; }
-    html[data-theme="winter"] #hero-winter { display: block; background: radial-gradient(circle at 80% 15%, rgba(186,230,253,0.45), transparent 45%), linear-gradient(135deg, #0f172a 0%, #1e3a8a 52%, #4338ca 100%); border: 1.5px solid #93c5fd; }
-    html[data-theme="winter"] body, html[data-theme="winter"] .app-shell { background: radial-gradient(circle at 50% 0%, #bfdbfe 0%, #eef2ff 55%, #e2e8f0 100%); }
-
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) header {
-      background: linear-gradient(135deg, var(--th-dark), var(--th-accent));
-      border-bottom: 1.5px solid var(--th-border);
+    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) {
+      #seasonBg, #seasonCanvas, .season-hero { display: block; }
+      body { background: var(--th-dark); }
+      .app-shell { background: transparent; }
+      .light-card { backdrop-filter: none; background: rgba(255,255,255,.92); border: 1px solid rgba(255,255,255,.7); box-shadow: 0 10px 24px rgba(15,23,42,.18); }
+      section h2, #sec-wallet > h3, #sec-account > h3 { color: var(--th-head) !important; text-shadow: 0 1px 6px rgba(0,0,0,.65); }
+      #sec-logo h2 + p { color: #fff; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+      header { background: linear-gradient(135deg, var(--th-dark), var(--th-accent)); border-bottom: 1.5px solid var(--th-border); }
+      header .text-slate-900, header .text-slate-500, header .text-emerald-600 { color: #fff !important; }
+      #secretLogoN { background: #fef08a; color: var(--th-dark); }
+      .btn-mint { background: linear-gradient(135deg, var(--th-accent), var(--th-dark)); box-shadow: 0 6px 16px rgba(15,23,42,.25); }
+      .bg-emerald-600, .bg-emerald-500 { background-color: var(--th-accent); }
+      .text-emerald-600, .text-emerald-700, .bnav-btn.active { color: var(--th-accent); }
+      .bnav-btn.active::before { background: var(--th-accent); }
+      .app-shell > header + div { background: var(--th-dark); }
     }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) header .text-slate-900,
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) header .text-slate-500 { color: #ffffff !important; }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) #secretLogoN { background: #fef08a; color: var(--th-dark); }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .btn-mint { background: linear-gradient(135deg, var(--th-accent), var(--th-dark)); color: #fff; box-shadow: 0 6px 16px rgba(15,23,42,0.18); }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .bg-emerald-600,
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .bg-emerald-500 { background-color: var(--th-accent); }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .text-emerald-600,
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .text-emerald-700,
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .bnav-btn.active { color: var(--th-accent); }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .bnav-btn.active::before { background: var(--th-accent); }
-    :is(html[data-theme="tet"], html[data-theme="summer"], html[data-theme="autumn"], html[data-theme="winter"]) .app-shell > header + div { background: var(--th-dark); }
   </style>
   <script>
     const THEMES = ['default', 'tet', 'summer', 'autumn', 'winter'];
+    const URL_THEME_OVERRIDE = THEMES.includes(new URLSearchParams(location.search).get('theme'))
+      ? new URLSearchParams(location.search).get('theme')
+      : '';
     function applyTheme(name) {
-      document.documentElement.dataset.theme = THEMES.includes(name) ? name : 'default';
+      const chosen = URL_THEME_OVERRIDE || name;
+      document.documentElement.dataset.theme = THEMES.includes(chosen) ? chosen : 'default';
       if (typeof window.resetSeasonParticles === 'function') window.resetSeasonParticles();
     }
     try {
@@ -109,6 +103,7 @@
   </script>
 </head>
 <body>
+  <canvas id="seasonBg"></canvas>
   <canvas id="seasonCanvas"></canvas>
   <div class="app-shell">
     <header class="sticky top-0 z-30 bg-white border-b border-slate-200 px-3 py-2.5 flex items-center justify-between gap-2 w-full">
@@ -134,25 +129,13 @@
     </div>
 
     <main>
-      <div id="hero-tet" class="season-hero">
-        <span class="tag-pill">Xuan Binh Ngo • Phao Hoa &amp; Li Xi</span>
-        <div class="hero-title">Chuc Mung Nam Moi — Van Su Nhu Y</div>
-        <div class="hero-sub">Khai xuan ruc ro, kich hoat shop 24/7, tang ma uu dai cho thanh vien moi.</div>
-      </div>
-      <div id="hero-summer" class="season-hero">
-        <span class="tag-pill">Summer Wave • Bien Xanh Mat Me</span>
-        <div class="hero-title">Dai Tiec Mua He — Giai Nhiet Cuc Chat</div>
-        <div class="hero-sub">Song xanh lap lanh, van hanh muot ma, ho tro gan ten mien sieu toc.</div>
-      </div>
-      <div id="hero-autumn" class="season-hero">
-        <span class="tag-pill">Golden Autumn • La Phong &amp; Trang Ram</span>
-        <div class="hero-title">Mua Thu Lang Man — Deal Vang Noi Bat</div>
-        <div class="hero-sub">Sac cam tram am, giao dien chuan SEO, tu dong nap the suot ngay dem.</div>
-      </div>
-      <div id="hero-winter" class="season-hero">
-        <span class="tag-pill">Winter Frost • Tuyet Roi &amp; Sao Bang</span>
-        <div class="hero-title">Mua Dong Am Ap — Banh Cuon Cuoi Nam</div>
-        <div class="hero-sub">Hieu ung tuyet roi da tang, he thong on dinh, cham soc khach hang 24/7.</div>
+      <div id="seasonHero" class="season-hero">
+        <canvas id="heroCanvas"></canvas>
+        <div class="hero-text">
+          <div class="hero-tag" id="heroTag"></div>
+          <div class="hero-title" id="heroTitle"></div>
+          <div class="hero-sub" id="heroSub"></div>
+        </div>
       </div>
 
       <section id="sec-home" class="space-y-4 w-full">
@@ -174,7 +157,7 @@
                 <div class="text-xl">🎨</div>
                 <div>
                   <div class="text-xs font-extrabold text-slate-900">Tạo Logo Shop Game</div>
-                  <div class="text-[10.5px] text-slate-500">Xem trước trực tiếp, đặt thiết kế nhanh</div>
+                  <div class="text-[10.5px] text-slate-500">Xem trước trực tiếp, tải PNG &amp; đặt thiết kế</div>
                 </div>
               </div>
               <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-[10px] font-bold">Mở</span>
@@ -197,6 +180,27 @@
             <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-600">Kho mẫu Shop Game</h2>
             <span id="tplCountBadge" class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-bold">0 mẫu</span>
           </div>
+
+          <!-- Tìm kiếm, lọc game & sắp xếp -->
+          <div class="light-card rounded-2xl p-2.5 space-y-2">
+            <div class="flex gap-2">
+              <input id="tplSearch" type="search" oninput="renderShopGrid()" placeholder="Tìm mẫu theo tên hoặc game..." class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs">
+              <select id="tplSort" onchange="renderShopGrid()" class="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-[11px] font-bold w-36 shrink-0">
+                <option value="default">Mặc định</option>
+                <option value="asc">Giá thấp → cao</option>
+                <option value="desc">Giá cao → thấp</option>
+              </select>
+            </div>
+            <div id="tplCats" class="flex gap-1.5 overflow-x-auto pb-0.5">
+              <button type="button" class="cat-pill active" data-cat="all">Tất cả</button>
+              <button type="button" class="cat-pill" data-cat="FREE FIRE">Free Fire</button>
+              <button type="button" class="cat-pill" data-cat="ROBLOX">Roblox</button>
+              <button type="button" class="cat-pill" data-cat="LIÊN QUÂN">Liên Quân</button>
+              <button type="button" class="cat-pill" data-cat="VÒNG QUAY">Vòng quay</button>
+              <button type="button" class="cat-pill" data-cat="MINECRAFT">Minecraft</button>
+            </div>
+          </div>
+
           <div id="shopGrid" class="grid grid-cols-2 gap-2.5"></div>
         </div>
       </section>
@@ -244,7 +248,10 @@
                 </select>
               </div>
             </div>
-            <button type="button" onclick="sendLogoRequest()" class="btn-mint logo-submit-btn rounded-xl font-extrabold text-center">Gửi yêu cầu thiết kế logo</button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="downloadLogoPNG()" class="py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold">Tải ảnh PNG</button>
+              <button type="button" onclick="sendLogoRequest()" class="btn-mint rounded-xl text-xs font-extrabold">Gửi đặt thiết kế</button>
+            </div>
           </div>
         </div>
       </section>
@@ -281,7 +288,12 @@
       </section>
 
       <section id="sec-wallet" class="hidden space-y-3 w-full">
-        <h2 class="text-sm font-black uppercase tracking-wide text-slate-900">Nạp thẻ cào tự động</h2>
+        <h2 class="text-sm font-black uppercase tracking-wide text-slate-900">Nạp tiền vào tài khoản</h2>
+        <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-white/80 border border-slate-200">
+          <button type="button" id="wTabCard" onclick="switchWalletTab('card')" class="py-1.5 rounded-lg text-xs font-extrabold bg-slate-900 text-white">Thẻ cào</button>
+          <button type="button" id="wTabBank" onclick="switchWalletTab('bank')" class="py-1.5 rounded-lg text-xs font-extrabold text-slate-600">Chuyển khoản</button>
+        </div>
+
         <form id="topupForm" class="light-card rounded-2xl p-4 space-y-3">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1.5">Nhà mạng</label>
@@ -304,6 +316,17 @@
           <div><label class="block text-xs font-bold text-slate-700 mb-1">Mã thẻ (10 - 20 chữ số)</label><input name="code" inputmode="numeric" pattern="[0-9]{10,20}" required placeholder="Nhập vào đây" class="rounded-lg border border-slate-300 px-3 py-2 text-sm"></div>
           <button type="submit" class="btn-mint w-full py-2.5 rounded-xl text-sm font-extrabold">Nạp thẻ</button>
         </form>
+
+        <div id="bankBox" class="hidden light-card rounded-2xl p-4 space-y-2.5 text-xs">
+          <div class="font-extrabold text-slate-900">Thông tin chuyển khoản nhanh</div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5">
+            <div class="flex justify-between"><span class="text-slate-500">Ngân hàng:</span><b class="text-slate-900">MB Bank</b></div>
+            <div class="flex justify-between"><span class="text-slate-500">Chủ tài khoản:</span><b class="text-slate-900">LSHOP FUN</b></div>
+            <div class="flex justify-between items-center"><span class="text-slate-500">Nội dung:</span><button type="button" onclick="copyMemo()" class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 font-bold" id="bankMemoBtn">LSHOP (copy)</button></div>
+          </div>
+          <p class="text-[11px] text-slate-500">Sau khi chuyển khoản, gửi mã giao dịch ở tab <b>Đặt riêng</b> hoặc chờ Admin cộng số dư.</p>
+        </div>
+
         <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-600 pt-1">Thẻ đã gửi</h3>
         <div id="myCardsList" class="space-y-2"></div>
       </section>
@@ -311,6 +334,8 @@
       <section id="sec-account" class="hidden space-y-3 w-full">
         <h2 class="text-sm font-black uppercase tracking-wide text-slate-900">Tài khoản</h2>
         <div id="panelProfile" class="light-card rounded-2xl p-4"></div>
+        <h3 class="text-xs font-extrabold uppercase tracking-wide text-slate-600 pt-1">Shop đã đặt &amp; gia hạn</h3>
+        <div id="myShopsList" class="space-y-2"></div>
       </section>
     </main>
 
@@ -329,7 +354,7 @@
           </ul>
         </div>
       </div>
-      <div class="border-t border-slate-700 mt-4 pt-3 text-center text-[11px] text-slate-400">© 2026 LSHOP.FUN — Hệ thống tạo shop game tự động.</div>
+      <div class="border-t border-slate-700 mt-4 pt-3 text-center text-[11px] text-slate-400">© 2027 LSHOP.FUN — Hệ thống tạo shop game tự động.</div>
     </footer>
   </div>
 
@@ -448,7 +473,7 @@
     function copyText(text) { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); showToast('Đã sao chép thông tin!'); } catch (e) { showToast('Không thể sao chép.'); } ta.remove(); }
     function getThumbHTML(tpl) { return `<div class="relative w-full aspect-video bg-slate-900 overflow-hidden"><img src="${esc(tpl.img)}" alt="${esc(tpl.shortTitle)}" loading="lazy" onerror="this.src='https://placehold.co/640x360/0f172a/67e8f9?text=LSHOP.FUN'" class="w-full h-full object-contain"><div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-slate-950/30"></div><span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-slate-950/80 text-white text-[9px] font-bold uppercase">${esc(tpl.tag || 'GAME')}</span><span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9.5px] font-extrabold">${esc(tpl.badge)}</span></div>`; }
 
-    function renderAll() { renderHeader(); renderShopGrid(); renderHistory(); renderCards(); renderProfile(); }
+    function renderAll() { renderHeader(); renderShopGrid(); renderHistory(); renderCards(); renderProfile(); renderMyShops(); }
     function renderHeader() {
       applyTheme(db.settings && db.settings.theme);
       $('#tickerText').textContent = db.settings.ticker || 'Chào mừng bạn đến với LSHOP.FUN!';
@@ -457,13 +482,16 @@
       $('#maintenanceBanner').classList.toggle('hidden', !db.settings.maintenance);
       if (db.user) {
         $('#headerUserArea').innerHTML = `<div onclick="navigate('account')" class="flex items-center gap-2 cursor-pointer"><div class="text-right leading-tight"><div class="text-xs font-extrabold text-slate-900 max-w-[90px] truncate">${esc(db.user)}</div><div class="text-[10.5px] font-bold text-emerald-600">${vnd(db.balance)}</div></div><div class="w-8 h-8 rounded-full bg-slate-900 text-white flex items-center justify-center font-black text-xs shrink-0">${esc(db.user.charAt(0).toUpperCase())}</div></div>`;
+        $('#bankMemoBtn').textContent = `LSHOP ${db.user} (copy)`;
       } else {
         $('#headerUserArea').innerHTML = `<div class="flex items-center gap-1.5"><button type="button" onclick="openAuth('login')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-xs font-bold text-slate-700">Đăng nhập</button><button type="button" onclick="openAuth('register')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-xs font-bold text-white">Đăng ký</button></div>`;
+        $('#bankMemoBtn').textContent = 'LSHOP (copy)';
       }
     }
     function navigate(tab) {
       ['home', 'logo', 'order', 'history', 'wallet', 'account'].forEach(t => { const el = document.getElementById('sec-' + t); if (el) el.classList.toggle('hidden', t !== tab); });
       document.querySelectorAll('.bnav-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+      $('#seasonHero').classList.toggle('compact', tab !== 'home');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     let secretClickCount = 0, secretClickTimer = null;
@@ -477,10 +505,19 @@
     }
 
     const demoDialog = $('#demoDialog'), createDialog = $('#createDialog');
-    let selectedTpl = null, createPromo = { code: '', type: 'percent', value: 0 };
+    let selectedTpl = null, createPromo = { code: '', type: 'percent', value: 0 }, activeCat = 'all';
     function renderShopGrid() {
-      $('#tplCountBadge').textContent = `${db.templates.length} mẫu`;
-      $('#shopGrid').innerHTML = db.templates.map(tpl => `<div class="light-card rounded-2xl overflow-hidden flex flex-col justify-between"><div>${getThumbHTML(tpl)}<div class="p-2 text-center"><h3 class="text-[12px] font-extrabold text-slate-900 truncate">${esc(tpl.shortTitle)}</h3><div class="flex items-center justify-center gap-1.5 mt-1"><span class="text-[10px] text-slate-400 line-through">${vnd(tpl.oldPrice)}</span><span class="text-[12px] font-extrabold text-red-600">${vnd(tpl.price)}</span></div></div></div><div class="px-2 pb-2 grid grid-cols-2 gap-1.5"><button type="button" onclick="openDemoModal(${tpl.id})" class="py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10.5px] font-bold">Xem thử</button><button type="button" onclick="openCreateModal(${tpl.id})" class="btn-mint py-1.5 rounded-lg text-[10.5px] font-extrabold">Tạo Ngay</button></div></div>`).join('');
+      const q = ($('#tplSearch') && $('#tplSearch').value || '').trim().toLowerCase();
+      const sort = ($('#tplSort') && $('#tplSort').value) || 'default';
+      let items = db.templates.filter(tpl => {
+        const matchCat = activeCat === 'all' || String(tpl.tag || '').toUpperCase().includes(activeCat);
+        const matchQ = !q || `${tpl.shortTitle} ${tpl.tag} ${tpl.badge} ${tpl.desc}`.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      if (sort === 'asc') items = [...items].sort((a, b) => Number(a.price) - Number(b.price));
+      if (sort === 'desc') items = [...items].sort((a, b) => Number(b.price) - Number(a.price));
+      $('#tplCountBadge').textContent = `${items.length}/${db.templates.length} mẫu`;
+      $('#shopGrid').innerHTML = items.length ? items.map(tpl => `<div class="light-card rounded-2xl overflow-hidden flex flex-col justify-between"><div>${getThumbHTML(tpl)}<div class="p-2 text-center"><h3 class="text-[12px] font-extrabold text-slate-900 truncate">${esc(tpl.shortTitle)}</h3><div class="flex items-center justify-center gap-1.5 mt-1"><span class="text-[10px] text-slate-400 line-through">${vnd(tpl.oldPrice)}</span><span class="text-[12px] font-extrabold text-red-600">${vnd(tpl.price)}</span></div></div></div><div class="px-2 pb-2 grid grid-cols-2 gap-1.5"><button type="button" onclick="openDemoModal(${tpl.id})" class="py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10.5px] font-bold">Xem thử</button><button type="button" onclick="openCreateModal(${tpl.id})" class="btn-mint py-1.5 rounded-lg text-[10.5px] font-extrabold">Tạo Ngay</button></div></div>`).join('') : '<div class="light-card rounded-2xl p-5 col-span-2 text-center text-xs text-slate-500">Không tìm thấy mẫu phù hợp.</div>';
     }
     function openDemoModal(id) { const tpl = db.templates.find(t => t.id === id); if (!tpl) return; $('#demoTitle').textContent = tpl.shortTitle; $('#demoContent').innerHTML = `<div class="rounded-xl overflow-hidden border border-slate-200">${getThumbHTML(tpl)}</div><div class="text-xs text-slate-600 leading-relaxed">${esc(tpl.desc || 'Giao diện chuẩn mobile, nạp thẻ tự động.')}</div><div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3 py-2"><span class="text-xs text-slate-500">Giá ưu đãi:</span><div><span class="text-xs text-slate-400 line-through mr-1.5">${vnd(tpl.oldPrice)}</span><span class="text-base font-black text-red-600">${vnd(tpl.price)}</span></div></div><button type="button" onclick="demoDialog.close(); openCreateModal(${tpl.id})" class="btn-mint w-full py-2.5 rounded-xl text-sm font-extrabold">Tạo Ngay mẫu này</button>`; demoDialog.showModal(); }
     function openCreateModal(id) { if (db.settings.maintenance && !db.isAdmin) return showToast('Hệ thống đang bảo trì!'); selectedTpl = db.templates.find(t => t.id === id) || db.templates[0]; if (!selectedTpl) return; createPromo = { code: '', type: 'percent', value: 0 }; $('#createForm').reset(); $('#cPromoMsg').classList.add('hidden'); $('#cError').classList.add('hidden'); $('#createPreview').innerHTML = `<div class="rounded-xl overflow-hidden border border-slate-200">${getThumbHTML(selectedTpl)}</div>`; toggleCreateDomain(); recalcCreatePrice(); createDialog.showModal(); }
@@ -532,6 +569,11 @@
     }
     function syncBalance() { const acc = db.accounts.find(a => a.username === db.user); if (acc) acc.balance = db.balance; }
     function initShop() {
+      document.querySelectorAll('.cat-pill').forEach(pill => pill.addEventListener('click', () => {
+        activeCat = pill.dataset.cat;
+        document.querySelectorAll('.cat-pill').forEach(p => p.classList.toggle('active', p === pill));
+        renderShopGrid();
+      }));
       $('#createForm').addEventListener('submit', e => {
         e.preventDefault(); if (!needAuth()) return;
         const err = $('#cError'); err.classList.add('hidden');
@@ -543,12 +585,28 @@
         if (!domain) { err.textContent = 'Vui lòng nhập tên miền.'; return err.classList.remove('hidden'); }
         if (db.balance < total) { createDialog.close(); navigate('wallet'); return showToast('Số dư không đủ, vui lòng nạp thêm thẻ!'); }
         db.balance -= total; syncBalance();
-        db.list.unshift({ orderId: 'NW' + String(Date.now()).slice(-6), type: `${selectedTpl.badge} - ${selectedTpl.tag}`, amount: total, domain, info: `Shop: ${shopName} | ${domain} | ${months} tháng`, kind: 'buy', user: db.user, st: 'pending', createdAt: formatDate(new Date()) });
+        db.list.unshift({ orderId: 'NW' + String(Date.now()).slice(-6), type: `${selectedTpl.badge} - ${selectedTpl.tag}`, templateId: selectedTpl.id, amount: total, domain, info: `Shop: ${shopName} | ${domain} | ${months} tháng`, kind: 'buy', user: db.user, st: 'pending', createdAt: formatDate(new Date()) });
         createDialog.close(); saveDB(); showToast('Đã gửi đơn tạo shop!'); navigate('history');
       });
     }
 
     function updateLogoPreview() { $('#logoTextOut').textContent = $('#logoTextIn').value.trim().toUpperCase() || 'LSHOP.FUN'; $('#logoSubOut').textContent = $('#logoSubIn').value.trim().toUpperCase() || 'UY TÍN - TỰ ĐỘNG - 24/7'; $('#logoEmojiOut').textContent = $('#logoEmojiIn').value; $('#logoTextOut').className = `text-xl font-black tracking-wider bg-gradient-to-r ${$('#logoColorIn').value} bg-clip-text text-transparent truncate`; }
+    function downloadLogoPNG() {
+      const c = document.createElement('canvas'); c.width = 800; c.height = 320;
+      const x = c.getContext('2d');
+      const g = x.createLinearGradient(0, 0, 800, 320); g.addColorStop(0, '#0f172a'); g.addColorStop(.5, '#172554'); g.addColorStop(1, '#0f172a');
+      x.fillStyle = g; x.fillRect(0, 0, 800, 320);
+      const title = ($('#logoTextIn').value.trim() || 'LSHOP.FUN').toUpperCase();
+      const sub = ($('#logoSubIn').value.trim() || 'UY TÍN - TỰ ĐỘNG - 24/7').toUpperCase();
+      const emoji = $('#logoEmojiIn').value;
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      x.fillStyle = '#fde047'; x.font = '900 64px Inter, sans-serif';
+      x.fillText(`${emoji} ${title}`, 400, 140);
+      x.fillStyle = '#cbd5e1'; x.font = '700 22px Inter, sans-serif';
+      x.fillText(sub, 400, 212);
+      const a = document.createElement('a'); a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-logo.png`; a.href = c.toDataURL('image/png'); a.click();
+      showToast('Đã tải ảnh PNG logo!');
+    }
     function sendLogoRequest() { if (!needAuth()) return; const name = $('#logoTextIn').value.trim() || 'LSHOP.FUN'; const sub = $('#logoSubIn').value.trim() || ''; db.list.unshift({ orderId: 'LG' + String(Date.now()).slice(-6), type: 'Thiết kế Logo', amount: 20000, domain: '-', info: `Logo: ${name} (${sub})`, kind: 'logo', user: db.user, st: 'pending', createdAt: formatDate(new Date()) }); saveDB(); showToast('Đã gửi yêu cầu tạo logo!'); navigate('history'); }
     function initCustomOrder() { $('#customOrderForm').addEventListener('submit', e => { e.preventDefault(); if (!needAuth()) return; const d = Object.fromEntries(new FormData(e.target)); db.list.unshift({ orderId: 'DR' + String(Date.now()).slice(-6), type: d.type, amount: Number(d.budget), domain: d.domain, info: `${d.shopName} (${d.domain}) | ${d.note}`, kind: 'req', user: db.user, st: 'pending', createdAt: formatDate(new Date()) }); e.target.reset(); saveDB(); showToast('Đã gửi yêu cầu đặt làm riêng!'); navigate('history'); }); }
 
@@ -557,6 +615,14 @@
     function copyOrder(idx) { const r = db.list[idx]; if (!r) return; copyText(`Mã đơn: #${r.orderId} | Dịch vụ: ${r.type} | Thanh toán: ${vnd(r.amount)} | ${r.info}`); }
     function initHistory() { document.querySelectorAll('.hfilter-btn').forEach(btn => btn.addEventListener('click', () => { historyFilter = btn.dataset.hfilter; document.querySelectorAll('.hfilter-btn').forEach(b => b.className = b.dataset.hfilter === historyFilter ? 'hfilter-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-slate-900 text-white shrink-0' : 'hfilter-btn px-3 py-1.5 rounded-full text-[11px] font-bold bg-white border border-slate-200 text-slate-600 shrink-0'); renderAll(); })); }
 
+    function switchWalletTab(mode) {
+      const isCard = mode === 'card';
+      $('#topupForm').classList.toggle('hidden', !isCard);
+      $('#bankBox').classList.toggle('hidden', isCard);
+      $('#wTabCard').className = isCard ? 'py-1.5 rounded-lg text-xs font-extrabold bg-slate-900 text-white' : 'py-1.5 rounded-lg text-xs font-extrabold text-slate-600';
+      $('#wTabBank').className = !isCard ? 'py-1.5 rounded-lg text-xs font-extrabold bg-slate-900 text-white' : 'py-1.5 rounded-lg text-xs font-extrabold text-slate-600';
+    }
+    function copyMemo() { copyText(db.user ? `LSHOP ${db.user}` : 'LSHOP'); }
     function renderCards() { const myCards = db.list.filter(r => r.user === db.user && r.kind === 'topup'); $('#myCardsList').innerHTML = myCards.length ? myCards.map(r => `<div class="light-card rounded-xl p-3 flex items-center justify-between text-xs gap-2"><div class="min-w-0"><div class="font-bold text-slate-900">${esc(r.type)} · <span class="text-red-600">${vnd(r.amount)}</span></div><div class="text-slate-500 text-[11px] truncate">${esc(r.info)}</div></div><span class="px-2 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${r.st === 'done' ? 'bg-emerald-100 text-emerald-700' : r.st === 'rejected' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'}">${r.st === 'done' ? 'Hoàn thành' : r.st === 'rejected' ? 'Từ chối' : 'Đang chờ'}</span></div>`).join('') : '<div class="light-card rounded-xl p-4 text-center text-xs text-slate-400">Bạn chưa gửi thẻ nào.</div>'; }
     function initWallet() {
       $('#topupForm').addEventListener('submit', e => {
@@ -579,6 +645,27 @@
         });
         e.target.reset(); saveDB(); showToast('Đã gửi thẻ nạp! Chờ Admin duyệt.');
       });
+    }
+
+    function renderMyShops() {
+      const box = $('#myShopsList');
+      if (!box) return;
+      if (!db.user) { box.innerHTML = '<div class="light-card rounded-xl p-4 text-center text-xs text-slate-400">Đăng nhập để xem shop đã tạo.</div>'; return; }
+      const shops = db.list.filter(r => r.user === db.user && r.kind === 'buy');
+      box.innerHTML = shops.length ? shops.map(r => {
+        const idx = db.list.indexOf(r);
+        const tpl = db.templates.find(t => t.id === r.templateId) || db.templates[0];
+        const fee = (tpl && Number(tpl.renewPrice)) || 40000;
+        return `<div class="light-card rounded-xl p-3 flex items-center justify-between gap-2 text-xs"><div class="min-w-0"><div class="font-bold text-slate-900 truncate">${esc(r.domain || r.type)}</div><div class="text-[11px] text-slate-500 truncate">${esc(r.info)}</div></div><button type="button" onclick="renewShop(${idx}, ${fee})" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 font-bold shrink-0">Gia hạn ${vnd(fee)}</button></div>`;
+      }).join('') : '<div class="light-card rounded-xl p-4 text-center text-xs text-slate-400">Chưa có shop nào.</div>';
+    }
+    function renewShop(idx, fee) {
+      if (!needAuth()) return;
+      const r = db.list[idx]; if (!r) return;
+      if (db.balance < fee) { navigate('wallet'); return showToast('Số dư không đủ để gia hạn!'); }
+      db.balance -= fee; syncBalance();
+      db.list.unshift({ orderId: 'GH' + String(Date.now()).slice(-6), type: 'Gia hạn +1 tháng', amount: fee, domain: r.domain || '-', info: `Gia hạn ${r.domain || r.type}`, kind: 'buy', user: db.user, st: 'pending', createdAt: formatDate(new Date()) });
+      saveDB(); showToast('Đã gửi yêu cầu gia hạn!');
     }
 
     const authDialog = $('#authDialog');
@@ -621,110 +708,282 @@
     });
   </script>
 
-  <!-- Canvas chuyển động 4 mùa -->
+  <!-- Cảnh động 4 mùa -->
   <script>
-    (function () {
-      const canvas = document.getElementById('seasonCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let w = 0, h = 0, particles = [], sparks = [], t = 0;
-      function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
-      resize();
-      window.addEventListener('resize', resize);
+  (function () {
+    const bg = document.getElementById('seasonBg'), fg = document.getElementById('seasonCanvas'),
+          hero = document.getElementById('seasonHero'), hc = document.getElementById('heroCanvas');
+    const B = bg.getContext('2d'), F = fg.getContext('2d'), H = hc.getContext('2d');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const TAU = Math.PI * 2, rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.floor(Math.random() * a.length)];
+    const TEXT = {
+      tet:    ['Xuân Đinh Mùi 2027', 'Chúc Mừng Năm Mới', 'Vạn sự như ý • Phát tài phát lộc'],
+      summer: ['Hạ về bên sông', 'Mùa Hè Mát Rượi', 'Sông êm trôi • Nắng vàng trên mặt nước'],
+      autumn: ['Thu sang • Gió mát', 'Vui Tết Trung Thu', 'Trăng tròn phá cỗ • Rước đèn ông sao'],
+      winter: ['Đông về miền tuyết trắng', 'Mùa Đông Ấm Áp', 'Tuyết rơi lấp lánh • Ưu đãi cuối năm']
+    };
+    let theme = '', W = 0, H0 = 0, hw = 0, hh = 0, t = 0, last = 0, S = {};
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-      function spawnBurst() {
-        const cx = Math.random() * w;
-        const cy = 90 + Math.random() * (h * 0.35);
-        const colors = ['#facc15', '#fb7185', '#fde047', '#f97316', '#38bdf8'];
-        const col = colors[Math.floor(Math.random() * colors.length)];
-        for (let i = 0; i < 20; i++) {
-          const ang = (Math.PI * 2 * i) / 20;
-          const spd = 1.4 + Math.random() * 2.6;
-          sparks.push({ x: cx, y: cy, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd, life: 1, color: col });
-        }
+    function fit(c, ctx, w, h) { c.width = w * dpr; c.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    function resize() {
+      W = innerWidth; H0 = innerHeight;
+      [[bg, B], [fg, F]].forEach(([c, x]) => { fit(c, x, W, H0); c.style.width = W + 'px'; c.style.height = H0 + 'px'; });
+    }
+    function sizeHero() {
+      const w = hero.clientWidth, h = hero.clientHeight;
+      if (w && h && (w !== hw || h !== hh)) { hw = w; hh = h; fit(hc, H, w, h); }
+    }
+
+    let SEED = 7;
+    const sr = (a = 0, b = 1) => { SEED = (SEED * 16807) % 2147483647; return a + (SEED / 2147483647) * (b - a); };
+    const off = (w, h, draw) => { const c = document.createElement('canvas'); fit(c, c.getContext('2d'), w, h); draw(c.getContext('2d')); return c; };
+    function sky(c, w, h, stops) { const g = c.createLinearGradient(0, 0, 0, h); stops.forEach((s, i) => g.addColorStop(i / (stops.length - 1), s)); c.fillStyle = g; c.fillRect(0, 0, w, h); }
+    function circle(c, x, y, r, color) { c.fillStyle = color; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); }
+    function glow(c, x, y, r, rgb, a) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(.4, `rgba(${rgb},${a * .35})`); g.addColorStop(1, `rgba(${rgb},0)`); circle(c, x, y, r, g); }
+    function ridge(c, w, base, amp, color, bottom, rough = 1) {
+      const p1 = sr(0, 9), p2 = sr(0, 9), pts = [];
+      for (let x = 0; x <= w + 4; x += 4) pts.push([x, base - amp * (.55 + .32 * Math.sin(x * .017 + p1) + .2 * Math.sin(x * .043 + p2) + .05 * rough * Math.sin(x * .19 + p1))]);
+      const g = c.createLinearGradient(0, base - amp, 0, bottom); g.addColorStop(0, color[0]); g.addColorStop(1, color[1]);
+      c.fillStyle = g; c.beginPath(); c.moveTo(0, bottom); pts.forEach(p => c.lineTo(p[0], p[1])); c.lineTo(w, bottom); c.fill();
+    }
+    function pine(c, x, y, s, color) {
+      c.fillStyle = color; c.beginPath(); c.moveTo(x, y - s);
+      for (let i = 1; i <= 7; i++) { const k = i / 7; c.lineTo(x + s * .24 * k, y - s + s * k * .95); c.lineTo(x + s * .09 * k, y - s + s * k * .87); }
+      c.lineTo(x, y);
+      for (let i = 7; i >= 1; i--) { const k = i / 7; c.lineTo(x - s * .09 * k, y - s + s * k * .87); c.lineTo(x - s * .24 * k, y - s + s * k * .95); }
+      c.fill();
+    }
+    function petal(c, r, c1, c2) {
+      const g = c.createLinearGradient(0, r, 0, -r); g.addColorStop(0, c1); g.addColorStop(1, c2);
+      c.fillStyle = g; c.beginPath(); c.moveTo(0, r);
+      c.bezierCurveTo(-r * .95, r * .3, -r * .75, -r * .95, -r * .12, -r * .85); c.lineTo(0, -r * .68); c.lineTo(r * .12, -r * .85);
+      c.bezierCurveTo(r * .75, -r * .95, r * .95, r * .3, 0, r); c.fill();
+    }
+    function blossom(c, x, y, r) {
+      c.save(); c.translate(x, y); c.rotate(sr(0, 6)); c.scale(1, sr(.65, 1));
+      for (let i = 0; i < 5; i++) { c.save(); c.rotate(i * TAU / 5); c.translate(0, -r * .7); petal(c, r * .78, '#e75480', '#ffe4ec'); c.restore(); }
+      c.strokeStyle = '#fcd34d'; c.lineWidth = .6;
+      for (let i = 0; i < 7; i++) { const a = i * .9, ex = Math.cos(a) * r * .45, ey = Math.sin(a) * r * .45; c.beginPath(); c.moveTo(0, 0); c.lineTo(ex, ey); c.stroke(); circle(c, ex, ey, r * .06, '#fde68a'); }
+      c.restore();
+    }
+    function branch(c, x, y, len, ang, width, depth) {
+      const a2 = ang + sr(-.35, .35), mx = x + Math.cos(ang) * len * .5, my = y + Math.sin(ang) * len * .5;
+      const ex = mx + Math.cos(a2) * len * .5, ey = my + Math.sin(a2) * len * .5;
+      c.strokeStyle = '#2a0d0a'; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = width;
+      c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(mx, my, ex, ey); c.stroke();
+      if (depth > 0) {
+        branch(c, ex, ey, len * sr(.65, .82), a2 - sr(.3, .75), width * .62, depth - 1);
+        branch(c, ex, ey, len * sr(.55, .75), a2 + sr(.3, .75), width * .55, depth - 1);
+        if (depth > 1) branch(c, mx, my, len * .45, a2 + (sr() > .5 ? 1 : -1), width * .35, depth - 2);
       }
-
-      window.resetSeasonParticles = function () {
-        const theme = document.documentElement.dataset.theme;
-        particles = [];
-        sparks = [];
-        if (theme === 'default') return;
-        const count = theme === 'summer' ? 28 : 34;
-        for (let i = 0; i < count; i++) {
-          particles.push({
-            x: Math.random() * w,
-            y: Math.random() * h,
-            r: 3 + Math.random() * 6,
-            spd: 0.7 + Math.random() * 1.5,
-            rot: Math.random() * Math.PI * 2,
-            vr: (Math.random() - 0.5) * 0.05,
-            phase: Math.random() * Math.PI * 2
-          });
-        }
-        if (theme === 'tet') spawnBurst();
+      if (depth < 3) for (let i = 0; i < 3; i++) blossom(c, ex + sr(-9, 9), ey + sr(-9, 9), sr(3, 6.5));
+    }
+    function lantern(c, x, top, len, r, phase) {
+      c.save(); c.translate(x, top); c.rotate(Math.sin(t * .9 + phase) * .06);
+      c.strokeStyle = 'rgba(251,191,36,.8)'; c.lineWidth = 1; c.beginPath(); c.moveTo(0, 0); c.lineTo(0, len); c.stroke();
+      c.translate(0, len + r);
+      c.globalCompositeOperation = 'lighter'; glow(c, 0, 0, r * 3.6, '255,140,40', .42 + Math.sin(t * 3 + phase) * .04); c.globalCompositeOperation = 'source-over';
+      const g = c.createRadialGradient(0, r * .1, 1, 0, 0, r * 1.2); g.addColorStop(0, '#ffe29a'); g.addColorStop(.3, '#ff7a30'); g.addColorStop(.7, '#d3161c'); g.addColorStop(1, '#6b0508');
+      c.fillStyle = g; c.beginPath(); c.ellipse(0, 0, r * 1.12, r * .95, 0, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(90,0,0,.45)'; c.lineWidth = .8; [.25, .55, .82].forEach(k => { c.beginPath(); c.ellipse(0, 0, r * 1.12 * k, r * .95, 0, 0, TAU); c.stroke(); });
+      const gold = c.createLinearGradient(-r * .5, 0, r * .5, 0); gold.addColorStop(0, '#92600a'); gold.addColorStop(.5, '#fde68a'); gold.addColorStop(1, '#92600a');
+      c.fillStyle = gold; c.fillRect(-r * .5, -r * .95 - 4, r, 6); c.fillRect(-r * .5, r * .95 - 2, r, 6);
+      c.strokeStyle = 'rgba(253,200,80,.85)'; c.lineWidth = .7;
+      for (let i = -6; i <= 6; i++) { const sw = Math.sin(t * 1.4 + phase + i * .2) * 2.5; c.beginPath(); c.moveTo(i * .7, r + 4); c.quadraticCurveTo(i, r + 14, i * 1.2 + sw, r * 2.3); c.stroke(); }
+      c.restore();
+    }
+    function moonSprite(r) {
+      return off(r * 2, r * 2, c => {
+        const g = c.createRadialGradient(r * .8, r * .75, r * .1, r, r, r); g.addColorStop(0, '#fffdf0'); g.addColorStop(.75, '#fbe9b0'); g.addColorStop(1, '#eecb78');
+        circle(c, r, r, r, g); c.save(); c.clip();
+        for (let i = 0; i < 70; i++) { const big = i < 9, x = r + sr(-r, r) * (big ? .6 : 1), y = r + sr(-r, r) * (big ? .6 : 1), s = big ? sr(.14, .34) * r : sr(.02, .08) * r; glow(c, x, y, s * 1.3, '166,124,66', big ? .26 : .3); }
+        c.restore();
+      });
+    }
+    function causticTile() {
+      const N = 192, c = document.createElement('canvas'); c.width = c.height = N;
+      const x = c.getContext('2d'), img = x.createImageData(N, N), cell = 48, K = N / cell;
+      const pts = Array.from({ length: K * K }, (_, i) => [(i % K + sr(.1, .9)) * cell, (Math.floor(i / K) + sr(.1, .9)) * cell]);
+      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+        const u = i + Math.sin(j / N * TAU * 3) * 5, v = j + Math.sin(i / N * TAU * 2) * 5; let a = 1e9, b = 1e9;
+        for (const p of pts) { let dx = Math.abs(u - p[0]) % N, dy = Math.abs(v - p[1]) % N; dx = Math.min(dx, N - dx); dy = Math.min(dy, N - dy); const d = Math.hypot(dx, dy); if (d < a) { b = a; a = d; } else if (d < b) b = d; }
+        const k = (j * N + i) * 4; img.data[k] = 190; img.data[k + 1] = 255; img.data[k + 2] = 240; img.data[k + 3] = 255 * Math.pow(Math.max(0, 1 - (b - a) / 16), 3);
+      }
+      x.putImageData(img, 0, 0); return c;
+    }
+    function caustics(c, w, h, alpha) {
+      c.save(); c.globalCompositeOperation = 'lighter';
+      [[260, 7, 4, 1], [340, -5, 6, .7]].forEach(([size, vx, vy, k]) => {
+        const ox = ((t * vx) % size + size) % size, oy = ((t * vy) % size + size) % size;
+        c.globalAlpha = alpha * k;
+        for (let x = ox - size; x < w; x += size) for (let y = oy - size; y < h; y += size) c.drawImage(S.tile, x, y, size + .5, size + .5);
+      });
+      c.restore();
+    }
+    const KOI = [['#fbfaf5', ['#e2481c', '#c22d10']], ['#f4762a', ['#fff6e8', '#1c1712']], ['#f9f6ee', ['#d8341a', '#14110f']], ['#e9b23a', ['#fbe3a0', '#c9861c']], ['#fdfcf8', ['#cf2e16', '#e8641f']]];
+    function makeFish(w, h, size) {
+      const k = pick(KOI);
+      return { x: rnd(0, w), y: rnd(0, h), a: rnd(0, TAU), turn: 0, v: rnd(13, 26), size: size * rnd(.7, 1.15), p: rnd(0, 9), base: k[0], spots: Array.from({ length: 6 }, () => [rnd(.05, .85), rnd(-1, 1), rnd(.05, .12), pick(k[1])]) };
+    }
+    function swim(c, f, w, h, dt) {
+      f.turn = Math.max(-.45, Math.min(.45, f.turn + rnd(-.9, .9) * dt));
+      const m = f.size * .6;
+      if (f.x < -m || f.x > w + m || f.y < -m || f.y > h + m) { const to = Math.atan2(h / 2 - f.y, w / 2 - f.x); f.a += Math.atan2(Math.sin(to - f.a), Math.cos(to - f.a)) * dt * 1.2; }
+      f.a += f.turn * dt; f.x += Math.cos(f.a) * f.v * dt; f.y += Math.sin(f.a) * f.v * dt; f.p += dt * (1.6 + f.v * .07);
+      const n = 16, L = f.size, sp = [];
+      for (let i = 0; i < n; i++) { const k = i / (n - 1); sp.push([L * (.45 - k * .9), Math.sin(f.p * 1.6 - k * 4.2) * L * .1 * k * k + f.turn * k * k * L * -.22]); }
+      const wid = k => L * (k < .3 ? .055 + .085 * Math.sin(k / .3 * Math.PI / 2) : .018 + .122 * Math.pow(1 - (k - .3) / .7, 1.25));
+      const body = () => { c.beginPath(); c.moveTo(sp[0][0] + L * .045, 0); sp.forEach((p, i) => c.lineTo(p[0], p[1] - wid(i / (n - 1)))); for (let i = n - 1; i >= 0; i--) c.lineTo(sp[i][0], sp[i][1] + wid(i / (n - 1))); c.closePath(); };
+      const place = (dx, dy) => { c.translate(f.x + dx, f.y + dy); c.rotate(f.a); };
+      c.save(); place(L * .16, L * .3); body(); c.fillStyle = 'rgba(0,18,24,.28)'; c.fill(); c.restore();
+      c.save(); place(0, 0);
+      const fin = (x, y, ang, len, wd) => {
+        c.save(); c.translate(x, y); c.rotate(ang);
+        const g = c.createLinearGradient(0, 0, -len, 0); g.addColorStop(0, 'rgba(255,244,228,.75)'); g.addColorStop(1, 'rgba(255,244,228,.04)');
+        c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-len * .3, -wd, -len * .9, -wd * .8, -len, -wd * .1); c.bezierCurveTo(-len * .75, wd * .5, -len * .3, wd * .45, 0, 0); c.fill(); c.restore();
       };
-
-      function draw() {
-        const theme = document.documentElement.dataset.theme;
-        ctx.clearRect(0, 0, w, h);
-        t += 0.02;
-        if (theme !== 'default') {
-          if (theme === 'tet' && Math.random() < 0.03) spawnBurst();
-          for (let i = sparks.length - 1; i >= 0; i--) {
-            const s = sparks[i];
-            s.x += s.vx; s.y += s.vy; s.vy += 0.04; s.life -= 0.022;
-            if (s.life <= 0) { sparks.splice(i, 1); continue; }
-            ctx.globalAlpha = Math.max(0, s.life);
-            ctx.fillStyle = s.color;
-            ctx.beginPath(); ctx.arc(s.x, s.y, 2.2, 0, Math.PI * 2); ctx.fill();
-          }
-          ctx.globalAlpha = 1;
-
-          for (const p of particles) {
-            p.y += p.spd * (theme === 'summer' ? -0.45 : 1);
-            p.x += Math.sin(t + p.phase) * 0.7;
-            p.rot += p.vr;
-            if (p.y > h + 20) { p.y = -20; p.x = Math.random() * w; }
-            if (p.y < -20) { p.y = h + 20; p.x = Math.random() * w; }
-            ctx.save();
-            ctx.translate(p.x, p.y);
-            ctx.rotate(p.rot);
-            if (theme === 'tet') {
-              ctx.fillStyle = p.r > 6.5 ? '#facc15' : '#fb7185';
-              ctx.beginPath(); ctx.ellipse(0, 0, p.r * 0.65, p.r, 0, 0, Math.PI * 2); ctx.fill();
-            } else if (theme === 'summer') {
-              ctx.strokeStyle = 'rgba(255,255,255,0.75)';
-              ctx.fillStyle = 'rgba(125,211,252,0.35)';
-              ctx.lineWidth = 1.4;
-              ctx.beginPath(); ctx.arc(0, 0, p.r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-            } else if (theme === 'autumn') {
-              ctx.fillStyle = p.r > 6.5 ? '#ea580c' : '#f59e0b';
-              ctx.beginPath(); ctx.moveTo(0, -p.r); ctx.quadraticCurveTo(p.r, 0, 0, p.r); ctx.quadraticCurveTo(-p.r, 0, 0, -p.r); ctx.fill();
-            } else if (theme === 'winter') {
-              ctx.fillStyle = 'rgba(255,255,255,0.9)';
-              ctx.beginPath(); ctx.arc(0, 0, p.r * 0.55, 0, Math.PI * 2); ctx.fill();
-            }
-            ctx.restore();
-          }
-
-          if (theme === 'summer') {
-            ctx.strokeStyle = 'rgba(255,255,255,0.32)';
-            ctx.lineWidth = 2.5;
-            for (let k = 0; k < 2; k++) {
-              ctx.beginPath();
-              for (let x = 0; x <= w; x += 18) {
-                const y = h - 38 - k * 14 + Math.sin(x * 0.025 + t * 2.2 + k) * 7;
-                if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-              }
-              ctx.stroke();
-            }
-          }
-        }
-        requestAnimationFrame(draw);
+      const flap = Math.sin(f.p * 1.6) * .18, e = sp[n - 1], pr = sp[n - 3], ta = Math.atan2(pr[1] - e[1], pr[0] - e[0]);
+      fin(e[0] + L * .02, e[1], ta + .28 + flap * .6, L * .36, L * .13); fin(e[0] + L * .02, e[1], ta - .28 + flap * .6, L * .36, -L * .13);
+      [-1, 1].forEach(s => { fin(sp[4][0], sp[4][1] + s * wid(.27) * .8, -s * (.85 + flap), L * .25, s * L * .1); fin(sp[9][0], sp[9][1] + s * wid(.6) * .8, -s * .55, L * .13, s * L * .05); });
+      body(); c.fillStyle = f.base; c.fill();
+      c.save(); c.clip();
+      for (const [k, side, r, col] of f.spots) { const i = Math.round(k * (n - 1)); c.fillStyle = col; c.beginPath(); for (let q = 0; q <= 9; q++) { const a = q / 9 * TAU, rr = r * L * (1 + .35 * Math.sin(q % 9 * 2.3 + k * 20)); c.lineTo(sp[i][0] + Math.cos(a) * rr * 1.25, sp[i][1] + side * L * .06 + Math.sin(a) * rr); } c.fill(); }
+      c.restore();
+      [-1, 1].forEach(s => { circle(c, sp[1][0] + L * .01, s * wid(.07) * .8, L * .018, '#0b0b0b'); });
+      c.restore();
+    }
+    function lilypad(r, rot) {
+      return off(r * 2.6, r * 2.6, c => {
+        c.translate(r * 1.3, r * 1.3); c.rotate(rot); c.shadowColor = 'rgba(0,20,20,.45)'; c.shadowBlur = 10; c.shadowOffsetX = 8; c.shadowOffsetY = 12;
+        const g = c.createRadialGradient(-r * .2, -r * .2, 2, 0, 0, r); g.addColorStop(0, '#6f9f52'); g.addColorStop(.7, '#2f6b41'); g.addColorStop(1, '#1d4d35');
+        c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.arc(0, 0, r, .22, TAU - .12); c.closePath(); c.fill();
+      });
+    }
+    function lotus(r) {
+      return off(r * 2.6, r * 2.6, c => {
+        c.translate(r * 1.3, r * 1.3);
+        [[11, 1, '#fff0f5', '#d9487f', 0], [9, .76, '#fff5f8', '#e8709d', .3], [7, .52, '#ffffff', '#f4a6c1', .1]].forEach(([n, k, c1, c2, rot]) => {
+          for (let i = 0; i < n; i++) { c.save(); c.rotate(rot + i * TAU / n); const l = r * k; const g = c.createLinearGradient(0, 0, 0, -l); g.addColorStop(0, c1); g.addColorStop(.55, c1); g.addColorStop(1, c2); c.fillStyle = g; c.beginPath(); c.moveTo(0, 0); c.bezierCurveTo(-l * .42, -l * .3, -l * .24, -l * .82, 0, -l); c.bezierCurveTo(l * .24, -l * .82, l * .42, -l * .3, 0, 0); c.fill(); c.restore(); }
+        });
+        circle(c, 0, 0, r * .16, '#e9b824');
+      });
+    }
+    const stamp = (c, img, x, y, rot = 0) => { const w = img.width / dpr, h = img.height / dpr; c.save(); c.translate(x, y); c.rotate(rot); c.drawImage(img, -w / 2, -h / 2, w, h); c.restore(); };
+    function ripples(c, list, w, h, dt) {
+      if (Math.random() < dt * .9) list.push({ x: rnd(0, w), y: rnd(0, h), k: 0 });
+      for (let i = list.length - 1; i >= 0; i--) { const p = list[i]; p.k += dt * .35; if (p.k >= 1) { list.splice(i, 1); continue; } [0, .18].forEach(d => { const k = p.k - d; if (k <= 0) return; c.strokeStyle = `rgba(220,255,250,${.3 * (1 - p.k)})`; c.lineWidth = 1.2; c.beginPath(); c.ellipse(p.x, p.y, k * 70, k * 60, 0, 0, TAU); c.stroke(); }); }
+    }
+    function shimmer(c, x, top, bottom, spread, rgb) {
+      for (let y = top + 2, i = 0; y < bottom; y += 3.2, i++) { const k = (y - top) / (bottom - top), wd = 5 + spread * k * (.6 + .4 * Math.sin(i * 7.3 + t * 2.1)); c.strokeStyle = `rgba(${rgb},${(.85 - k * .55) * (.6 + .4 * Math.sin(i * 3.1 - t * 3))})`; c.lineWidth = 1.3; const cx = x + Math.sin(i * 1.7 + t * 1.2) * 5 * k; c.beginPath(); c.moveTo(cx - wd / 2, y); c.lineTo(cx + wd / 2, y); c.stroke(); }
+    }
+    function riverLines(c, w, top, bottom) {
+      for (let i = 0; i < 38; i++) { const k = (i * .618) % 1, y = top + 3 + k * k * (bottom - top), len = 10 + k * 46; const x = ((i * 137 + t * (3 + k * 11)) % (w + len * 2)) - len; c.strokeStyle = `rgba(255,236,214,${.1 + .16 * Math.abs(Math.sin(t * .7 + i))})`; c.lineWidth = .7 + k; c.beginPath(); c.moveTo(x, y); c.lineTo(x + len, y); c.stroke(); }
+    }
+    function boat(c, x, y) {
+      c.save(); c.translate(x, y + Math.sin(t * 1.1) * .8); c.fillStyle = c.strokeStyle = '#0d1f2b';
+      c.beginPath(); c.moveTo(-26, -4); c.quadraticCurveTo(0, 2, 28, -6); c.quadraticCurveTo(16, 5, -2, 5); c.quadraticCurveTo(-18, 5, -26, -4); c.fill();
+      c.beginPath(); c.moveTo(2, -1); c.lineTo(4, -13); c.lineTo(8, -13); c.lineTo(10, -1); c.fill(); circle(c, 6, -16, 2.6, '#0d1f2b');
+      c.beginPath(); c.moveTo(-1, -16); c.lineTo(6, -22); c.lineTo(13, -16); c.fill(); c.restore();
+    }
+    function willow(c, x, dir) {
+      for (let i = 0; i < 11; i++) {
+        const sx = x + dir * i * 9, len = 85 - i * 5 + (i % 3) * 14, sway = Math.sin(t * .8 + i * .5) * (5 + i % 3);
+        c.strokeStyle = '#173a32'; c.lineWidth = .8; c.beginPath(); c.moveTo(sx, -6); c.quadraticCurveTo(sx + dir * 14, len * .4, sx + sway, len); c.stroke();
+        for (let k = .18; k <= 1; k += .09) { const u = 1 - k, lx = u * u * sx + 2 * u * k * (sx + dir * 14) + k * k * (sx + sway), ly = u * u * -6 + 2 * u * k * len * .4 + k * k * len; c.fillStyle = k * 10 % 2 < 1 ? '#1f4d3c' : '#2b6047'; c.beginPath(); c.ellipse(lx + (k * 100 % 2 < 1 ? 3 : -3), ly + 3, 1.5, 5.5, (k * 100 % 2 < 1 ? -.5 : .5), 0, TAU); c.fill(); }
       }
-      window.resetSeasonParticles();
-      draw();
-    })();
+    }
+    function fireworks(c, fw, w, h, dt) {
+      fw.wait -= dt;
+      if (fw.wait <= 0) { fw.wait = rnd(.9, 2); fw.rockets.push({ x: rnd(w * .15, w * .85), y: h, to: rnd(h * .12, h * .42), color: pick(['255,214,120', '255,180,90', '255,236,200', '255,150,170']) }); }
+      c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
+      fw.rockets = fw.rockets.filter(r => { r.y -= h * .9 * dt; glow(c, r.x, r.y, 6, '255,230,170', .9); if (r.y > r.to) return true; const n = 90, spd = Math.min(w, h) * .5; for (let i = 0; i < n; i++) { const a = rnd(0, TAU), v = spd * Math.sqrt(rnd(.08, 1)); fw.sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rnd(.7, 1.15), color: r.color }); } fw.sparks.push({ x: r.x, y: r.y, vx: 0, vy: 0, life: .5, color: r.color, flash: spd * .6 }); return false; });
+      fw.sparks = fw.sparks.filter(s => { s.life -= .55 * dt; if (s.life <= 0) return false; if (s.flash) { glow(c, s.x, s.y, s.flash, s.color, s.life * .6); return true; } const d = 1 - 1.5 * dt; s.vx *= d; s.vy = s.vy * d + 42 * dt; s.x += s.vx * dt; s.y += s.vy * dt; c.strokeStyle = `rgba(${s.color},${Math.min(1, s.life) * (s.life < .35 && Math.random() < .5 ? .2 : 1)})`; c.lineWidth = 1.3; c.beginPath(); c.moveTo(s.x, s.y); c.lineTo(s.x - s.vx * .16, s.y - s.vy * .16); c.stroke(); return true; });
+      c.restore();
+    }
+    function drops(n, w, h, make) { return Array.from({ length: n }, (_, i) => Object.assign({ x: rnd(0, w), y: rnd(-h, h), rot: rnd(0, TAU), vr: rnd(-1, 1), p: rnd(0, TAU) }, make(i))); }
+    function fall(c, list, w, h, dt, wind) {
+      for (const p of list) {
+        p.y += p.v * dt; p.x += (wind + Math.sin(t * 1.1 + p.p) * p.sway) * dt; p.rot += p.vr * dt;
+        if (p.y > h + 30) { p.y = -30; p.x = rnd(0, w); }
+        if (p.x > w + 30) p.x = -30; else if (p.x < -30) p.x = w + 30;
+        c.save(); c.translate(p.x, p.y);
+        if (p.kind === 'snow') glow(c, 0, 0, p.r * 2.2, '255,255,255', p.a);
+        else if (p.kind === 'mote') glow(c, 0, 0, p.r * 4, p.rgb, .35 + .35 * Math.sin(t * 2 + p.p));
+        else { c.rotate(p.rot); c.scale(Math.cos(t * 1.6 + p.p) * .45 + .55, 1); c.globalAlpha *= p.a; if (p.kind === 'petal') petal(c, p.r, '#ec6a92', '#ffe0e9'); if (p.kind === 'leaf') { const r = p.r, g = c.createLinearGradient(-r * .5, -r, r * .5, r); g.addColorStop(0, p.color[0]); g.addColorStop(1, p.color[1]); c.fillStyle = g; c.beginPath(); c.moveTo(0, -r); c.bezierCurveTo(r * .75, -r * .45, r * .65, r * .45, 0, r); c.bezierCurveTo(-r * .65, r * .45, -r * .75, -r * .45, 0, -r); c.fill(); } }
+        c.restore();
+      }
+    }
+    function scene() {
+      const w = hw, h = hh, key = theme + w + 'x' + h;
+      if (S.key === key) return;
+      S.key = key; SEED = 41; S.mr = Math.round(h * .2); S.hz = Math.round(h * .64);
+      S.layer = off(w, h, c => {
+        const hz = S.hz;
+        if (theme === 'tet') { sky(c, w, h, ['#1c0208', '#5b0712', '#a50f15', '#d9461f']); glow(c, w / 2, h, w * .65, '255,190,80', .55); ridge(c, w, h + 2, h * .2, ['#4a0509', '#220204'], h, .4); }
+        else if (theme === 'summer') { sky(c, w, hz, ['#1b3f66', '#4f7596', '#c79c92', '#ffd29a']); const sx = w * .7, sy = hz - 27; glow(c, sx, sy, h * .85, '255,196,120', .8); circle(c, sx, sy, 13, '#fff3d6'); ridge(c, w, hz, h * .22, ['#7d8fa6', '#c9a9a0'], hz); ridge(c, w, hz + 1, h * .07, ['#1f4650', '#2f5960'], hz + 1, 2); const g = c.createLinearGradient(0, hz, 0, h); g.addColorStop(0, '#e9b48c'); g.addColorStop(.25, '#77929a'); g.addColorStop(1, '#0e3447'); c.fillStyle = g; c.fillRect(0, hz, w, h - hz); }
+        else if (theme === 'autumn') { sky(c, w, hz, ['#0b0f2c', '#2a1f48', '#7a3b4f', '#d9824a']); for (let i = 0; i < 40; i++) circle(c, sr(0, w), sr(0, h * .35), sr(.3, 1), 'rgba(255,245,220,.65)'); const mx = w / 2, my = hz - S.mr * .55; glow(c, mx, my, S.mr * 4, '255,214,140', .6); stamp(c, moonSprite(S.mr), mx, my); ridge(c, w, hz + 1, h * .13, ['#4a2942', '#8a4a48'], hz + 1); const g = c.createLinearGradient(0, hz, 0, h); g.addColorStop(0, '#b76746'); g.addColorStop(.35, '#4a2a45'); g.addColorStop(1, '#0d0b22'); c.fillStyle = g; c.fillRect(0, hz, w, h - hz); }
+        else { sky(c, w, h, ['#030818', '#0b1d42', '#24467a', '#8ba6c9']); for (let i = 0; i < 70; i++) circle(c, sr(0, w), sr(0, h * .55), sr(.3, 1.1), 'rgba(235,245,255,.8)'); ridge(c, w, h * .8, h * .42, ['#e8f0fb', '#2c4671'], h); for (let x = 0; x < w; x += sr(7, 13)) pine(c, x, h * .83 + sr(-4, 4), sr(16, 30), '#1b3357'); ridge(c, w, h * .93, h * .09, ['#e4eefb', '#8ea8cb'], h, .2); }
+      });
+      S.front = off(w, h, c => {
+        SEED = 23;
+        if (theme === 'tet') { branch(c, -14, h * 1.02, 40, -.7, 6, 4); branch(c, w + 14, h * .92, 36, Math.PI + .55, 5.5, 4); }
+      });
+    }
+    function build() {
+      const w = W, h = H0; SEED = 5;
+      S = { fw: { rockets: [], sparks: [], wait: .2 }, hfw: { rockets: [], sparks: [], wait: .1 }, stars: Array.from({ length: 80 }, () => [Math.random(), Math.random(), rnd(.4, 1.3), rnd(0, 9)]), ripples: [] };
+      const petals = (n, a, b) => drops(n, a, b, () => ({ kind: 'petal', r: rnd(3.5, 8), v: rnd(22, 48), sway: rnd(14, 36), a: rnd(.6, .95) }));
+      const motes = (n, a, b, rgb) => drops(n, a, b, () => ({ kind: 'mote', r: rnd(.8, 2.4), v: rnd(-14, -4), sway: rnd(4, 14), rgb }));
+      const leaves = (n, a, b) => drops(n, a, b, () => ({ kind: 'leaf', r: rnd(6, 12), v: rnd(24, 55), sway: rnd(24, 55), a: rnd(.8, 1), color: pick([['#fbbf24', '#c2410c'], ['#f97316', '#9f1d12'], ['#eab308', '#a16207']]) }));
+      const snow = (n, a, b) => drops(n, a, b, () => { const big = Math.random() < .07, r = big ? rnd(4, 7) : rnd(.7, 2.2); return { kind: 'snow', r, a: big ? .35 : .95, v: 12 + r * 9, sway: rnd(6, 18) }; });
+      if (theme === 'tet') { S.fg = petals(20, w, h).concat(motes(12, w, h, '255,200,90')); S.hfg = petals(9, 480, 230).concat(motes(16, 480, 230, '255,205,100')); S.bough = off(w, h, c => { SEED = 77; branch(c, -12, h * .8, 70, -.75, 10, 4); branch(c, w + 12, h * .48, 64, Math.PI + .5, 8, 4); }); }
+      if (theme === 'summer') { S.tile = causticTile(); S.fish = Array.from({ length: 7 }, () => makeFish(w, h, 96)); S.pads = [[14, h * .34, 46], [62, h * .39, 24], [w - 10, h * .6, 54], [w - 58, h * .66, 26], [w - 24, h * .17, 30], [26, h * .84, 48]].map(([x, y, r], i) => ({ x, y, i, img: lilypad(r, i * 1.7) })); S.lotus = [lotus(24), lotus(29), lotus(17)]; S.hfg = motes(14, 480, 230, '255,224,160'); }
+      if (theme === 'autumn') { S.fg = leaves(14, w, h); S.hfg = leaves(6, 480, 230).concat(motes(10, 480, 230, '255,190,100')); }
+      if (theme === 'winter') { S.fg = snow(90, w, h); S.hfg = snow(70, 480, 230); }
+    }
+    function skyLantern(c, x, y, s) { c.save(); c.globalCompositeOperation = 'lighter'; glow(c, x, y + s * .3, s * 4, '255,140,50', .4); c.restore(); const g = c.createLinearGradient(x, y - s, x, y + s); g.addColorStop(0, '#a8320f'); g.addColorStop(.6, '#f58a2a'); g.addColorStop(1, '#ffe6a3'); c.fillStyle = g; c.beginPath(); c.moveTo(x - s * .48, y + s); c.bezierCurveTo(x - s * .95, y - s * 1.1, x + s * .95, y - s * 1.1, x + s * .48, y + s); c.fill(); }
+    function aurora(c, w, h, scale) {
+      c.save(); c.globalCompositeOperation = 'lighter';
+      [['60,220,170', .14, 1], ['90,150,255', .24, .8], ['160,110,240', .08, .6]].forEach(([rgb, y, k], i) => {
+        for (let x = 0; x < w; x += 5) { const top = h * y + Math.sin(x * .013 + t * .25 + i * 2) * 22 * scale + Math.sin(x * .037 - t * .18) * 9 * scale, len = 110 * scale; const g = c.createLinearGradient(0, top, 0, top + len), a = k * (.07 + .07 * Math.max(0, Math.sin(x * .09 + t * .6 + i) + Math.sin(x * .023 - t * .3))); g.addColorStop(0, `rgba(${rgb},0)`); g.addColorStop(.7, `rgba(${rgb},${a})`); g.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = g; c.fillRect(x, top, 5.5, len); }
+      });
+      c.restore();
+    }
+    function drawBg(dt) {
+      const c = B, w = W, h = H0;
+      if (theme === 'tet') { sky(c, w, h, ['#24030a', '#6d0a14', '#a81218', '#4d040b']); glow(c, w / 2, h * .35, w, '255,150,60', .22); fireworks(c, S.fw, w, h, dt); c.drawImage(S.bough, 0, 0, w, h); [[.06, 62, 34, 15], [.15, 62, 8, 9], [.93, 62, 52, 17], [.83, 62, 16, 10]].forEach(([x, top, len, r], i) => lantern(c, w * x, top, len, r, i * 1.7)); }
+      else if (theme === 'summer') { sky(c, w, h, ['#0c5560', '#0a4655', '#073445', '#052532']); glow(c, w * .75, h * .12, w, '190,255,225', .2); S.fish.forEach(f => swim(c, f, w, h, dt)); caustics(c, w, h, .13); ripples(c, S.ripples, w, h, dt); S.pads.forEach(p => { const x = p.x + Math.sin(t * .3 + p.i) * 5, y = p.y + Math.cos(t * .25 + p.i * 2) * 4, rot = Math.sin(t * .2 + p.i) * .07; stamp(c, p.img, x, y, rot); if (p.i % 2 === 0) stamp(c, S.lotus[p.i / 2], x + 6, y - 5, rot * 2); }); }
+      else if (theme === 'autumn') { sky(c, w, h, ['#0d1030', '#33204a', '#7d3b45', '#3a1620']); for (let i = 0; i < 40; i++) { const [x, y, r] = S.stars[i]; circle(c, x * w, y * h * .35, r * .8, 'rgba(255,240,215,.6)'); } S.moon = S.moon || moonSprite(38); glow(c, w * .78, h * .17, 150, '255,210,140', .42); stamp(c, S.moon, w * .78, h * .17); for (let i = 0; i < 9; i++) { const s = 4 + (i * 5 % 9), y = h - ((t * (5 + s) + i * h / 9) % (h + 60)) + 30; skyLantern(c, (i * 113 + 40) % w + Math.sin(t * .4 + i) * 10, y, s); } }
+      else { sky(c, w, h, ['#030818', '#0c2048', '#1d3b6e', '#31517f']); S.stars.forEach(([x, y, r, p]) => circle(c, x * w, y * h * .7, r, `rgba(235,245,255,${.5 + Math.sin(t * 1.5 + p) * .4})`)); aurora(c, w, h * 1.1, 1.8); if (!S.land) S.land = off(w, h, x => { SEED = 61; ridge(x, w, h - 90, 130, ['#c9dbf3', '#24406c'], h); for (let i = 0; i < w; i += sr(8, 16)) pine(x, i, h - 72 + sr(-8, 8), sr(22, 52), '#0d2140'); ridge(x, w, h - 42, 36, ['#dfeafa', '#6d8ab5'], h, .2); }); c.drawImage(S.land, 0, 0, w, h); }
+    }
+    function drawHero(dt) {
+      const c = H, w = hw, h = hh; if (!w) return;
+      scene(); const hz = S.hz; c.drawImage(S.layer, 0, 0, w, h);
+      if (theme === 'tet') { fireworks(c, S.hfw, w, h, dt); c.drawImage(S.front, 0, 0, w, h); [[24, 14, 15], [52, 2, 8], [w - 24, 24, 15], [w - 52, 6, 8]].forEach(([x, len, r], i) => lantern(c, x, -4, len, r, i * 1.9)); }
+      else if (theme === 'summer') { shimmer(c, w * .7, hz, h, 62, '255,221,165'); riverLines(c, w, hz, h); c.save(); c.beginPath(); c.rect(0, hz + 2, w, h - hz); c.clip(); c.translate(0, hz + 14); c.scale(1, .55); c.globalAlpha = .92; const deep = (h - hz - 20) / .55; S.hfish = S.hfish || Array.from({ length: 4 }, (_, i) => Object.assign(makeFish(w, deep, 46), { x: w * (.15 + i * .24), y: deep * (.45 + (i % 2) * .35), a: i % 2 ? Math.PI : 0 })); S.hfish.forEach(f => swim(c, f, w, deep, dt)); c.restore(); boat(c, (t * 6 + w * .34) % (w + 90) - 45, hz + (h - hz) * .3); willow(c, -4, 1); willow(c, w + 4, -1); }
+      else if (theme === 'autumn') { shimmer(c, w / 2, hz, h, S.mr * 2.6, '255,208,135'); riverLines(c, w, hz, h); for (let i = 0; i < 7; i++) { const s = 3 + i % 3 * 1.8; skyLantern(c, w * [.12, .24, .33, .66, .74, .86, .57][i] + Math.sin(t * .5 + i) * 6, h - ((t * (6 + s) + i * 53) % (h + 30)) + 14, s); } }
+      else { aurora(c, w, h, .75); }
+      const shade = c.createLinearGradient(0, 0, 0, h * .55); shade.addColorStop(0, 'rgba(5,8,20,.42)'); shade.addColorStop(1, 'rgba(5,8,20,0)'); c.fillStyle = shade; c.fillRect(0, 0, w, h * .55);
+      fall(c, S.hfg || [], w, h, dt, theme === 'autumn' ? 22 : 4);
+    }
+    function frame(now) {
+      const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; t += dt;
+      if (theme && theme !== 'default') { sizeHero(); drawBg(dt); F.clearRect(0, 0, W, H0); const wind = theme === 'autumn' ? 16 + Math.max(0, Math.sin(t * .5)) * 60 : 6; F.globalAlpha = .9; fall(F, S.fg || [], W, H0, dt, wind); F.globalAlpha = 1; drawHero(dt); }
+      if (!calm) requestAnimationFrame(frame);
+    }
+    window.resetSeasonParticles = function () {
+      const next = document.documentElement.dataset.theme;
+      if (next === theme) return;
+      theme = next; hw = 0;
+      const tx = TEXT[theme];
+      if (tx) ['heroTag', 'heroTitle', 'heroSub'].forEach((id, i) => document.getElementById(id).textContent = tx[i]);
+      build();
+      if (calm) requestAnimationFrame(frame);
+    };
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { const old = W; resize(); if (W !== old) build(); }, 150); });
+    resize(); window.resetSeasonParticles(); requestAnimationFrame(frame);
+  })();
   </script>
 
   <!-- Đồng bộ /api/store không bị giật ngược theme -->
