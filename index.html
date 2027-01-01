@@ -453,7 +453,7 @@
       return { ok: true, reason: '', promo: p };
     }
     function defaultDB() {
-      return { user: '', userContact: '', balance: 0, isAdmin: false, adminUser: 'dunghoet', adminPass: '10091990dung', settings: { ticker: 'Chào mừng bạn đến với LSHOP.FUN • Nhập mã LSHOP10 giảm ngay 10%!', freeDomain: '.tudong.click', maintenance: false, theme: 'default', promos: { LSHOP10: { type: 'percent', value: 10, maxUses: 100, usedCount: 0 } } }, accounts: [], templates: DEFAULT_TEMPLATES.map(t => ({ ...t })), list: [] };
+      return { user: '', userContact: '', balance: 0, isAdmin: false, adminUser: 'dunghoet', adminPass: '10091990dung', settings: { ticker: 'Chào mừng bạn đến với LSHOP.FUN • Nhập mã LSHOP10 giảm ngay 10%!', freeDomain: '.tudong.click', maintenance: false, theme: 'default', settingsUpdatedAt: 0, promos: { LSHOP10: { type: 'percent', value: 10, maxUses: 100, usedCount: 0 } } }, accounts: [], templates: DEFAULT_TEMPLATES.map(t => ({ ...t })), list: [] };
     }
     function loadDB() {
       let db = defaultDB();
@@ -1012,11 +1012,20 @@
   })();
   </script>
 
-  <!-- Đồng bộ /api/store có hàng đợi & merge chống ghi đè -->
+  <!-- Đồng bộ /api/store có hàng đợi, merge & khóa settingsUpdatedAt -->
   <script>
     (function () {
+      const THEMES_VALID = ['default', 'tet', 'summer', 'autumn', 'winter'];
+      const SETTINGS_TS_KEY = STORAGE_KEY + '_settings_ts';
       let lastUpdatedAt = 0, pulling = false, savingUntil = 0;
       let saveQueue = Promise.resolve();
+
+      function getLocalSettingsTs() {
+        try { return Number(localStorage.getItem(SETTINGS_TS_KEY) || 0) || 0; } catch (e) { return 0; }
+      }
+      function setLocalSettingsTs(ts) {
+        try { localStorage.setItem(SETTINGS_TS_KEY, String(ts)); } catch (e) {}
+      }
 
       function mergeList(localList, remoteList) {
         const map = new Map();
@@ -1070,9 +1079,30 @@
           const s = await r.json();
           if (s.updatedAt && lastUpdatedAt && s.updatedAt < lastUpdatedAt && !force) return;
           if (force || (s.updatedAt && s.updatedAt !== lastUpdatedAt)) {
-            if (s.settings) {
+            if (s.settings && typeof s.settings === 'object') {
+              const localTs = Math.max(Number(db.settings && db.settings.settingsUpdatedAt) || 0, getLocalSettingsTs());
+              const remoteTs = Number(s.settings.settingsUpdatedAt) || 0;
               const mergedPromos = mergePromos(db.settings && db.settings.promos, s.settings.promos);
-              db.settings = { ...defaultDB().settings, ...s.settings, promos: mergedPromos };
+
+              if (remoteTs >= localTs || !localTs) {
+                const nextTheme = (s.settings.theme && THEMES_VALID.includes(s.settings.theme))
+                  ? s.settings.theme
+                  : (db.settings.theme || 'default');
+                const nextDomain = (typeof s.settings.freeDomain === 'string' && s.settings.freeDomain.trim())
+                  ? s.settings.freeDomain.trim()
+                  : (db.settings.freeDomain || '.tudong.click');
+                db.settings = {
+                  ...defaultDB().settings,
+                  ...db.settings,
+                  ...s.settings,
+                  theme: nextTheme,
+                  freeDomain: nextDomain,
+                  promos: mergedPromos,
+                  settingsUpdatedAt: Math.max(localTs, remoteTs)
+                };
+              } else {
+                db.settings.promos = mergedPromos;
+              }
             }
             if (Array.isArray(s.templates) && s.templates.length) db.templates = s.templates;
             if (Array.isArray(s.list)) db.list = mergeList(db.list, s.list);
@@ -1096,11 +1126,13 @@
       };
 
       window.saveDB = function (syncRemote = true) {
+        if (db.settings && !db.settings.settingsUpdatedAt) db.settings.settingsUpdatedAt = getLocalSettingsTs() || Date.now();
+        if (db.settings && db.settings.settingsUpdatedAt) setLocalSettingsTs(db.settings.settingsUpdatedAt);
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
         if (typeof renderAll === 'function') renderAll();
         if (!syncRemote) return;
 
-        savingUntil = Date.now() + 6000;
+        savingUntil = Date.now() + 8000;
         const payload = { settings: db.settings, templates: db.templates, list: db.list, accounts: db.accounts };
         saveQueue = saveQueue.then(() =>
           fetch('/api/store', {
