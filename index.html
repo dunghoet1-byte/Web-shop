@@ -1012,25 +1012,72 @@
   })();
   </script>
 
-  <!-- Đồng bộ /api/store không bị giật ngược theme -->
+  <!-- Đồng bộ /api/store có hàng đợi & merge chống ghi đè -->
   <script>
     (function () {
-      let lastUpdatedAt = 0, pulling = false, saving = false, savingUntil = 0;
+      let lastUpdatedAt = 0, pulling = false, savingUntil = 0;
+      let saveQueue = Promise.resolve();
+
+      function mergeList(localList, remoteList) {
+        const map = new Map();
+        const put = (item) => {
+          if (!item) return;
+          const key = item.orderId || JSON.stringify([item.kind, item.user, item.serial, item.code, item.createdAt]);
+          const prev = map.get(key);
+          if (!prev) { map.set(key, item); return; }
+          const rank = s => s === 'done' || s === 'rejected' ? 2 : s === 'pending' ? 1 : 0;
+          map.set(key, rank(item.st) >= rank(prev.st) ? { ...prev, ...item } : { ...item, ...prev });
+        };
+        (Array.isArray(remoteList) ? remoteList : []).forEach(put);
+        (Array.isArray(localList) ? localList : []).forEach(put);
+        return Array.from(map.values());
+      }
+
+      function mergePromos(localPromos, remotePromos) {
+        const out = { ...(remotePromos || {}) };
+        Object.entries(localPromos || {}).forEach(([code, lv]) => {
+          const rv = out[code];
+          if (!rv) { out[code] = lv; return; }
+          const lObj = typeof lv === 'object' ? lv : { type: 'percent', value: Number(lv) || 0, maxUses: 0, usedCount: 0 };
+          const rObj = typeof rv === 'object' ? rv : { type: 'percent', value: Number(rv) || 0, maxUses: 0, usedCount: 0 };
+          out[code] = {
+            ...rObj,
+            ...lObj,
+            usedCount: Math.max(Number(lObj.usedCount) || 0, Number(rObj.usedCount) || 0)
+          };
+        });
+        return out;
+      }
+
+      function mergeAccounts(localAccs, remoteAccs) {
+        const map = new Map();
+        (Array.isArray(remoteAccs) ? remoteAccs : []).forEach(a => a && a.username && map.set(a.username, { ...a }));
+        (Array.isArray(localAccs) ? localAccs : []).forEach(a => {
+          if (!a || !a.username) return;
+          const prev = map.get(a.username);
+          map.set(a.username, prev ? { ...prev, ...a, balance: Math.max(Number(prev.balance) || 0, Number(a.balance) || 0) } : { ...a });
+        });
+        return Array.from(map.values());
+      }
+
       async function pull(force = false) {
-        if (pulling || saving) return;
+        if (pulling) return;
         if (!force && Date.now() < savingUntil) return;
         pulling = true;
         try {
           const r = await fetch('/api/store?_=' + Date.now(), { cache: 'no-store' });
           if (!r.ok) return;
           const s = await r.json();
-          if (s.updatedAt && s.updatedAt < lastUpdatedAt && !force) return;
+          if (s.updatedAt && lastUpdatedAt && s.updatedAt < lastUpdatedAt && !force) return;
           if (force || (s.updatedAt && s.updatedAt !== lastUpdatedAt)) {
-            if (s.settings) db.settings = { ...defaultDB().settings, ...s.settings };
+            if (s.settings) {
+              const mergedPromos = mergePromos(db.settings && db.settings.promos, s.settings.promos);
+              db.settings = { ...defaultDB().settings, ...s.settings, promos: mergedPromos };
+            }
             if (Array.isArray(s.templates) && s.templates.length) db.templates = s.templates;
-            if (Array.isArray(s.list)) db.list = s.list;
+            if (Array.isArray(s.list)) db.list = mergeList(db.list, s.list);
             if (Array.isArray(s.accounts)) {
-              db.accounts = s.accounts;
+              db.accounts = mergeAccounts(db.accounts, s.accounts);
               const me = db.accounts.find(a => a.username === db.user);
               if (me) { db.balance = me.balance || 0; if (me.locked && typeof logout === 'function') logout(false); }
             }
@@ -1041,22 +1088,35 @@
         } catch (e) {}
         finally { pulling = false; }
       }
+
       const oldLogout = typeof logout === 'function' ? logout : null;
-      window.logout = function (syncRemote = true) { if (oldLogout) oldLogout(syncRemote); else { db.user = ''; db.userContact = ''; db.balance = 0; saveDB(syncRemote); } };
+      window.logout = function (syncRemote = true) {
+        if (oldLogout) oldLogout(syncRemote);
+        else { db.user = ''; db.userContact = ''; db.balance = 0; saveDB(syncRemote); }
+      };
+
       window.saveDB = function (syncRemote = true) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
         if (typeof renderAll === 'function') renderAll();
-        if (syncRemote) {
-          saving = true;
-          savingUntil = Date.now() + 4500;
-          const payload = { settings: db.settings, templates: db.templates, list: db.list, accounts: db.accounts };
-          fetch('/api/store', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        if (!syncRemote) return;
+
+        savingUntil = Date.now() + 6000;
+        const payload = { settings: db.settings, templates: db.templates, list: db.list, accounts: db.accounts };
+        saveQueue = saveQueue.then(() =>
+          fetch('/api/store', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          })
             .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-            .then(j => { if (j && j.store) lastUpdatedAt = j.store.updatedAt || Date.now(); })
-            .catch(() => { showToast('Lỗi lưu lên server, thử lại!'); })
-            .finally(() => { saving = false; });
-        }
+            .then(j => {
+              const srv = j && j.store ? j.store : j;
+              if (srv && srv.updatedAt) lastUpdatedAt = srv.updatedAt;
+            })
+            .catch(() => { if (typeof showToast === 'function') showToast('Lỗi lưu lên server, thử lại!'); })
+        );
       };
+
       document.addEventListener('DOMContentLoaded', () => { pull(true); setInterval(() => pull(false), 5000); });
     })();
   </script>
